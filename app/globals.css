@@ -1,26 +1,81 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Diseño base (docs/02_diseno_y_arquitectura.md, sección 1).
+ *
+ * En Tailwind v4 los colores y tamaños se declaran aquí con @theme.
+ * Cada variable --color-X genera las clases bg-X, text-X, border-X, etc.
+ * Ejemplo: --color-seccion  →  bg-seccion
+ */
+@theme {
+  /* Colores fijos: iguales en todos los temas */
+  --color-fondo: #ffffff;
+  --color-texto: #1f2a44; /* azul noche, 14,3:1 sobre blanco */
+  --color-whatsapp: #157347; /* con texto blanco, 5,9:1 */
+  --color-whatsapp-hover: #0f5a37;
+
+  /* Colores del tema. Valor inicial = tema "Cálido" (por defecto).
+     Los otros temas los reemplazan más abajo con [data-tema="..."]. */
+  --color-seccion: #fff8e6;
+  --color-titulo: #1e5aa8;
+  --color-etiqueta: #ffd84d;
+
+  /* Tipografía: Atkinson Hyperlegible (se carga en app/layout.tsx) */
+  --font-sans: var(--font-atkinson), system-ui, sans-serif;
+
+  /* Nada de texto bajo 18 px: las clases "chicas" quedan en 18 px */
+  --text-xs: 1.125rem;
+  --text-sm: 1.125rem;
+  --text-base: 1.125rem; /* 18 px */
+  --text-lg: 1.25rem; /* 20 px */
+  --text-xl: 1.375rem; /* 22 px */
+  /* Títulos de 28 a 32 px (clases text-h1 y text-h2; no se llaman
+     "titulo" para no chocar con el color text-titulo) */
+  --text-h1: 2rem; /* 32 px */
+  --text-h2: 1.75rem; /* 28 px */
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Temas que elige el dueño (RF-25). Agregar un tema = sumar un bloque. */
+[data-tema="calma"] {
+  --color-seccion: #eaf2fb;
+  --color-titulo: #1e5aa8;
+  --color-etiqueta: #bfd9f5;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+[data-tema="fresco"] {
+  --color-seccion: #eaf6ee;
+  --color-titulo: #1b6b3a;
+  --color-etiqueta: #bfe6cb;
+}
+
+[data-tema="energia"] {
+  --color-seccion: #fff1e3;
+  --color-titulo: #a8480a;
+  --color-etiqueta: #f28c28;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.6;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* Foco bien visible para quien navega con teclado */
+  :focus-visible {
+    outline: 3px solid var(--color-titulo);
+    outline-offset: 3px;
+  }
+
+  /* Respeta a quien pidió menos movimiento en su sistema */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
 }
