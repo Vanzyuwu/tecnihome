@@ -71,7 +71,8 @@ Sin los productos y las fotos no se puede armar el catálogo; es lo más urgente
 | Límite de clics | Hash de IP + user agent con sal diaria, borrado a las 24 horas; registro en segundo plano | Requerimientos RNF-15, RNF-26; Diseño §5 |
 | Horario | Hora de `America/Santiago`, sin feriados por ahora | Requerimientos RF-08 |
 | Inicio adelantado | El lunes se construyó el inicio completo (RF-01), con encabezado, pie y botón flotante (RF-07), usando los 3 productos con datos de ejemplo en `lib/datos-ejemplo.ts`; el martes se conecta a Supabase y ese archivo se borra | Plan §3 |
-| Imágenes de producto | Mientras no lleguen las fotos reales se usan dibujos simples (SVG), no fotos de internet en la página publicada | Diseño §5 |
+| Estilo visual | Rediseño del inicio basado en mentoracare.cl, situ.care, yotecuidosiempre.cl y theoduloz.cl: fotos grandes, portada dividida, franja de cifras, tarjetas con "Ideal para" | Diseño §1 |
+| Fotos de muestra | Fotos de Unsplash solo en desarrollo; antes de publicar se reemplazan por las del dueño y se quita `images.unsplash.com` de `next.config.ts` | Diseño §1, §5 |
 
 ## 3. Plan de trabajo (30 nov – 4 dic)
 
@@ -119,6 +120,7 @@ De lunes a jueves se construye; el viernes queda de colchón por si algo se atra
 - [ ] Contador de clics de WhatsApp en el panel
 - [ ] SEO básico y vista previa al compartir (Open Graph)
 - [ ] Revisión de accesibilidad: tamaño de letra, contraste y botones
+- [ ] Reemplazar las fotos de muestra (Unsplash) por las reales y el logo provisorio por el del dueño
 - [ ] Conectar el dominio a Vercel
 - [ ] Probar en varios celulares
 - [ ] 🔒 Cabeceras de seguridad (HSTS, CSP estática sin nonce, X-Frame-Options, etc.) y nota A en securityheaders.com

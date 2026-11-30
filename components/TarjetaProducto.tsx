@@ -1,47 +1,63 @@
+import Image from "next/image";
 import type { Producto } from "@/lib/datos-ejemplo";
 import { formatearPrecio, precioDesde } from "@/lib/precios";
 import { mensajeConsultaProducto } from "@/lib/whatsapp";
 import { BotonWhatsApp } from "./BotonWhatsApp";
-import { IconoProducto } from "./IconoProducto";
 
 /**
- * Tarjeta de producto: dibujo, nombre, para qué sirve y los dos precios.
- * Un producto agotado lo dice con palabras y no muestra botón (RF-09, RNF-04).
- * Cuando exista la ficha (/productos/[slug]) la tarjeta llevará a ella.
+ * Tarjeta de producto: foto, nombre, para qué sirve, "ideal para" y los
+ * dos precios. Un producto agotado lo dice con palabras y no muestra el
+ * botón de cotizar (RF-09, RNF-04).
  */
 export function TarjetaProducto({ producto }: { producto: Producto }) {
   const varias = producto.variantes.length > 1;
+  const desdeInstalado = Math.min(...producto.variantes.map((v) => v.precio_instalado));
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-2xl border-2 border-texto/10 bg-fondo">
-      <div className="relative flex h-44 items-center justify-center bg-seccion text-titulo">
-        <IconoProducto tipo={producto.icono} />
+    <article className="flex flex-col overflow-hidden rounded-3xl bg-fondo shadow-[0_8px_30px_-12px_rgb(31_42_68/0.25)] ring-1 ring-texto/10">
+      <div className="relative aspect-[4/3]">
+        <Image
+          src={producto.foto.src}
+          alt={producto.foto.alt}
+          fill
+          sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+          className="object-cover"
+        />
         {producto.agotado && (
-          <span className="absolute top-3 left-3 rounded-lg bg-texto px-3 py-1 font-bold text-white">
+          <span className="absolute top-4 left-4 rounded-lg bg-texto px-3 py-1 font-bold text-white">
             Agotado
           </span>
         )}
       </div>
 
       <div className="flex flex-1 flex-col gap-4 p-6">
-        <h3 className="text-xl font-bold leading-snug text-titulo">{producto.nombre}</h3>
+        <h3 className="text-xl leading-snug font-bold text-titulo">{producto.nombre}</h3>
         <p>{producto.descripcion}</p>
 
-        <dl className="mt-auto grid grid-cols-2 gap-3">
-          <div className="flex flex-col gap-1 rounded-xl bg-seccion p-3">
-            <dt className="leading-snug">Solo accesorio</dt>
+        <div>
+          <p className="font-bold">Ideal para:</p>
+          <ul className="mt-2 flex flex-wrap gap-2">
+            {producto.idealPara.map((uso) => (
+              <li key={uso} className="rounded-full bg-seccion px-3 py-1">
+                {uso}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <dl className="mt-auto grid grid-cols-2 gap-3 pt-2">
+          <div className="rounded-2xl border-2 border-texto/10 p-3">
+            <dt>Solo accesorio</dt>
             <dd className="text-xl font-bold">
               {varias && <span className="sr-only">desde </span>}
               {formatearPrecio(precioDesde(producto.variantes))}
             </dd>
           </div>
-          <div className="flex flex-col gap-1 rounded-xl bg-seccion p-3">
-            <dt className="leading-snug">Instalado en RM</dt>
-            <dd className="text-xl font-bold">
+          <div className="rounded-2xl border-2 border-titulo bg-titulo/5 p-3">
+            <dt>Instalado en RM</dt>
+            <dd className="text-xl font-bold text-titulo">
               {varias && <span className="sr-only">desde </span>}
-              {formatearPrecio(
-                Math.min(...producto.variantes.map((v) => v.precio_instalado)),
-              )}
+              {formatearPrecio(desdeInstalado)}
             </dd>
           </div>
         </dl>

@@ -32,6 +32,8 @@
   /* Títulos de 28 a 32 px (clases text-h1 y text-h2; no se llaman
      "titulo" para no chocar con el color text-titulo) */
   --text-h1: 2rem; /* 32 px */
+  /* Excepción: el título de la portada en pantallas grandes (44 px) */
+  --text-portada: 2.75rem;
   --text-h2: 1.75rem; /* 28 px */
 }
 

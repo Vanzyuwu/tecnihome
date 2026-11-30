@@ -45,9 +45,23 @@ La paleta sale de la guía de colores para el entorno del adulto mayor (blanco, 
 | Fresco | `#EAF6EE` | `#1B6B3A` (5,9:1) | `#BFE6CB` |
 | Energía | `#FFF1E3` | `#A8480A` (5,3:1) | `#F28C28` |
 
-No usar: amarillo ni naranja como color de texto (1,4:1 y 2,5:1 sobre blanco), ni el verde oficial de WhatsApp `#25D366` con texto blanco (2,0:1).
+No usar: amarillo ni naranja como color de texto sobre fondo claro (1,4:1 y 2,5:1 sobre blanco), ni el verde oficial de WhatsApp `#25D366` con texto blanco (2,0:1). Sobre el azul noche `#1F2A44` el amarillo sí se puede usar como texto (más de 10:1).
 
-**Tipografía:** Atkinson Hyperlegible (Google Fonts). Texto 18 px mínimo; títulos 28–32 px; interlineado 1,6.
+**Tipografía:** Atkinson Hyperlegible (Google Fonts). Texto 18 px mínimo; títulos 28–32 px, salvo el título principal de la portada, que llega a 44 px en pantallas grandes; interlineado 1,6.
+
+**Estilo de la página (decidido el 30/11)**
+
+Referencias: [mentoracare.cl](https://mentoracare.cl/servicios), [situ.care](https://situ.care/), [yotecuidosiempre.cl](https://yotecuidosiempre.cl/) y [theoduloz.cl](https://www.theoduloz.cl/). De ellas se toma:
+
+- Fotos grandes de personas mayores y de baños reales (no dibujos), con esquinas muy redondeadas
+- Portada dividida: texto a la izquierda, foto a la derecha con una tarjeta flotante encima; una parte del título en el color del tema
+- Barra superior con cobertura, horario y teléfono; botón "Cotizar" verde en el encabezado
+- Franja de confianza con cifras (10 años, 6 meses de garantía, 10 días hábiles, todo Chile)
+- Tarjetas de producto con foto, chips de "Ideal para" y los dos precios lado a lado
+- Tarjetas de beneficios en tonos pastel; "Cómo funciona" con pasos numerados unidos por una línea
+- Secciones alternadas entre fondo claro, fondo de sección y azul noche
+
+Mientras no lleguen las fotos y el logo del dueño, se usan fotos de muestra de Unsplash (solo en desarrollo; `images.unsplash.com` está permitido en `next.config.ts` y se quita antes de publicar) y un logo provisorio.
 
 **Reglas de accesibilidad**
 
