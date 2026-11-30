@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Tecnihome ayudando con sentido
 
-## Getting Started
+Página web de un negocio familiar que vende e instala accesorios de seguridad para personas con movilidad reducida (barras de baño, barras de tina y rebaje de tina), pensada para adultos mayores y sus familias.
 
-First, run the development server:
+Es un **catálogo con cotización por WhatsApp**: no hay carrito, pago en línea ni cuentas de clientes. El dueño administra productos, variantes, fotos, manuales, reseñas y colores desde un panel privado en `/admin`.
+
+> 🚧 En construcción (30 de noviembre al 4 de diciembre de 2026).
+
+## Stack
+
+| Capa | Tecnología |
+| --- | --- |
+| Frontend | Next.js 16 (App Router) + TypeScript + Tailwind CSS v4 |
+| Base de datos, login y archivos | Supabase (PostgreSQL con RLS, Auth y Storage) |
+| Validación | Zod |
+| Hosting | Vercel |
+
+## Accesibilidad
+
+Es un requisito, no un extra: tipografía Atkinson Hyperlegible, texto de 18 px como mínimo, botones de 48 px de alto con texto, contraste de 4,5:1 o más, diseño mobile-first y lenguaje simple.
+
+## Correr en local
+
+Necesitas Node.js 20 o superior.
 
 ```bash
+npm install
+cp .env.example .env.local   # y completa los valores de Supabase
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Comando | Qué hace |
+| --- | --- |
+| `npm run dev` | Servidor de desarrollo |
+| `npm run build` | Compila para producción |
+| `npm run start` | Sirve la versión compilada |
+| `npm run lint` | Revisa el código con ESLint |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Estructura
 
-## Learn More
+```
+app/(publico)/        páginas públicas
+app/admin/            panel del dueño
+components/           componentes reutilizables (ej. BotonWhatsApp)
+lib/                  lógica compartida: Supabase, WhatsApp, temas
+supabase/migrations/  tablas y reglas de seguridad (RLS) en SQL
+docs/                 requerimientos, diseño y plan del proyecto
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Documentación
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+La planificación completa está en [`docs/`](docs/):
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- [Requerimientos](docs/01_requerimientos.md): qué debe hacer la página.
+- [Diseño y arquitectura](docs/02_diseno_y_arquitectura.md): cómo se construye.
+- [Plan y pendientes](docs/03_plan_y_pendientes.md): cuándo se hace cada cosa.
 
-## Deploy on Vercel
+## Seguridad
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Registro público desactivado: solo existe la cuenta del dueño.
+- RLS activado en todas las tablas; para escribir hay que estar en la tabla `admins`.
+- La *secret key* de Supabase nunca llega al navegador.
+- `/admin` se protege en `proxy.ts` y otra vez en cada server action.
+- Las claves viven en `.env.local` (fuera de git) y en las variables de entorno de Vercel.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Autor
+
+Felipe, Ingeniero en Informática · GitHub [@Vanzyuwu](https://github.com/Vanzyuwu)
