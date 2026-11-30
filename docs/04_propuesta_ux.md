@@ -1,0 +1,103 @@
+# Propuesta UX/UI: Tecnihome ayudando con sentido
+
+Nov 30, 2026 · @Felipe · **Aprobada**
+
+## Introducción
+
+Este documento define **cómo se ve y cómo se usa** la página: la dirección visual, cada página sección por sección (con sus textos reales), el recorrido de cotización y los componentes reutilizables. Complementa a [Diseño y arquitectura](02_diseno_y_arquitectura.md), sección 1. Los textos marcados con **TODO** esperan confirmación del dueño y no se dan por definitivos.
+
+**Para quién:** el adulto mayor (65+), que ve menos, toca con menos precisión y se pierde con muchas opciones, y su hijo o hija (35-55), que compara desde el celular y decide rápido si la página le da confianza. Los dos tienen que entender qué se vende, ver el precio y cotizar por WhatsApp en 2 toques.
+
+## 1. Referencias analizadas
+
+| Página | Qué hace bien | Qué hace mal |
+| --- | --- | --- |
+| [situ.care](https://situ.care/) | Entra por el problema ("¿Qué necesita su familiar?") con precio en cada opción; llamar además de WhatsApp; equipo con nombre y foto; cobertura y preguntas frecuentes | Larguísima; aviso de cookies que tapa la pantalla |
+| [mentoracare.cl](https://mentoracare.cl/servicios) | Botón de cotizar por servicio; "Ideal para"; promete un tiempo de respuesta; "Cotizar" siempre visible en celular | Listas técnicas largas; letra chica; texto blanco sobre foto morada |
+| [yotecuidosiempre.cl](https://yotecuidosiempre.cl/) | Corta y simple; teléfono arriba; preguntas que responden dudas reales | Sin precios; letra chica; fotos genéricas |
+| [theoduloz.cl](https://www.theoduloz.cl/) | Ficha de producto clara (foto sobre blanco, precio grande); frase de trayectoria | Carruseles automáticos; menú escondido con 30 categorías; carrito |
+
+## 2. Dirección visual
+
+- **Personalidad, "el maestro ordenado":** cercano, preciso y sin adornos. La página muestra trabajo bien hecho y precios claros.
+- **Lo memorable, en un solo lugar:** la portada pregunta "¿Qué le cuesta más en el baño?", con respuestas grandes para tocar.
+- **Color:** base blanca; texto azul noche `#1F2A44`; color del tema solo en fondos de sección y títulos; amarillo `#FFD84D` solo en sellos de confianza; verde `#157347` exclusivo de WhatsApp.
+- **Fotos:** reales y con luz natural; personas mayores en situaciones cotidianas; productos sobre muro blanco, todos encuadrados igual.
+- **Íconos:** de línea (trazo 2 px, puntas redondeadas), siempre con texto.
+- **Bordes:** botones 12 px, tarjetas 20 px, fotos 24 px. Casi sin sombras: solo la barra fija.
+- **Espaciado:** 20 px a los lados en 360 px; 56 px entre secciones en celular, 96 px en computador; máximo 65 caracteres por línea.
+- **Tipografía:** solo Atkinson Hyperlegible, regular y negrita, sin mayúsculas sostenidas. 18 px texto, 20 px destacado, 22 px subtítulo, 28 px título de sección, 32 px título principal (44 px en computador).
+- **Movimiento:** solo como respuesta a una acción (al elegir una opción se marca y cambia el total, 150 ms). Nada se mueve solo.
+- **Tono:** de usted, en español chileno simple.
+
+## 3. Páginas (celular de 360 px)
+
+**En todas las páginas: barra de contacto fija abajo (RF-07).** "Cotizar por WhatsApp" (verde) y "Llamar" (`tel:+56973812422`). En la ficha de producto muestra el precio elegido y "Cotizar por WhatsApp".
+
+### Inicio
+
+1. **Encabezado:** logo y botón "Menú" con texto, que al tocarlo abre: Productos y precios · Envíos e instalación · Preguntas frecuentes · Contacto.
+2. **Portada:** "Barras de seguridad para el baño, instaladas en su casa". "Para bañarse y usar el WC sin miedo a caerse. Instalamos en toda la Región Metropolitana y enviamos a todo Chile." Sellos: 10 años instalando · Garantía de 6 meses · Precios con IVA incluido. Foto real de una barra instalada.
+3. **"¿Qué le cuesta más en el baño?"** (acción principal). "Toque la que más se parezca a su caso."
+   - Pararse o sentarse en el WC → Barra de seguridad para baño
+   - Entrar o salir de la ducha → Barra de seguridad para baño
+   - Afirmarse junto a la tina sin estorbar el paso → Barra plegable
+   - Pasar la pierna por el borde de la tina → Rebaje de tina
+   - No estoy seguro → WhatsApp con el mensaje de asesoría
+4. **Nuestros productos:** tarjetas con foto, nombre, "Ideal para", dos precios y "Ver detalle y precios".
+5. **¿Por qué instalada y no comprarla en la ferretería?** *Oculta hasta que el dueño confirme los datos.*
+6. **Quién va a su casa:** foto, nombre y experiencia del técnico. *Oculta hasta recibir foto y nombre.*
+7. **Cómo funciona,** en 3 pasos: escríbanos o llámenos → le confirmamos precio y día → lo instalamos o se lo enviamos.
+8. **Reseñas:** oculta mientras no haya (RF-30).
+9. **¿Dónde atendemos?** Región Metropolitana (lo instalamos) y regiones (se lo enviamos con manual).
+10. **Preguntas frecuentes:** las 3 más importantes.
+11. **Cierre:** "¿No sabe cuál necesita?" con el botón de asesoría.
+12. **Pie de página:** horario, teléfono, cobertura, garantía y nombre de quien vende (sin RUT).
+
+### Catálogo `/productos`
+
+"Productos y precios". "Todos los precios incluyen IVA. Toque un producto para ver sus medidas y cotizar." Tarjetas en una columna; un agotado muestra "Agotado" y "Escríbanos para saber cuándo vuelve". Al final, "¿No sabe cuál elegir?" con asesoría. Filtros por zona solo con más de 6 productos.
+
+### Ficha de producto `/productos/[slug]`
+
+1. "← Volver a productos".
+2. Foto principal y miniaturas que se tocan ("Foto 1 de 4"); nunca se mueven solas.
+3. Nombre, descripción e "Ideal para".
+4. "1. Elija el tamaño" (solo si hay más de una variante; la primera viene marcada).
+5. "¿Cómo lo quiere?": **Instalado en su casa** ("Solo Región Metropolitana. Lo instalamos en hasta 10 días hábiles.") o **Solo el producto** ("Se lo enviamos a todo Chile por Starken, con su manual de instalación. El envío se paga aparte.").
+6. Total con IVA, "Cotizar por WhatsApp" y "Se abre WhatsApp con su consulta ya escrita. Solo tiene que enviarla." Fuera de horario: "Le responderemos el próximo día hábil desde las 9:00."
+7. Detalles: material, medidas, carga máxima (solo si el fabricante la informa), manual PDF.
+8. Garantía: "6 meses, para el producto y la instalación." "Visita técnica por fallas fuera de garantía: $60.000." (**TODO** confirmar redacción).
+9. Otros productos.
+
+### Despacho e instalación
+
+Región Metropolitana · Regiones · Cómo pagar · Garantía y cambios · Quién vende. Acción: cotizar.
+
+### Preguntas frecuentes
+
+Acordeón que se abre al tocar. Tipos de muro: "Se instalan en muros de hormigón o ladrillo. En tabique se necesita un refuerzo interior; nuestro técnico revisa su muro antes de instalar." (**TODO** confirmar). Peso: depende del modelo; sin cifra general.
+
+### Contacto
+
+"Le responde directamente el técnico." Botones "Escribir por WhatsApp" y "Llamar al +56 9 7381 2422". "Le respondemos en minutos, de lunes a viernes de 9:00 a 19:00." Sin local: vamos a su casa o se lo enviamos.
+
+## 4. Recorrido de cotización
+
+Un hijo busca "barra de seguridad baño adulto mayor" y llega a la ficha de la barra de baño:
+
+1. Toca "Instalado en su casa · $75.000" → **toque 1**
+2. Toca "Cotizar por WhatsApp" → **toque 2**
+3. WhatsApp se abre con el mensaje escrito; lo envía (ya fuera de la página).
+
+**2 toques desde la ficha (RNF-07).** Si llega al inicio, suma 1 toque: la situación que lo describe en "¿Qué le cuesta más en el baño?".
+
+## 5. Componentes
+
+Públicos: `BotonWhatsApp`, `BotonLlamar`, `BarraContacto`, `Encabezado` con menú, `SelloConfianza`, `SelectorSituacion`, `TarjetaProducto`, `GaleriaFotos`, `SelectorVariante`, `SelectorOpcion`, `ResumenPrecio`, `AvisoFueraHorario`, `TablaComparacion`, `PresentacionTecnico`, `PasosComoFunciona`, `BloqueCobertura`, `Acordeon`, `EtiquetaAgotado`, `PiePagina`.
+
+Panel del dueño: `CampoTexto`, `CampoPrecio`, `Interruptor` (siempre con texto), `SubirArchivo`, `ConfirmarBorrado`, `AvisoGuardado`, `FilaProducto`, `VistaPreviaTema`.
+
+## 6. Panel del dueño (resumen)
+
+Uso principal desde el celular, una tarea por pantalla, mismos tamaños y tipografía que la página pública. Login y restablecer contraseña; inicio del panel con resumen y accesos; productos con interruptores "Agotado" y "En el inicio" en la lista; edición en bloques (datos, fotos, tamaños y precios, manual, zona de peligro); reseñas con "Publique solo reseñas que el cliente le autorizó"; "Cotizaciones por WhatsApp" por mes; "Colores de la página" con vista previa de cada tema. Todo cambio se confirma con palabras; borrar pide confirmación con el nombre del producto.

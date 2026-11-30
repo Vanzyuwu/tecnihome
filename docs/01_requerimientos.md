@@ -33,15 +33,15 @@ Cada requerimiento tiene un código (RF para funcionales, RNF para no funcionale
 **Contexto del negocio**
 
 - Nombre: Tecnihome ayudando con sentido (antes se usaba "Accesorios con sentido")
-- Qué vende: accesorios para personas con movilidad reducida (ej. barra de baño: $35.000 solo / $75.000 con instalación y visita técnica)
+- Qué vende: accesorios para personas con movilidad reducida (ej. barra de baño: $35.000 solo / $75.000 con instalación)
 - Público: adultos mayores y sus familias
-- Instalación: en toda la Región Metropolitana, en un plazo de 10 días hábiles; visita técnica de $60.000; a regiones se envía el producto con un manual de instalación en PDF
+- Instalación: en toda la Región Metropolitana, en un plazo de 10 días hábiles; visita técnica por fallas fuera de garantía de $60.000; a regiones se envía el producto con un manual de instalación en PDF
 - Despacho: a domicilio por Starken (unas 48 horas a regiones), con costo según la empresa de envío; sin retiro en persona
 - Pagos: transferencia, efectivo o link de pago con tarjeta, acordados por WhatsApp; se paga antes del envío o la instalación; boleta o factura
-- Atención: lunes a viernes de 9:00 a 19:00; responde el técnico; garantía de 6 meses y acepta cambios
+- Atención: lunes a viernes de 9:00 a 19:00 (no atiende fines de semana); responde el técnico, en minutos dentro del horario; garantía de 6 meses que cubre el producto y la instalación, y acepta cambios
 - Contacto: WhatsApp +56 9 7381 2422 (WhatsApp normal; se recomienda Business); sin redes sociales por ahora. Vende como persona natural, con 10 años de experiencia
 - Sin local físico: las entregas y visitas se coordinan en el domicilio del cliente
-- Visita técnica: $60.000, se cobra aparte del producto
+- Visita técnica: $60.000, solo por fallas fuera de garantía (el precio "con instalación" ya incluye la instalación)
 - Cambios: si el producto llega roto o no es lo que el cliente buscaba
 - El rebaje de tina también se vende a regiones, con su manual de instalación
 
@@ -77,7 +77,7 @@ Cada requerimiento tiene un código (RF para funcionales, RNF para no funcionale
 | RF-04 | Selector de opción | Permite elegir *Solo accesorio* o *Con instalación (Región Metropolitana)*; para regiones indica que incluye manual de instalación | Alta |
 | RF-05 | Cotizar por WhatsApp | Abre WhatsApp con un mensaje prellenado: producto, opción elegida, precio y link a la ficha | Alta |
 | RF-06 | Botón de asesoría | Botón "No sé cuál necesito" que abre WhatsApp con un mensaje pidiendo orientación | Alta |
-| RF-07 | Botón flotante | Botón de WhatsApp visible en todas las páginas | Alta |
+| RF-07 | Barra de contacto fija | Barra fija abajo en todas las páginas con "Cotizar por WhatsApp" y "Llamar"; en la ficha de producto muestra el precio elegido y el botón de cotizar | Alta |
 | RF-08 | Aviso fuera de horario | Fuera de lunes a viernes de 9:00 a 19:00 (hora de `America/Santiago`) muestra "Te responderemos el próximo día hábil desde las 9:00"; por ahora no considera feriados | Media |
 | RF-09 | Producto agotado | Un producto agotado se muestra con la palabra "Agotado" y sin botón de cotizar | Media |
 | RF-10 | Despacho, pagos e instalación | Página que explica en palabras simples la cobertura, los envíos a regiones, los medios de pago y la instalación | Alta |
@@ -124,12 +124,12 @@ Cada requerimiento tiene un código (RF para funcionales, RNF para no funcionale
 
 | ID | Categoría | Requerimiento | Prioridad |
 | --- | --- | --- | --- |
-| RNF-01 | Accesibilidad | Texto normal de 18 px como mínimo; títulos de 28 a 32 px; tipografía Atkinson Hyperlegible | Alta |
+| RNF-01 | Accesibilidad | Texto normal de 18 px como mínimo; títulos de 28 a 32 px (el título principal llega a 44 px en computador); tipografía Atkinson Hyperlegible | Alta |
 | RNF-02 | Accesibilidad | Contraste mínimo de 4,5:1 entre texto y fondo en todos los temas | Alta |
 | RNF-03 | Accesibilidad | Botones de al menos 48 px de alto, con texto y no solo ícono | Alta |
 | RNF-04 | Accesibilidad | El color nunca es la única señal (ej. "Agotado" escrito con palabras) | Alta |
 | RNF-05 | Accesibilidad | El diseño no se rompe al agrandar el texto con el zoom del navegador | Alta |
-| RNF-06 | Usabilidad | Lenguaje simple, sin tecnicismos; pocas opciones por pantalla y sin animaciones que distraigan | Alta |
+| RNF-06 | Usabilidad | Lenguaje simple, sin tecnicismos; pocas opciones por pantalla y sin animaciones que distraigan; se trata al visitante de usted | Alta |
 | RNF-07 | Usabilidad | Cotizar un producto toma como máximo 2 toques desde su ficha | Alta |
 | RNF-08 | Usabilidad | El panel del dueño se puede usar sin conocimientos técnicos | Alta |
 | RNF-09 | Diseño | El botón de WhatsApp es siempre verde (#157347), en todos los temas | Media |
@@ -142,7 +142,7 @@ Cada requerimiento tiene un código (RF para funcionales, RNF para no funcionale
 | RNF-16 | SEO | Cada página tiene título y descripción propios; vista previa al compartir (Open Graph) | Media |
 | RNF-17 | Mantenibilidad | Código en TypeScript, repositorio en GitHub con README; agregar un producto no requiere cambiar código; agregar un tema es solo sumar un grupo de colores | Media |
 | RNF-18 | Disponibilidad | Hosting en Vercel y base de datos en Supabase, en planes gratuitos al inicio | Media |
-| RNF-19 | Legal | Precios con IVA incluido; condiciones de garantía, despacho e instalación visibles (Ley del Consumidor); se muestra quién vende | Alta |
+| RNF-19 | Legal | Precios con IVA incluido; condiciones de garantía, despacho e instalación visibles (Ley del Consumidor); se muestra quién vende con el nombre del dueño, sin RUT (vende como persona natural y publicarlo expone sus datos) | Alta |
 
 **Seguridad**
 

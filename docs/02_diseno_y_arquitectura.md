@@ -49,17 +49,18 @@ No usar: amarillo ni naranja como color de texto sobre fondo claro (1,4:1 y 2,5:
 
 **Tipografía:** Atkinson Hyperlegible (Google Fonts). Texto 18 px mínimo; títulos 28–32 px, salvo el título principal de la portada, que llega a 44 px en pantallas grandes; interlineado 1,6.
 
-**Estilo de la página (decidido el 30/11)**
+**Dirección visual (aprobada el 30/11; detalle completo en [04_propuesta_ux.md](04_propuesta_ux.md))**
 
-Referencias: [mentoracare.cl](https://mentoracare.cl/servicios), [situ.care](https://situ.care/), [yotecuidosiempre.cl](https://yotecuidosiempre.cl/) y [theoduloz.cl](https://www.theoduloz.cl/). De ellas se toma:
-
-- Fotos grandes de personas mayores y de baños reales (no dibujos), con esquinas muy redondeadas
-- Portada dividida: texto a la izquierda, foto a la derecha con una tarjeta flotante encima; una parte del título en el color del tema
-- Barra superior con cobertura, horario y teléfono; botón "Cotizar" verde en el encabezado
-- Franja de confianza con cifras (10 años, 6 meses de garantía, 10 días hábiles, todo Chile)
-- Tarjetas de producto con foto, chips de "Ideal para" y los dos precios lado a lado
-- Tarjetas de beneficios en tonos pastel; "Cómo funciona" con pasos numerados unidos por una línea
-- Secciones alternadas entre fondo claro, fondo de sección y azul noche
+- Personalidad: "el maestro ordenado": cercano, preciso y sin adornos; muestra trabajo bien hecho y precios claros
+- Lo memorable está en un solo lugar: el selector "¿Qué le cuesta más en el baño?" en la portada; todo lo demás es tranquilo
+- Color: base blanca, texto azul noche, color del tema para fondos de sección y títulos, amarillo solo en sellos de confianza, verde solo para WhatsApp
+- Fotos reales con luz natural: baños de verdad, manos tomando la barra; productos sobre muro blanco, todos encuadrados igual
+- Íconos de línea (trazo 2 px, puntas redondeadas), siempre con texto; sin emojis
+- Bordes por jerarquía: botones 12 px, tarjetas 20 px, fotos 24 px; casi sin sombras (solo la barra fija)
+- Espaciado: 20 px a los lados en 360 px; 56 px entre secciones en celular y 96 px en computador; líneas de máximo 65 caracteres
+- Movimiento solo como respuesta a una acción (elegir una opción); nada se mueve solo
+- Tono: de usted, en español chileno simple
+- Sin carruseles, pop-ups, menús por hover, íconos sin texto, letra gris clara, degradados ni palabras destacadas en otro color dentro de los títulos
 
 Mientras no lleguen las fotos y el logo del dueño, se usan fotos de muestra de Unsplash (solo en desarrollo; `images.unsplash.com` está permitido en `next.config.ts` y se quita antes de publicar) y un logo provisorio.
 
@@ -78,7 +79,7 @@ Mientras no lleguen las fotos y el logo del dueño, se usan fotos de muestra de 
 | `/` | Inicio | Quién es, qué vende, "cómo funciona" en 3 pasos, destacados, reseñas, WhatsApp | RF-01 |
 | `/productos` | Catálogo | Tarjetas con foto, nombre y precio "desde" | RF-02 |
 | `/productos/[slug]` | Ficha de producto | Fotos, descripción, selector de opción, botón de cotizar | RF-03, RF-04, RF-05 |
-| `/despacho-e-instalacion` | Despacho, pagos e instalación | Instalación en toda la Región Metropolitana (10 días hábiles, visita técnica $60.000), envíos a regiones con manual, pagos | RF-10 |
+| `/despacho-e-instalacion` | Despacho, pagos e instalación | Instalación en toda la Región Metropolitana (10 días hábiles; garantía de 6 meses para producto e instalación; visita técnica por fallas fuera de garantía $60.000), envíos a regiones con manual, pagos | RF-10 |
 | `/preguntas-frecuentes` | Preguntas frecuentes | Acordeón | RF-11 |
 | `/contacto` | Contacto | WhatsApp, horario (lunes a viernes, 9:00–19:00) y cobertura | RF-12 |
 | `/admin/login` | Ingreso del dueño | Correo y contraseña, link "Olvidé mi contraseña"; **queda fuera de la protección del proxy** | RF-15 |
@@ -93,7 +94,7 @@ Mientras no lleguen las fotos y el logo del dueño, se usan fotos de muestra de 
 
 Todo `/admin/*` (salvo login y restablecer contraseña) pasa por `proxy.ts` (en Next.js 16, `middleware` se renombró a `proxy`) y, además, cada página y server action del panel verifica que el usuario sea admin.
 
-En todas las páginas públicas: botón flotante de WhatsApp (RF-07) y pie de página con horario y quién vende (sin redes sociales por ahora).
+En todas las páginas públicas: barra de contacto fija abajo (RF-07) con "Cotizar por WhatsApp" y "Llamar" (`tel:+56973812422`), y pie de página con horario y el nombre de quien vende, sin RUT (sin redes sociales por ahora). En la ficha de producto la barra muestra el precio elegido y el botón de cotizar.
 
 ## 3. Cotización por WhatsApp
 
@@ -178,7 +179,7 @@ Todas las tablas se crean el martes, en migraciones SQL dentro de `supabase/migr
 | `admins` | `user_id` (referencia a `auth.users`) | Solo admin | Nadie desde la app (se carga a mano) |
 | `categorias` | `id`, `nombre`, `orden` | Público | Solo admin |
 | `productos` | `id`, `slug`, `nombre`, `descripcion`, `material`, `medidas`, `categoria_id`, `fotos` (lista de rutas en el bucket `fotos`), `foto_principal`, `manual_pdf` (ruta en el bucket `manuales`, nullable; RF-28/RF-29), `agotado`, `destacado`, `activo`, `creado_en` | Público (solo `activo = true`) | Solo admin |
-| `variantes` | `id`, `producto_id`, `nombre` (ej. "60 cm"), `descripcion`, `precio_solo`, `precio_instalado`, `orden`, `activo` | Público (solo activas) | Solo admin |
+| `variantes` | `id`, `producto_id`, `nombre` (ej. "60 cm"), `descripcion`, `precio_solo`, `precio_instalado`, `carga_maxima_kg` (opcional: dato del fabricante; la ficha lo muestra solo si existe, nunca una cifra general), `orden`, `activo` | Público (solo activas) | Solo admin |
 | `clics` | `id`, `producto_id` (nullable para asesoría/flotante), `variante_id` (nullable), `tipo` (`producto`, `asesoria`, `general`), `opcion` (`solo`, `instalado`, nullable), `creado_en` | Solo admin | Solo vía función `registrar_clic` |
 | `limite_clics` | `hash`, `cantidad`, `creado_en` | Nadie desde la app | Solo vía función `registrar_clic` |
 | `configuracion` | `id` (fila única), `tema` (`calido`, `calma`, `fresco`, `energia`) | Público | Solo admin |

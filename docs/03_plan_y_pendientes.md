@@ -34,12 +34,12 @@ Sin los productos y las fotos no se puede armar el catálogo; es lo más urgente
 - [ ] ❓ **Textos de las reseñas**, con permiso de cada cliente (la sección se construye vacía)
 - [ ] ❓ **Mensaje fuera de horario:** proponerle el texto por defecto
 - [ ] ❓ **Mantención de la página** después del lanzamiento: conversarlo
-- [ ] ❓ **Garantía:** confirmar si los 6 meses cubren también la instalación
-- [ ] ❓ **Visita técnica:** los requerimientos dicen "barra de baño $75.000 con instalación y visita técnica" y también "visita técnica $60.000, se cobra aparte". ¿El precio instalado ya incluye la visita, o se suman $60.000? (mientras tanto, el inicio no muestra el precio de la visita)
-- [ ] ❓ **Quién vende en el pie de página:** cómo mostrar nombre y RUT (por ahora: "persona natural con 10 años de experiencia")
+- [ ] ❓ **Redacción de la visita técnica:** confirmar "Visita técnica por fallas fuera de garantía: $60.000" (marcado con TODO en el código)
 - [ ] Logo de Tecnihome (llega esta semana)
 - [ ] **Foto y nombre del técnico** para la sección "Quién va a tu casa" (el dueño aceptó; falta recibirlos)
-- [ ] ❓ **Datos técnicos para preguntas frecuentes:** en qué tipos de pared se puede instalar (cerámica, tabique, etc.), cuánto peso aguanta cada barra y si atiende fines de semana
+- [ ] ❓ **Tipos de muro:** confirmar la respuesta "Se instalan en muros de hormigón o ladrillo. En tabique se necesita un refuerzo interior; nuestro técnico revisa su muro antes de instalar." (marcada con TODO)
+- [ ] **Carga máxima de cada barra:** dato del fabricante por modelo, para `variantes.carga_maxima_kg`
+- [ ] **Fotos reales** de alguna instalación terminada, para la portada
 
 ## 2. Decisiones tomadas
 
@@ -50,14 +50,14 @@ Sin los productos y las fotos no se puede armar el catálogo; es lo más urgente
 | Productos del lanzamiento | Barra de baño ($35.000 / $75.000 instalada); barra de acero inoxidable plegable para tina ($45.000 / $85.000); rebaje de tina antideslizante de fibra de vidrio ($180.000 / $320.000) | Requerimientos RF-02, RF-03 |
 | Variantes | Los productos tienen versiones con precios distintos: se modelan como variantes; para desarrollar se usan variantes y fotos de muestra de internet, que se reemplazan por las reales | Requerimientos RF-26, RF-27; Diseño §5 |
 | Zona de instalación | Toda la Región Metropolitana; plazo de 10 días hábiles; regiones reciben el producto con manual en PDF (también el rebaje de tina) | Requerimientos RF-04, RF-28 |
-| Visita técnica | $60.000, se cobra aparte del producto | Requerimientos RF-10 |
+| Visita técnica | El precio "con instalación" ya incluye la instalación. Los $60.000 son una visita técnica posterior por fallas fuera de garantía | Requerimientos §1, RF-10 |
 | Despacho | Starken, unas 48 horas a regiones; solo a domicilio; no hay local, la entrega se coordina en el domicilio del cliente | Requerimientos RF-10 |
 | Pagos | Transferencia, efectivo o link de pago con tarjeta; pago antes del envío o la instalación; boleta o factura | Requerimientos RF-10 |
-| Garantía | 6 meses; cambios si el producto llega roto o no es lo que el cliente buscaba | Requerimientos RF-10, RNF-19 |
-| Atención | Lunes a viernes, 9:00 a 19:00; responde el técnico | Requerimientos RF-08 |
+| Garantía | 6 meses, cubre el producto y la instalación; cambios si el producto llega roto o no es lo que el cliente buscaba | Requerimientos RF-10, RNF-19 |
+| Atención | Lunes a viernes, 9:00 a 19:00; no atiende fines de semana; responde el técnico. Texto: "Le respondemos en minutos, de lunes a viernes de 9:00 a 19:00" (sin número exacto de minutos) | Requerimientos RF-08 |
 | WhatsApp | Usa WhatsApp normal; se recomienda pasar a WhatsApp Business | Requerimientos RF-05 |
 | Redes sociales | No tiene; la página sale sin redes | Requerimientos RF-12 |
-| Quién vende | Persona natural, 10 años de experiencia; RUT y correo recibidos (están en el formulario) | Requerimientos RNF-19 |
+| Quién vende | Persona natural, 10 años de experiencia. En la página va solo su nombre; el RUT no se publica | Requerimientos RNF-19 |
 | Panel | El dueño se maneja bien con la tecnología (5 de 5) | Requerimientos RNF-08 |
 | Colores | 4 temas (Cálido, Calma, Fresco, Energía) que el dueño elige; WhatsApp siempre verde | Diseño §1 |
 | Tipografía | Atkinson Hyperlegible, 18 px mínimo | Diseño §1 |
@@ -72,8 +72,13 @@ Sin los productos y las fotos no se puede armar el catálogo; es lo más urgente
 | CSP | ISR con CSP estática sin *nonce*: la velocidad y la disponibilidad pesan más | Requerimientos RNF-25; Diseño §6 |
 | Límite de clics | Hash de IP + user agent con sal diaria, borrado a las 24 horas; registro en segundo plano | Requerimientos RNF-15, RNF-26; Diseño §5 |
 | Horario | Hora de `America/Santiago`, sin feriados por ahora | Requerimientos RF-08 |
-| Inicio adelantado | El lunes se construyó el inicio completo (RF-01), con encabezado, pie y botón flotante (RF-07), usando los 3 productos con datos de ejemplo en `lib/datos-ejemplo.ts`; el martes se conecta a Supabase y ese archivo se borra | Plan §3 |
-| Estilo visual | Rediseño del inicio basado en mentoracare.cl, situ.care, yotecuidosiempre.cl y theoduloz.cl: fotos grandes, portada dividida, franja de cifras, tarjetas con "Ideal para" | Diseño §1 |
+| Inicio adelantado | El lunes se construye el inicio (RF-01) y una ficha simple de producto con datos de ejemplo en `lib/datos-ejemplo.ts`, para probar el recorrido de 2 toques; el martes se conecta a Supabase y ese archivo se borra | Plan §3 |
+| Propuesta UX/UI | Aprobada: dirección visual, páginas sección por sección, recorrido y componentes | Diseño §1; [04_propuesta_ux.md](04_propuesta_ux.md) |
+| Tono | Se trata al visitante de usted | Requerimientos RNF-06 |
+| Barra de contacto | Barra fija abajo con WhatsApp y Llamar reemplaza al botón flotante | Requerimientos RF-07 |
+| Título principal | 32 px en celular, 44 px en computador | Requerimientos RNF-01 |
+| Secciones sin datos | "Quién va a su casa" y la comparación con la ferretería quedan ocultas hasta tener datos reales: no se publica nada inventado | 04 §3 |
+| Carga máxima | Sin cifra general: cada variante tiene `carga_maxima_kg` opcional con el dato del fabricante | Diseño §5 |
 | Llamadas | El número +56 9 7381 2422 también recibe llamadas: la página ofrece "Llamar" junto a WhatsApp | Requerimientos RF-12 |
 | "Más pedido" | No se muestra la etiqueta de producto más pedido: el negocio aún no tiene datos para saberlo | Diseño §1 |
 | Fotos de muestra | Fotos de Unsplash solo en desarrollo; antes de publicar se reemplazan por las del dueño y se quita `images.unsplash.com` de `next.config.ts` | Diseño §1, §5 |
@@ -100,7 +105,7 @@ De lunes a jueves se construye; el viernes queda de colchón por si algo se atra
 - [ ] Página de inicio: conectarla a Supabase (la versión con datos de ejemplo se hizo el lunes)
 - [ ] Catálogo
 - [ ] Ficha de producto con selector *Solo accesorio / Con instalación (Región Metropolitana) y selector de variante*
-- [ ] Links de WhatsApp con mensaje por producto y botón flotante
+- [ ] Registro de clics de WhatsApp (la barra fija y los links de cotización ya están desde el lunes)
 - [ ] 🔒 RLS activado en todas las tablas, con tabla `admins` para los permisos de escritura
 - [ ] 🔒 Buckets de Storage con lectura pública y escritura solo admin: `fotos` (solo imágenes, 5 MB máximo) y `manuales` (solo PDF, 10 MB máximo)
 - [ ] 🔒 La secret key de Supabase nunca en el frontend ni con prefijo `NEXT_PUBLIC_`
