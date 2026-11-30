@@ -23,7 +23,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   // `configuracion`, con "Cálido" como respaldo si la base no responde.
   return (
     <html lang="es-CL" data-tema={TEMA_POR_DEFECTO} className={atkinson.variable}>
-      <body className="min-h-dvh antialiased">{children}</body>
+      <body className="flex min-h-dvh flex-col antialiased">{children}</body>
     </html>
   );
 }

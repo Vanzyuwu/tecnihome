@@ -5,16 +5,25 @@ type Props = {
   texto?: string;
   /** Mensaje que llega prellenado a WhatsApp. */
   mensaje?: string;
+  /** "principal": verde lleno. "secundario": borde verde sobre blanco. */
+  estilo?: "principal" | "secundario";
   className?: string;
 };
 
+const ESTILOS = {
+  principal: "bg-whatsapp text-white hover:bg-whatsapp-hover",
+  secundario:
+    "border-2 border-whatsapp bg-white text-whatsapp hover:bg-whatsapp hover:text-white",
+};
+
 /**
- * Botón verde de WhatsApp (#157347 en todos los temas, RNF-09).
+ * Botón de WhatsApp, siempre verde #157347 en todos los temas (RNF-09).
  * El registro de clics (RF-13) se agrega el martes.
  */
 export function BotonWhatsApp({
   texto = "Escríbenos por WhatsApp",
   mensaje = MENSAJE_GENERAL,
+  estilo = "principal",
   className = "",
 }: Props) {
   return (
@@ -22,7 +31,7 @@ export function BotonWhatsApp({
       href={linkConMensaje(mensaje)}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-whatsapp px-6 py-3 text-lg font-bold text-white hover:bg-whatsapp-hover ${className}`}
+      className={`inline-flex min-h-14 items-center justify-center gap-3 rounded-xl px-6 py-3 text-lg font-bold transition-colors ${ESTILOS[estilo]} ${className}`}
     >
       <IconoWhatsApp />
       <span>{texto}</span>
@@ -31,13 +40,13 @@ export function BotonWhatsApp({
   );
 }
 
-function IconoWhatsApp() {
+export function IconoWhatsApp({ tamano = 28 }: { tamano?: number }) {
   return (
     <svg
       aria-hidden="true"
       viewBox="0 0 24 24"
-      width="28"
-      height="28"
+      width={tamano}
+      height={tamano}
       fill="currentColor"
       className="shrink-0"
     >

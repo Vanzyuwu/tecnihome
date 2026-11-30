@@ -35,6 +35,8 @@ Sin los productos y las fotos no se puede armar el catálogo; es lo más urgente
 - [ ] ❓ **Mensaje fuera de horario:** proponerle el texto por defecto
 - [ ] ❓ **Mantención de la página** después del lanzamiento: conversarlo
 - [ ] ❓ **Garantía:** confirmar si los 6 meses cubren también la instalación
+- [ ] ❓ **Visita técnica:** los requerimientos dicen "barra de baño $75.000 con instalación y visita técnica" y también "visita técnica $60.000, se cobra aparte". ¿El precio instalado ya incluye la visita, o se suman $60.000? (mientras tanto, el inicio no muestra el precio de la visita)
+- [ ] ❓ **Quién vende en el pie de página:** cómo mostrar nombre y RUT (por ahora: "persona natural con 10 años de experiencia")
 - [ ] Logo de Tecnihome (llega esta semana)
 
 ## 2. Decisiones tomadas
@@ -68,6 +70,8 @@ Sin los productos y las fotos no se puede armar el catálogo; es lo más urgente
 | CSP | ISR con CSP estática sin *nonce*: la velocidad y la disponibilidad pesan más | Requerimientos RNF-25; Diseño §6 |
 | Límite de clics | Hash de IP + user agent con sal diaria, borrado a las 24 horas; registro en segundo plano | Requerimientos RNF-15, RNF-26; Diseño §5 |
 | Horario | Hora de `America/Santiago`, sin feriados por ahora | Requerimientos RF-08 |
+| Inicio adelantado | El lunes se construyó el inicio completo (RF-01), con encabezado, pie y botón flotante (RF-07), usando los 3 productos con datos de ejemplo en `lib/datos-ejemplo.ts`; el martes se conecta a Supabase y ese archivo se borra | Plan §3 |
+| Imágenes de producto | Mientras no lleguen las fotos reales se usan dibujos simples (SVG), no fotos de internet en la página publicada | Diseño §5 |
 
 ## 3. Plan de trabajo (30 nov – 4 dic)
 
@@ -88,7 +92,7 @@ De lunes a jueves se construye; el viernes queda de colchón por si algo se atra
 
 - [ ] Tablas en Supabase: `admins`, `productos`, `variantes`, `categorias`, `clics`, `limite_clics`, `configuracion` y `resenas`, con sus reglas RLS
 - [ ] Cargar la barra de baño y 2 productos de ejemplo
-- [ ] Página de inicio
+- [ ] Página de inicio: conectarla a Supabase (la versión con datos de ejemplo se hizo el lunes)
 - [ ] Catálogo
 - [ ] Ficha de producto con selector *Solo accesorio / Con instalación (Región Metropolitana) y selector de variante*
 - [ ] Links de WhatsApp con mensaje por producto y botón flotante

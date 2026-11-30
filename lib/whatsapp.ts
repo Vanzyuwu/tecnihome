@@ -16,6 +16,14 @@ export const MENSAJE_GENERAL =
 export const MENSAJE_ASESORIA =
   "Hola, no sé qué producto necesito. ¿Me pueden orientar?";
 
+/** Número para mostrar en pantalla (el link usa WHATSAPP). */
+export const WHATSAPP_VISIBLE = "+56 9 7381 2422";
+
+/** Consulta por un producto desde su tarjeta (antes de elegir opción). */
+export function mensajeConsultaProducto(nombre: string) {
+  return `Hola, me interesa este producto: *${nombre}*. ¿Me pueden cotizar?`;
+}
+
 export type Opcion = "solo" | "instalado";
 
 /** Arma el link wa.me con el mensaje codificado. */
