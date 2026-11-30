@@ -82,7 +82,7 @@ Cada requerimiento tiene un código (RF para funcionales, RNF para no funcionale
 | RF-09 | Producto agotado | Un producto agotado se muestra con la palabra "Agotado" y sin botón de cotizar | Media |
 | RF-10 | Despacho, pagos e instalación | Página que explica en palabras simples la cobertura, los envíos a regiones, los medios de pago y la instalación | Alta |
 | RF-11 | Preguntas frecuentes | Página con preguntas y respuestas en formato acordeón | Media |
-| RF-12 | Contacto | WhatsApp, horario y zona de cobertura; links a redes solo si el dueño las crea más adelante | Alta |
+| RF-12 | Contacto | WhatsApp, llamada telefónica al mismo número, horario y zona de cobertura; links a redes solo si el dueño las crea más adelante | Alta |
 | RF-13 | Registro de clics | Cada clic en un botón de WhatsApp se guarda con el producto y la fecha | Media |
 | RF-14 | Tema de colores | El sitio se muestra con el tema elegido por el dueño en el panel | Media |
 

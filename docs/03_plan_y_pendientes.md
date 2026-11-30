@@ -38,6 +38,8 @@ Sin los productos y las fotos no se puede armar el catálogo; es lo más urgente
 - [ ] ❓ **Visita técnica:** los requerimientos dicen "barra de baño $75.000 con instalación y visita técnica" y también "visita técnica $60.000, se cobra aparte". ¿El precio instalado ya incluye la visita, o se suman $60.000? (mientras tanto, el inicio no muestra el precio de la visita)
 - [ ] ❓ **Quién vende en el pie de página:** cómo mostrar nombre y RUT (por ahora: "persona natural con 10 años de experiencia")
 - [ ] Logo de Tecnihome (llega esta semana)
+- [ ] **Foto y nombre del técnico** para la sección "Quién va a tu casa" (el dueño aceptó; falta recibirlos)
+- [ ] ❓ **Datos técnicos para preguntas frecuentes:** en qué tipos de pared se puede instalar (cerámica, tabique, etc.), cuánto peso aguanta cada barra y si atiende fines de semana
 
 ## 2. Decisiones tomadas
 
@@ -72,6 +74,8 @@ Sin los productos y las fotos no se puede armar el catálogo; es lo más urgente
 | Horario | Hora de `America/Santiago`, sin feriados por ahora | Requerimientos RF-08 |
 | Inicio adelantado | El lunes se construyó el inicio completo (RF-01), con encabezado, pie y botón flotante (RF-07), usando los 3 productos con datos de ejemplo en `lib/datos-ejemplo.ts`; el martes se conecta a Supabase y ese archivo se borra | Plan §3 |
 | Estilo visual | Rediseño del inicio basado en mentoracare.cl, situ.care, yotecuidosiempre.cl y theoduloz.cl: fotos grandes, portada dividida, franja de cifras, tarjetas con "Ideal para" | Diseño §1 |
+| Llamadas | El número +56 9 7381 2422 también recibe llamadas: la página ofrece "Llamar" junto a WhatsApp | Requerimientos RF-12 |
+| "Más pedido" | No se muestra la etiqueta de producto más pedido: el negocio aún no tiene datos para saberlo | Diseño §1 |
 | Fotos de muestra | Fotos de Unsplash solo en desarrollo; antes de publicar se reemplazan por las del dueño y se quita `images.unsplash.com` de `next.config.ts` | Diseño §1, §5 |
 
 ## 3. Plan de trabajo (30 nov – 4 dic)
