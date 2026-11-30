@@ -1,51 +1,54 @@
 import { Logo } from "./Logo";
-import { linkConMensaje, MENSAJE_GENERAL, WHATSAPP_VISIBLE } from "@/lib/whatsapp";
+import { LINK_LLAMAR, linkConMensaje, MENSAJE_GENERAL, WHATSAPP_VISIBLE } from "@/lib/whatsapp";
 
 /**
- * Pie de página de todas las páginas públicas: horario, cobertura, garantía
- * y quién vende (RNF-19, Ley del Consumidor). El RUT del vendedor se agrega
- * cuando el dueño confirme cómo quiere mostrarlo.
+ * Pie de página: horario, contacto, cobertura, garantía y quién vende
+ * (RNF-19). Se muestra el nombre del dueño, nunca su RUT.
  */
+// TODO(dueño): reemplazar "una persona natural" por el nombre del dueño cuando lo envíe.
+const QUIEN_VENDE = "una persona natural con 10 años de experiencia";
+
 export function PiePagina() {
   return (
-    <footer className="mt-auto bg-texto text-white">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-2 lg:grid-cols-4">
+    <footer id="contacto" className="mt-auto scroll-mt-4 bg-texto text-white">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-2 lg:grid-cols-4">
         <div className="flex flex-col gap-4">
           <Logo claro />
-          <p>Barras de seguridad y rebaje de tina para adultos mayores, instalados en tu casa.</p>
+          <p>Barras de seguridad y rebaje de tina, instalados en su casa.</p>
         </div>
 
-        <div className="flex flex-col gap-2">
-          <h2 className="text-xl font-bold text-etiqueta">Atención</h2>
-          <p>Lunes a viernes, de 9:00 a 19:00.</p>
+        <div className="flex flex-col gap-1">
+          <h2 className="mb-1 text-xl font-bold">Contacto</h2>
           <a
             href={linkConMensaje(MENSAJE_GENERAL)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-12 w-fit items-center font-bold underline underline-offset-4"
+            className="inline-flex min-h-12 w-fit items-center underline underline-offset-4"
           >
             WhatsApp {WHATSAPP_VISIBLE}
           </a>
+          <a href={LINK_LLAMAR} className="inline-flex min-h-12 w-fit items-center underline underline-offset-4">
+            Llamar al {WHATSAPP_VISIBLE}
+          </a>
+          <p>Lunes a viernes, de 9:00 a 19:00.</p>
         </div>
 
         <div className="flex flex-col gap-2">
-          <h2 className="text-xl font-bold text-etiqueta">Cobertura</h2>
+          <h2 className="mb-1 text-xl font-bold">Dónde atendemos</h2>
           <p>Instalación en toda la Región Metropolitana.</p>
-          <p>Envíos a todo Chile por Starken, con manual de instalación.</p>
+          <p>Envíos a todo Chile por Starken.</p>
         </div>
 
         <div className="flex flex-col gap-2">
-          <h2 className="text-xl font-bold text-etiqueta">Garantía</h2>
-          <p>6 meses de garantía.</p>
-          <p>Cambios si el producto llega dañado o no es lo que buscabas.</p>
+          <h2 className="mb-1 text-xl font-bold">Garantía</h2>
+          <p>6 meses, para el producto y la instalación.</p>
+          <p>Cambios si el producto llega dañado o no es lo que buscaba.</p>
         </div>
       </div>
 
       <div className="border-t border-white/20">
-        {/* pb-28: deja espacio para que el botón flotante no tape el texto */}
-        <p className="mx-auto max-w-6xl px-4 pt-6 pb-28">
-          © 2026 Tecnihome ayudando con sentido · Vende una persona natural con
-          10 años de experiencia · Precios con IVA incluido.
+        <p className="mx-auto max-w-6xl px-5 py-6">
+          Tecnihome ayudando con sentido. Vende {QUIEN_VENDE}. Precios con IVA incluido.
         </p>
       </div>
     </footer>

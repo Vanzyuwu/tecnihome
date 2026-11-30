@@ -1,76 +1,62 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { Producto } from "@/lib/datos-ejemplo";
-import { formatearPrecio, precioDesde } from "@/lib/precios";
-import { mensajeConsultaProducto } from "@/lib/whatsapp";
-import { BotonWhatsApp } from "./BotonWhatsApp";
+import { formatearPrecio } from "@/lib/precios";
+import { IconoFlecha } from "./Iconos";
 
 /**
- * Tarjeta de producto: foto, nombre, para qué sirve, "ideal para" y los
- * dos precios. Un producto agotado lo dice con palabras y no muestra el
- * botón de cotizar (RF-09, RNF-04).
+ * Tarjeta de producto: foto, nombre, "Ideal para" y los dos precios.
+ * Lleva a la ficha, donde se elige la opción y se cotiza.
+ * Un producto agotado lo dice con palabras (RF-09, RNF-04).
  */
 export function TarjetaProducto({ producto }: { producto: Producto }) {
   const varias = producto.variantes.length > 1;
-  const desdeInstalado = Math.min(...producto.variantes.map((v) => v.precio_instalado));
+  const desde = (campo: "precio_solo" | "precio_instalado") =>
+    Math.min(...producto.variantes.map((v) => v[campo]));
+  const href = `/productos/${producto.slug}`;
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-3xl bg-fondo shadow-[0_8px_30px_-12px_rgb(31_42_68/0.25)] ring-1 ring-texto/10">
-      <div className="relative aspect-[4/3]">
+    <article className="flex flex-col overflow-hidden rounded-[20px] border border-texto/15 bg-fondo">
+      <Link href={href} tabIndex={-1} aria-hidden="true" className="relative block aspect-[4/3] bg-seccion">
         <Image
           src={producto.foto.src}
-          alt={producto.foto.alt}
+          alt=""
           fill
           sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
           className="object-cover"
         />
-        {producto.agotado && (
-          <span className="absolute top-4 left-4 rounded-lg bg-texto px-3 py-1 font-bold text-white">
-            Agotado
-          </span>
-        )}
-      </div>
+      </Link>
 
-      <div className="flex flex-1 flex-col gap-4 p-6">
-        <h3 className="text-xl leading-snug font-bold text-titulo">{producto.nombre}</h3>
-        <p>{producto.descripcion}</p>
-
-        <div>
-          <p className="font-bold">Ideal para:</p>
-          <ul className="mt-2 flex flex-wrap gap-2">
-            {producto.idealPara.map((uso) => (
-              <li key={uso} className="rounded-full bg-seccion px-3 py-1">
-                {uso}
-              </li>
-            ))}
-          </ul>
+      <div className="flex flex-1 flex-col gap-4 p-5">
+        <div className="flex flex-col gap-2">
+          {producto.agotado && (
+            <span className="w-fit rounded-lg bg-texto px-3 py-0.5 font-bold text-white">Agotado</span>
+          )}
+          <h3 className="text-[1.375rem] leading-snug font-bold text-titulo">{producto.nombre}</h3>
+          <p>
+            <span className="font-bold">Ideal para: </span>
+            {producto.idealPara.join(", ")}.
+          </p>
         </div>
 
-        <dl className="mt-auto grid grid-cols-2 gap-3 pt-2">
-          <div className="rounded-2xl border-2 border-texto/10 p-3">
-            <dt>Solo accesorio</dt>
-            <dd className="text-xl font-bold">
-              {varias && <span className="sr-only">desde </span>}
-              {formatearPrecio(precioDesde(producto.variantes))}
-            </dd>
+        <dl className="mt-auto flex flex-col divide-y divide-texto/10 border-y border-texto/10">
+          <div className="flex items-baseline justify-between gap-4 py-2">
+            <dt>Solo el producto{varias && ", desde"}</dt>
+            <dd className="font-bold">{formatearPrecio(desde("precio_solo"))}</dd>
           </div>
-          <div className="rounded-2xl border-2 border-titulo bg-titulo/5 p-3">
-            <dt>Instalado en RM</dt>
-            <dd className="text-xl font-bold text-titulo">
-              {varias && <span className="sr-only">desde </span>}
-              {formatearPrecio(desdeInstalado)}
-            </dd>
+          <div className="flex items-baseline justify-between gap-4 py-2">
+            <dt>Instalado en su casa{varias && ", desde"}</dt>
+            <dd className="text-xl font-bold">{formatearPrecio(desde("precio_instalado"))}</dd>
           </div>
         </dl>
-        {varias && <p>Precios desde. Hay varios tamaños o modelos.</p>}
 
-        {producto.agotado ? (
-          <p className="font-bold">Sin stock por ahora.</p>
-        ) : (
-          <BotonWhatsApp
-            texto="Cotizar por WhatsApp"
-            mensaje={mensajeConsultaProducto(producto.nombre)}
-          />
-        )}
+        <Link
+          href={href}
+          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border-2 border-titulo px-5 text-lg font-bold text-titulo hover:bg-seccion"
+        >
+          Ver detalle y precios
+          <IconoFlecha />
+        </Link>
       </div>
     </article>
   );

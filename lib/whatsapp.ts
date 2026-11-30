@@ -19,10 +19,8 @@ export const MENSAJE_ASESORIA =
 /** Número para mostrar en pantalla (el link usa WHATSAPP). */
 export const WHATSAPP_VISIBLE = "+56 9 7381 2422";
 
-/** Consulta por un producto desde su tarjeta (antes de elegir opción). */
-export function mensajeConsultaProducto(nombre: string) {
-  return `Hola, me interesa este producto: *${nombre}*. ¿Me pueden cotizar?`;
-}
+/** El mismo número recibe llamadas (confirmado por el dueño). */
+export const LINK_LLAMAR = "tel:+56973812422";
 
 export type Opcion = "solo" | "instalado";
 
@@ -42,7 +40,7 @@ export function linkCotizacion(
   const mensaje =
     `Hola, quiero cotizar este producto:\n` +
     `*${producto.nombre}*${variante ? ` – ${variante.nombre}` : ""}\n` +
-    `Opción: ${opcion === "instalado" ? "con instalación" : "solo el accesorio"}\n` +
+    `Opción: ${opcion === "instalado" ? "instalado en mi casa" : "solo el producto"}\n` +
     `Precio: $${precio.toLocaleString("es-CL")}\n` +
     `Lo vi aquí: ${url}`;
   return linkConMensaje(mensaje);

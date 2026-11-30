@@ -5,33 +5,28 @@ type Props = {
   texto?: string;
   /** Mensaje que llega prellenado a WhatsApp. */
   mensaje?: string;
-  /** "principal": verde lleno. "secundario": borde verde sobre blanco. */
-  estilo?: "principal" | "secundario";
+  /** Link ya armado (cotización); si no viene, se arma con `mensaje`. */
+  href?: string;
   className?: string;
-};
-
-const ESTILOS = {
-  principal: "bg-whatsapp text-white hover:bg-whatsapp-hover",
-  secundario:
-    "border-2 border-whatsapp bg-white text-whatsapp hover:bg-whatsapp hover:text-white",
 };
 
 /**
  * Botón de WhatsApp, siempre verde #157347 en todos los temas (RNF-09).
+ * Es el único elemento verde de la página: verde = cotizar.
  * El registro de clics (RF-13) se agrega el martes.
  */
 export function BotonWhatsApp({
-  texto = "Escríbenos por WhatsApp",
+  texto = "Escribir por WhatsApp",
   mensaje = MENSAJE_GENERAL,
-  estilo = "principal",
+  href,
   className = "",
 }: Props) {
   return (
     <a
-      href={linkConMensaje(mensaje)}
+      href={href ?? linkConMensaje(mensaje)}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex min-h-14 items-center justify-center gap-3 rounded-xl px-6 py-3 text-lg font-bold transition-colors ${ESTILOS[estilo]} ${className}`}
+      className={`inline-flex min-h-14 items-center justify-center gap-3 rounded-xl bg-whatsapp px-6 py-3 text-lg font-bold text-white hover:bg-whatsapp-hover ${className}`}
     >
       <IconoWhatsApp />
       <span>{texto}</span>
