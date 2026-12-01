@@ -96,11 +96,11 @@ Página `/despacho-e-instalacion`, con el mismo banner que el catálogo (foto di
 
 ### Preguntas frecuentes
 
-Acordeón que se abre al tocar. Tipos de muro: "Se instalan en muros de hormigón o ladrillo. En tabique se necesita un refuerzo interior; nuestro técnico revisa su muro antes de instalar." (**TODO** confirmar). Peso: depende del modelo; sin cifra general.
+Sección del inicio (`/#preguntas`), sin página aparte mientras sean menos de 12 preguntas (RF-11). Acordeón con 8 preguntas: cuánto se demoran, si instalan en mi comuna, tipos de muro (TODO confirmar), envíos a regiones, cómo pago, garantía (TODO redacción de la visita técnica), qué pasa si llega dañado o no era lo que buscaba, y si atienden fines de semana. Cada respuesta enlaza a su parte en Envíos e instalación. Los datos estructurados `FAQPage` para Google se evalúan el jueves (requieren una excepción a la regla de no usar `dangerouslySetInnerHTML`).
 
 ### Contacto
 
-"Le responde directamente el técnico." Botones "Escribir por WhatsApp" y "Llamar al +56 9 7381 2422". "Le respondemos en minutos, de lunes a viernes de 9:00 a 19:00." Sin local: vamos a su casa o se lo enviamos.
+Página `/contacto`: banner con foto (distinta a las demás) y "Le responde directamente el técnico…"; "¿Cómo prefiere contactarnos?" con dos tarjetas: Por WhatsApp ("Escribir por WhatsApp") y Por teléfono ("Llamar al +56 9 7381 2422"); "Antes de escribirnos": horario (sin fines de semana, respuesta el próximo día hábil fuera de horario), dónde atendemos (link a Envíos), no tenemos local y quién vende (nombre pendiente, sin RUT).
 
 ## 4. Recorrido de cotización
 

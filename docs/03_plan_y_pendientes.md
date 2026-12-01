@@ -89,6 +89,8 @@ Sin los productos y las fotos no se puede armar el catálogo; es lo más urgente
 | Páginas adelantadas | Catálogo, Envíos e instalación, Preguntas frecuentes y Contacto se construyen ahora, una por una, con datos de ejemplo | Plan §3 |
 | Catálogo tipo tienda | `/productos` con banner de foto, buscador, filtros por zona del baño, orden y "solo disponibles", y grilla de tarjetas; cada producto tiene `zonas` (WC, Ducha, Tina) para el filtro. Lighthouse celular: 92 rendimiento, 100 accesibilidad | 04 §3 |
 | Página de envíos detallada | `/despacho-e-instalacion` con banner, atajos, resumen RM vs. regiones, instalación, envíos, pagos, garantía y quién vende; banner compartido (`BannerPagina`) con foto distinta por página. Lighthouse celular: 91 rendimiento, 100 accesibilidad | 04 §3 |
+| Preguntas en el inicio | Sin página de preguntas frecuentes por ahora: 8 preguntas en el inicio con links a Envíos; el menú lleva a `/#preguntas`. Página propia solo con más de 12 preguntas | Requerimientos RF-11 |
+| Página de contacto | `/contacto` con WhatsApp y Llamar en tarjetas grandes, horario, cobertura, sin local y quién vende | Requerimientos RF-12; 04 §3 |
 | Ajustes visuales del inicio | Botón "Cotizar por WhatsApp" en la portada; sellos como línea discreta con checks; selector y productos fusionados en una sola sección; escala de títulos con menos azul y menos negrita; contenedor único; la barra fija aparece cuando el botón de la portada sale de la pantalla | 04 §3 |
 | Cifras de los precios | Figtree solo para precios, porque Atkinson no tiene cero sin tachar | Diseño §1 |
 | Mensaje de respuesta | "Le respondemos en minutos…" solo en la barra fija (computador) y en el contacto del pie | 04 §3 |
@@ -141,7 +143,7 @@ De lunes a jueves se construye; el viernes queda de colchón por si algo se atra
 
 - [ ] Cargar las respuestas del formulario: productos, fotos, logo, textos y redes
 - [ ] Contador de clics de WhatsApp en el panel
-- [ ] SEO básico y vista previa al compartir (Open Graph)
+- [ ] SEO básico y vista previa al compartir (Open Graph); decidir si se agregan datos estructurados `FAQPage` (requiere excepción a no usar `dangerouslySetInnerHTML`)
 - [ ] Revisión de accesibilidad: tamaño de letra, contraste y botones
 - [ ] Reemplazar las ilustraciones provisorias por las fotos reales, la foto provisoria de la portada por una del dueño instalando (y quitar `images.unsplash.com` de `next.config.ts`), y el logo provisorio por el del dueño
 - [ ] Conectar el dominio a Vercel

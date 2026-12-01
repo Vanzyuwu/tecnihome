@@ -85,7 +85,7 @@ Mientras no lleguen las fotos y el logo del dueño, se usan ilustraciones provis
 | `/productos` | Catálogo | Banner con foto, buscador, filtros (zona del baño, orden, solo disponibles) y grilla de tarjetas con precio "desde" | RF-02 |
 | `/productos/[slug]` | Ficha de producto | Fotos, descripción, selector de opción, botón de cotizar | RF-03, RF-04, RF-05 |
 | `/despacho-e-instalacion` | Despacho, pagos e instalación | Instalación en toda la Región Metropolitana (10 días hábiles; garantía de 6 meses para producto e instalación; visita técnica por fallas fuera de garantía $60.000), envíos a regiones con manual, pagos | RF-10 |
-| `/preguntas-frecuentes` | Preguntas frecuentes | Acordeón | RF-11 |
+| `/#preguntas` | Preguntas frecuentes | Sección del inicio (acordeón con 8 preguntas); no hay página aparte mientras sean menos de 12 | RF-11 |
 | `/contacto` | Contacto | WhatsApp, horario (lunes a viernes, 9:00–19:00) y cobertura | RF-12 |
 | `/admin/login` | Ingreso del dueño | Correo y contraseña, link "Olvidé mi contraseña"; **queda fuera de la protección del proxy** | RF-15 |
 | `/admin/restablecer-contrasena` | Restablecer contraseña | Pide el correo y envía el link de Supabase; al volver desde el correo, permite escribir la nueva contraseña. Fuera del proxy; su URL se registra en Supabase (*Redirect URLs*) | RF-16 |
@@ -97,7 +97,7 @@ Mientras no lleguen las fotos y el logo del dueño, se usan ilustraciones provis
 | `/admin/clics` | Clics de WhatsApp | Clics por producto y por mes | RF-24 |
 | `/admin/apariencia` | Apariencia | Elegir uno de los 4 temas | RF-25 |
 
-**Menú principal (encabezado, estilo mentoracare.cl):** Inicio (`/`) · Productos (`/productos`) · Envíos e instalación (`/despacho-e-instalacion`) · Preguntas frecuentes (`/preguntas-frecuentes`) · Contacto (`/contacto`), más el botón verde "Cotizar" (WhatsApp). La página actual va marcada. Sobre el encabezado, una barra superior azul noche: "Instalamos en toda la Región Metropolitana · Enviamos a todo Chile" y, en computador, el horario y "Llamar al +56 9 7381 2422". "Nosotros / Quiénes somos" se agrega cuando lleguen la foto y el nombre del técnico.
+**Menú principal (encabezado, estilo mentoracare.cl):** Inicio (`/`) · Productos (`/productos`) · Envíos e instalación (`/despacho-e-instalacion`) · Preguntas frecuentes (sección `/#preguntas` del inicio) · Contacto (`/contacto`), más el botón verde "Cotizar" (WhatsApp). La página actual va marcada. Sobre el encabezado, una barra superior azul noche: "Instalamos en toda la Región Metropolitana · Enviamos a todo Chile" y, en computador, el horario y "Llamar al +56 9 7381 2422". "Nosotros / Quiénes somos" se agrega cuando lleguen la foto y el nombre del técnico.
 
 Todo `/admin/*` (salvo login y restablecer contraseña) pasa por `proxy.ts` (en Next.js 16, `middleware` se renombró a `proxy`) y, además, cada página y server action del panel verifica que el usuario sea admin.
 

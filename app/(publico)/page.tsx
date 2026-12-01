@@ -1,5 +1,6 @@
 import { CheckIcon, HouseIcon, PackageIcon, PhoneIcon } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { TituloSeccion } from "@/components/TituloSeccion";
 import { BotonWhatsApp } from "@/components/BotonWhatsApp";
@@ -36,10 +37,20 @@ const PASOS = [
   },
 ];
 
-const PREGUNTAS = [
+// RF-11: las preguntas frecuentes viven en el inicio (no hay página aparte
+// mientras sean menos de 12). Cada respuesta enlaza al detalle en Envíos.
+const ENVIOS = "/despacho-e-instalacion";
+const PREGUNTAS: { pregunta: string; respuesta: string; link?: { href: string; texto: string } }[] = [
   {
     pregunta: "¿Cuánto se demoran en instalar?",
     respuesta: "En la Región Metropolitana lo instalamos en un plazo de hasta 10 días hábiles.",
+    link: { href: `${ENVIOS}#instalacion`, texto: "Ver cómo es la instalación" },
+  },
+  {
+    pregunta: "¿Instalan en mi comuna?",
+    respuesta:
+      "Instalamos en todas las comunas de la Región Metropolitana. Si vive en otra región, le enviamos el producto con su manual de instalación.",
+    link: { href: `${ENVIOS}#instalacion`, texto: "Ver instalación en la RM" },
   },
   {
     // TODO(dueño): confirmar esta respuesta sobre tipos de muro.
@@ -48,10 +59,33 @@ const PREGUNTAS = [
       "Se instalan en muros de hormigón o ladrillo. En tabique se necesita un refuerzo interior; nuestro técnico revisa su muro antes de instalar.",
   },
   {
+    pregunta: "¿Envían a regiones?",
+    respuesta:
+      "Sí. Lo enviamos a su domicilio por Starken (unas 48 horas), con un manual de instalación en PDF. El envío lo cobra Starken según su ciudad.",
+    link: { href: `${ENVIOS}#regiones`, texto: "Ver envíos a regiones" },
+  },
+  {
+    pregunta: "¿Cómo pago?",
+    respuesta:
+      "Por transferencia, en efectivo o con link de pago con tarjeta. Se paga antes del envío o de la instalación, y le entregamos boleta o factura.",
+    link: { href: `${ENVIOS}#pagos`, texto: "Ver formas de pago" },
+  },
+  {
     // TODO(dueño): confirmar la redacción de la visita técnica.
     pregunta: "¿Qué cubre la garantía?",
     respuesta:
       "La garantía dura 6 meses y cubre el producto y la instalación. Si algo falla después de ese plazo, la visita técnica cuesta $60.000.",
+    link: { href: `${ENVIOS}#garantia`, texto: "Ver garantía y cambios" },
+  },
+  {
+    pregunta: "¿Qué pasa si el producto llega dañado o no es lo que buscaba?",
+    respuesta: "Se lo cambiamos. Escríbanos por WhatsApp y lo coordinamos.",
+    link: { href: `${ENVIOS}#garantia`, texto: "Ver garantía y cambios" },
+  },
+  {
+    pregunta: "¿Atienden los fines de semana?",
+    respuesta:
+      "No. Atendemos de lunes a viernes, de 9:00 a 19:00, y le respondemos en minutos dentro de ese horario.",
   },
 ];
 
@@ -177,7 +211,7 @@ export default function Inicio() {
       </section>
 
       {/* Preguntas frecuentes (las 3 más importantes) */}
-      <section id="preguntas" aria-labelledby="titulo-preguntas" className="scroll-mt-4 bg-secondary">
+      <section id="preguntas" aria-labelledby="titulo-preguntas" className="scroll-mt-4 bg-secondary xl:scroll-mt-24">
         <div className="contenedor flex flex-col gap-8 py-14 lg:py-20">
           <TituloSeccion id="titulo-preguntas">Preguntas frecuentes</TituloSeccion>
           <Accordion type="single" collapsible>
@@ -186,6 +220,11 @@ export default function Inicio() {
                 <AccordionTrigger>{p.pregunta}</AccordionTrigger>
                 <AccordionContent>
                   <p>{p.respuesta}</p>
+                  {p.link && (
+                    <Link href={p.link.href} className="mt-2 inline-flex min-h-12 items-center font-bold text-primary underline underline-offset-4">
+                      {p.link.texto}
+                    </Link>
+                  )}
                 </AccordionContent>
               </AccordionItem>
             ))}

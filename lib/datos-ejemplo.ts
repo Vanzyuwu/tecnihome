@@ -58,6 +58,12 @@ export const FOTO_ENVIOS = {
   alt: "Pareja de adultos mayores en el living de su casa",
 };
 
+/** Foto PROVISORIA del banner de Contacto (distinta a las demás). */
+export const FOTO_CONTACTO = {
+  src: "https://images.unsplash.com/photo-1758686254593-7c4cd55b2621?auto=format&fit=crop&w=1920&q=75",
+  alt: "Señora sonriendo en el living de su casa",
+};
+
 export const PRODUCTOS_EJEMPLO: Producto[] = [
   {
     slug: "barra-de-bano",
