@@ -97,6 +97,8 @@ Mientras no lleguen las fotos y el logo del dueño, se usan ilustraciones provis
 | `/admin/clics` | Clics de WhatsApp | Clics por producto y por mes | RF-24 |
 | `/admin/apariencia` | Apariencia | Elegir uno de los 4 temas | RF-25 |
 
+**Menú principal (encabezado, estilo mentoracare.cl):** Inicio (`/`) · Productos (`/productos`) · Envíos e instalación (`/despacho-e-instalacion`) · Preguntas frecuentes (`/preguntas-frecuentes`) · Contacto (`/contacto`), más el botón verde "Cotizar" (WhatsApp). La página actual va marcada. Sobre el encabezado, una barra superior azul noche: "Instalamos en toda la Región Metropolitana · Enviamos a todo Chile" y, en computador, el horario y "Llamar al +56 9 7381 2422". "Nosotros / Quiénes somos" se agrega cuando lleguen la foto y el nombre del técnico.
+
 Todo `/admin/*` (salvo login y restablecer contraseña) pasa por `proxy.ts` (en Next.js 16, `middleware` se renombró a `proxy`) y, además, cada página y server action del panel verifica que el usuario sea admin.
 
 En todas las páginas públicas: barra de contacto fija abajo (RF-07) con "Cotizar por WhatsApp" y "Llamar" (`tel:+56973812422`), y pie de página con horario y el nombre de quien vende, sin RUT (sin redes sociales por ahora). En la ficha de producto la barra muestra el precio elegido y el botón de cotizar.

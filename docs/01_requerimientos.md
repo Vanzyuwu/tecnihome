@@ -77,7 +77,7 @@ Cada requerimiento tiene un código (RF para funcionales, RNF para no funcionale
 | RF-04 | Selector de opción | Permite elegir *Solo accesorio* o *Con instalación (Región Metropolitana)*; para regiones indica que incluye manual de instalación | Alta |
 | RF-05 | Cotizar por WhatsApp | Abre WhatsApp con un mensaje prellenado: producto, opción elegida, precio y link a la ficha | Alta |
 | RF-06 | Botón de asesoría | Botón "No sé cuál necesito" que abre WhatsApp con un mensaje pidiendo orientación | Alta |
-| RF-07 | Barra de contacto fija | Barra fija abajo en todas las páginas con "Cotizar por WhatsApp" y "Llamar"; en la ficha de producto muestra el precio elegido y el botón de cotizar | Alta |
+| RF-07 | Barra de contacto fija | Barra fija abajo en todas las páginas con "Cotizar por WhatsApp" y "Llamar"; en la ficha de producto muestra el precio elegido y el botón de cotizar. En computador grande (desde 1280 px) la barra no se muestra: la reemplaza el encabezado fijo, que tiene "Cotizar" siempre a mano | Alta |
 | RF-08 | Aviso fuera de horario | Fuera de lunes a viernes de 9:00 a 19:00 (hora de `America/Santiago`) muestra "Te responderemos el próximo día hábil desde las 9:00"; por ahora no considera feriados | Media |
 | RF-09 | Producto agotado | Un producto agotado se muestra con la palabra "Agotado" y sin botón de cotizar | Media |
 | RF-10 | Despacho, pagos e instalación | Página que explica en palabras simples la cobertura, los envíos a regiones, los medios de pago y la instalación | Alta |

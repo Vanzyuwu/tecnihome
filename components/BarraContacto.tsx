@@ -34,7 +34,7 @@ export function BarraContacto() {
   return (
     <div
       inert={ctaVisible}
-      className={`fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 shadow-[0_-6px_24px_-12px_rgb(31_42_68/0.35)] backdrop-blur transition-transform duration-200 ${ctaVisible ? "translate-y-full" : "translate-y-0"}`}
+      className={`fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 xl:hidden shadow-[0_-6px_24px_-12px_rgb(31_42_68/0.35)] backdrop-blur transition-transform duration-200 ${ctaVisible ? "translate-y-full" : "translate-y-0"}`}
     >
       <div className="contenedor flex items-center gap-3 py-3 lg:justify-end">
         <p className="mr-auto hidden lg:block">

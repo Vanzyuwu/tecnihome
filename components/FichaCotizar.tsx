@@ -202,7 +202,7 @@ export function FichaCotizar({ producto, variantes }: Props) {
       </div>
 
       {/* Barra fija de la ficha (reemplaza a la barra general, RF-07) */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 shadow-[0_-6px_24px_-12px_rgb(31_42_68/0.35)] backdrop-blur">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 xl:hidden shadow-[0_-6px_24px_-12px_rgb(31_42_68/0.35)] backdrop-blur">
         <div className="contenedor flex items-center gap-3 py-3">
           <p className="flex flex-col leading-tight lg:mr-auto">
             <span>{precio !== null ? "Total" : "Desde"}</span>
