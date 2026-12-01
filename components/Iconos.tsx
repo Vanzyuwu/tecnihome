@@ -117,6 +117,14 @@ export function IconoMas(p: Props) {
   );
 }
 
+export function IconoCheck(p: Props) {
+  return (
+    <Svg {...p}>
+      <path d="M5 12.5l4.5 4.5L19 7.5" />
+    </Svg>
+  );
+}
+
 export function IconoReloj(p: Props) {
   return (
     <Svg {...p}>

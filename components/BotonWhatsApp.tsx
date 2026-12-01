@@ -7,6 +7,7 @@ type Props = {
   mensaje?: string;
   /** Link ya armado (cotización); si no viene, se arma con `mensaje`. */
   href?: string;
+  id?: string;
   className?: string;
 };
 
@@ -19,10 +20,12 @@ export function BotonWhatsApp({
   texto = "Escribir por WhatsApp",
   mensaje = MENSAJE_GENERAL,
   href,
+  id,
   className = "",
 }: Props) {
   return (
     <a
+      id={id}
       href={href ?? linkConMensaje(mensaje)}
       target="_blank"
       rel="noopener noreferrer"

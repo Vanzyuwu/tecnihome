@@ -20,8 +20,13 @@
   --color-titulo: #1e5aa8;
   --color-etiqueta: #ffd84d;
 
-  /* Tipografía: Atkinson Hyperlegible (se carga en app/layout.tsx) */
+  /* Fondo neutro de las ilustraciones (no cambia con el tema) */
+  --color-neutro: #eef1f5;
+
+  /* Tipografía: Atkinson Hyperlegible para todo (se carga en app/layout.tsx).
+     Precios: Figtree, porque Atkinson dibuja siempre el cero tachado. */
   --font-sans: var(--font-atkinson), system-ui, sans-serif;
+  --font-cifras: var(--font-figtree), var(--font-atkinson), sans-serif;
 
   /* Nada de texto bajo 18 px: las clases "chicas" quedan en 18 px */
   --text-xs: 1.125rem;
@@ -29,12 +34,66 @@
   --text-base: 1.125rem; /* 18 px */
   --text-lg: 1.25rem; /* 20 px */
   --text-xl: 1.375rem; /* 22 px */
-  /* Títulos de 28 a 32 px (clases text-h1 y text-h2; no se llaman
-     "titulo" para no chocar con el color text-titulo) */
-  --text-h1: 2rem; /* 32 px */
-  /* Excepción: el título de la portada en pantallas grandes (44 px) */
-  --text-portada: 2.75rem;
+  --text-h3: 1.375rem; /* 22 px */
   --text-h2: 1.75rem; /* 28 px */
+  --text-h1: 2rem; /* 32 px */
+  --text-portada: 2.75rem; /* 44 px: solo el título de la portada en computador */
+}
+
+/*
+ * Escala de títulos (docs/04_propuesta_ux.md). La negrita queda reservada
+ * para títulos, precios y botones; el azul del tema, para el título
+ * principal, links, botones secundarios e íconos. El resto es azul noche
+ * y peso normal.
+ */
+@utility titulo-portada {
+  font-size: var(--text-h1);
+  line-height: 1.12;
+  font-weight: 700;
+  color: var(--color-titulo);
+  letter-spacing: -0.01em;
+  @media (width >= 64rem) {
+    font-size: var(--text-portada);
+  }
+}
+
+@utility titulo-1 {
+  font-size: var(--text-h1);
+  line-height: 1.15;
+  font-weight: 700;
+  color: var(--color-titulo);
+}
+
+@utility titulo-2 {
+  font-size: var(--text-h2);
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--color-texto);
+}
+
+@utility titulo-3 {
+  font-size: var(--text-h3);
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--color-texto);
+}
+
+/* Precios: cifras sin cero tachado y del mismo ancho, para que se alineen */
+@utility precio {
+  font-family: var(--font-cifras);
+  font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Un solo contenedor para todas las secciones: mismo ancho y mismo borde */
+@utility contenedor {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 64rem) {
+    padding-inline: 2rem;
+  }
 }
 
 /* Temas que elige el dueño (RF-25). Agregar un tema = sumar un bloque. */

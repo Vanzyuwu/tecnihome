@@ -1,23 +1,42 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { IconoTelefono } from "./Iconos";
 import { IconoWhatsApp } from "./BotonWhatsApp";
 import { LINK_LLAMAR, linkConMensaje, MENSAJE_GENERAL } from "@/lib/whatsapp";
 
 /**
  * Barra de contacto fija abajo, en todas las páginas (RF-07).
- * En la ficha de producto no se muestra: ahí la reemplaza la barra con el
- * precio elegido (FichaCotizar).
+ * - En el inicio aparece cuando el botón "Cotizar por WhatsApp" de la
+ *   portada (#cta-portada) sale de la pantalla, para no mostrar dos botones
+ *   verdes a la vez.
+ * - En la ficha de producto no se muestra: la reemplaza la barra con el
+ *   precio elegido (FichaCotizar).
  */
 export function BarraContacto() {
   const ruta = usePathname();
+  // Parte en "visible" para que al cargar el inicio no aparezcan dos botones.
+  const [ctaEnPantalla, setCtaEnPantalla] = useState(true);
+  const ctaVisible = ruta === "/" && ctaEnPantalla;
+
+  useEffect(() => {
+    const cta = document.getElementById("cta-portada");
+    if (!cta) return;
+    const observador = new IntersectionObserver(([e]) => setCtaEnPantalla(e.isIntersecting));
+    observador.observe(cta);
+    return () => observador.disconnect();
+  }, [ruta]);
+
   if (ruta.startsWith("/productos/")) return null;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-texto/10 bg-fondo/95 shadow-[0_-6px_24px_-12px_rgb(31_42_68/0.35)] backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center gap-3 px-5 py-3 lg:justify-end">
-        <p className="mr-auto hidden font-bold lg:block">
+    <div
+      inert={ctaVisible}
+      className={`fixed inset-x-0 bottom-0 z-40 border-t border-texto/10 bg-fondo/95 shadow-[0_-6px_24px_-12px_rgb(31_42_68/0.35)] backdrop-blur transition-transform duration-200 ${ctaVisible ? "translate-y-full" : "translate-y-0"}`}
+    >
+      <div className="contenedor flex items-center gap-3 py-3 lg:justify-end">
+        <p className="mr-auto hidden lg:block">
           ¿Tiene dudas? Le respondemos en minutos, de lunes a viernes de 9:00 a 19:00.
         </p>
         <a

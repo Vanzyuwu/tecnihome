@@ -53,8 +53,8 @@ No usar: amarillo ni naranja como color de texto sobre fondo claro (1,4:1 y 2,5:
 
 - Personalidad: "el maestro ordenado": cercano, preciso y sin adornos; muestra trabajo bien hecho y precios claros
 - Lo memorable está en un solo lugar: el selector "¿Qué le cuesta más en el baño?" en la portada; todo lo demás es tranquilo
-- Color: base blanca, texto azul noche, color del tema para fondos de sección y títulos, amarillo solo en sellos de confianza, verde solo para WhatsApp
-- Fotos reales con luz natural: baños de verdad, manos tomando la barra; productos sobre muro blanco, todos encuadrados igual
+- Color: base blanca, texto azul noche, color del tema para fondos de sección, el título principal, links, botones secundarios e íconos; verde solo para WhatsApp. Los demás títulos van en azul noche
+- Fotos reales con luz natural: baños de verdad, manos tomando la barra; productos sobre muro blanco, todos encuadrados igual. Nunca la misma imagen en dos secciones ni baños de revista. Mientras no lleguen, ilustraciones simples y coherentes entre sí (`components/Ilustraciones.tsx`) sobre fondo neutro `#EEF1F5`
 - Íconos de línea (trazo 2 px, puntas redondeadas), siempre con texto; sin emojis
 - Bordes por jerarquía: botones 12 px, tarjetas 20 px, fotos 24 px; casi sin sombras (solo la barra fija)
 - Espaciado: 20 px a los lados en 360 px; 56 px entre secciones en celular y 96 px en computador; líneas de máximo 65 caracteres
@@ -62,7 +62,11 @@ No usar: amarillo ni naranja como color de texto sobre fondo claro (1,4:1 y 2,5:
 - Tono: de usted, en español chileno simple
 - Sin carruseles, pop-ups, menús por hover, íconos sin texto, letra gris clara, degradados ni palabras destacadas en otro color dentro de los títulos
 
-Mientras no lleguen las fotos y el logo del dueño, se usan fotos de muestra de Unsplash (solo en desarrollo; `images.unsplash.com` está permitido en `next.config.ts` y se quita antes de publicar) y un logo provisorio.
+**Escala de títulos** (utilidades en `app/globals.css`): `titulo-portada` 32 px (44 px en computador), `titulo-1` 32 px, `titulo-2` 28 px, `titulo-3` 22 px. La negrita queda para títulos, precios y botones; el resto del texto va en peso normal. Todas las secciones usan el mismo contenedor (`contenedor`: máximo 1152 px, 20 px a los lados en celular y 32 px en computador), así comparten ancho y borde izquierdo.
+
+**Precios:** Atkinson Hyperlegible dibuja siempre el cero tachado (no tiene variante sin tachar), así que los precios usan **Figtree** en negrita con cifras tabulares (utilidad `precio`). El resto del texto sigue en Atkinson.
+
+Mientras no lleguen las fotos y el logo del dueño, se usan ilustraciones provisorias y un logo provisorio.
 
 **Reglas de accesibilidad**
 
@@ -193,7 +197,7 @@ Todas las tablas se crean el martes, en migraciones SQL dentro de `supabase/migr
 
 **Storage:** bucket `fotos` (solo `image/jpeg`, `image/png`, `image/webp`, hasta 5 MB) y bucket `manuales` (solo `application/pdf`, hasta 10 MB). Ambos con lectura pública y escritura solo admin.
 
-**Datos de muestra:** mientras no lleguen los datos reales, se cargan los 3 productos con variantes y fotos de muestra (de internet, solo para desarrollo, nunca en producción).
+**Datos de muestra:** mientras no lleguen los datos reales, se cargan los 3 productos con sus variantes; las imágenes son ilustraciones provisorias hasta tener las fotos reales del dueño.
 
 Precios en pesos chilenos, enteros, con IVA incluido. Los clics no guardan IP ni datos del visitante; solo el hash temporal de `limite_clics`.
 

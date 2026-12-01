@@ -96,7 +96,7 @@ export function FichaCotizar({ producto, variantes }: Props) {
     <div className="flex flex-col gap-8">
       {varias && (
         <fieldset className="flex flex-col gap-3">
-          <legend className="mb-3 text-[1.375rem] font-bold">1. Elija el tamaño</legend>
+          <legend className="titulo-3 mb-3">1. Elija el tamaño</legend>
           {variantes.map((v, i) => (
             <label key={v.nombre} className={tarjeta}>
               <input
@@ -108,7 +108,7 @@ export function FichaCotizar({ producto, variantes }: Props) {
               />
               <span className="flex flex-1 flex-wrap items-baseline justify-between gap-x-4">
                 <span className="text-xl font-bold">{v.nombre}</span>
-                <span>desde {formatearPrecio(v.precio_solo)}</span>
+                <span>desde <span className="precio">{formatearPrecio(v.precio_solo)}</span></span>
               </span>
             </label>
           ))}
@@ -116,7 +116,7 @@ export function FichaCotizar({ producto, variantes }: Props) {
       )}
 
       <fieldset ref={opcionesRef} className="flex scroll-mt-24 flex-col gap-3">
-        <legend className="mb-3 text-[1.375rem] font-bold">
+        <legend className="titulo-3 mb-3">
           {varias ? "2. ¿Cómo lo quiere?" : "¿Cómo lo quiere?"}
         </legend>
         {OPCIONES.map((o) => {
@@ -138,7 +138,7 @@ export function FichaCotizar({ producto, variantes }: Props) {
               <span className="flex flex-1 flex-col gap-1">
                 <span className="flex flex-wrap items-baseline justify-between gap-x-4">
                   <span className="text-xl font-bold">{o.titulo}</span>
-                  <span className="text-xl font-bold">{formatearPrecio(precioOpcion)}</span>
+                  <span className="precio text-xl">{formatearPrecio(precioOpcion)}</span>
                 </span>
                 <span id={`${id}-${o.valor}`}>{o.detalle}</span>
               </span>
@@ -159,7 +159,7 @@ export function FichaCotizar({ producto, variantes }: Props) {
             <>
               <span className="text-xl">Total</span>
               <span>
-                <span className="text-h2 font-bold">{formatearPrecio(precio)}</span>{" "}
+                <span className="precio text-h2">{formatearPrecio(precio)}</span>{" "}
                 <span>IVA incluido</span>
               </span>
             </>
@@ -179,10 +179,10 @@ export function FichaCotizar({ producto, variantes }: Props) {
 
       {/* Barra fija de la ficha (reemplaza a la barra general, RF-07) */}
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-texto/10 bg-fondo/95 shadow-[0_-6px_24px_-12px_rgb(31_42_68/0.35)] backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center gap-3 px-5 py-3">
+        <div className="contenedor flex items-center gap-3 py-3">
           <p className="flex flex-col leading-tight lg:mr-auto">
             <span>{precio !== null ? "Total" : "Desde"}</span>
-            <span className="text-xl font-bold">
+            <span className="precio text-xl">
               {formatearPrecio(precio ?? Math.min(...variantes.map((v) => v.precio_solo)))}
             </span>
           </p>

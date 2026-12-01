@@ -30,7 +30,7 @@ export function Encabezado() {
 
   return (
     <header className="border-b border-texto/10 bg-fondo">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
+      <div className="contenedor flex items-center justify-between gap-4 py-3">
         <Logo />
 
         {/* Computador: links visibles */}
@@ -40,7 +40,7 @@ export function Encabezado() {
               <li key={item.href}>
                 <a
                   href={item.href}
-                  className="inline-flex min-h-12 items-center rounded-xl px-4 font-bold hover:bg-seccion"
+                  className="inline-flex min-h-12 items-center rounded-xl px-4 underline-offset-4 hover:bg-seccion hover:underline"
                 >
                   {item.texto}
                 </a>
@@ -64,13 +64,13 @@ export function Encabezado() {
 
       {abierto && (
         <nav id="menu-celular" aria-label="Menú principal" className="border-t border-texto/10 lg:hidden">
-          <ul className="mx-auto flex max-w-6xl flex-col px-5 py-2">
+          <ul className="contenedor flex flex-col py-2">
             {MENU.map((item) => (
               <li key={item.href} className="border-b border-texto/10 last:border-b-0">
                 <a
                   href={item.href}
                   onClick={() => setAbierto(false)}
-                  className="flex min-h-14 items-center text-xl font-bold"
+                  className="flex min-h-14 items-center text-xl"
                 >
                   {item.texto}
                 </a>

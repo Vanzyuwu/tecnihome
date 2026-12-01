@@ -11,7 +11,7 @@ const QUIEN_VENDE = "una persona natural con 10 años de experiencia";
 export function PiePagina() {
   return (
     <footer id="contacto" className="mt-auto scroll-mt-4 bg-texto text-white">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-2 lg:grid-cols-4">
+      <div className="contenedor grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-4">
         <div className="flex flex-col gap-4">
           <Logo claro />
           <p>Barras de seguridad y rebaje de tina, instalados en su casa.</p>
@@ -30,7 +30,7 @@ export function PiePagina() {
           <a href={LINK_LLAMAR} className="inline-flex min-h-12 w-fit items-center underline underline-offset-4">
             Llamar al {WHATSAPP_VISIBLE}
           </a>
-          <p>Lunes a viernes, de 9:00 a 19:00.</p>
+          <p>Le respondemos en minutos, de lunes a viernes de 9:00 a 19:00.</p>
         </div>
 
         <div className="flex flex-col gap-2">
@@ -47,7 +47,7 @@ export function PiePagina() {
       </div>
 
       <div className="border-t border-white/20">
-        <p className="mx-auto max-w-6xl px-5 py-6">
+        <p className="contenedor py-6">
           Tecnihome ayudando con sentido. Vende {QUIEN_VENDE}. Precios con IVA incluido.
         </p>
       </div>

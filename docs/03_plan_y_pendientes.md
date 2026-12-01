@@ -48,7 +48,7 @@ Sin los productos y las fotos no se puede armar el catálogo; es lo más urgente
 | Modelo de venta | Catálogo con cotización por WhatsApp; sin carrito ni pago en línea | Requerimientos §1 |
 | Login | Solo el dueño, en `/admin`; los clientes no tienen cuenta | Requerimientos RF-15 a RF-17 |
 | Productos del lanzamiento | Barra de baño ($35.000 / $75.000 instalada); barra de acero inoxidable plegable para tina ($45.000 / $85.000); rebaje de tina antideslizante de fibra de vidrio ($180.000 / $320.000) | Requerimientos RF-02, RF-03 |
-| Variantes | Los productos tienen versiones con precios distintos: se modelan como variantes; para desarrollar se usan variantes y fotos de muestra de internet, que se reemplazan por las reales | Requerimientos RF-26, RF-27; Diseño §5 |
+| Variantes | Los productos tienen versiones con precios distintos: se modelan como variantes; para desarrollar se usan variantes de muestra e ilustraciones provisorias, que se reemplazan por las reales | Requerimientos RF-26, RF-27; Diseño §5 |
 | Zona de instalación | Toda la Región Metropolitana; plazo de 10 días hábiles; regiones reciben el producto con manual en PDF (también el rebaje de tina) | Requerimientos RF-04, RF-28 |
 | Visita técnica | El precio "con instalación" ya incluye la instalación. Los $60.000 son una visita técnica posterior por fallas fuera de garantía | Requerimientos §1, RF-10 |
 | Despacho | Starken, unas 48 horas a regiones; solo a domicilio; no hay local, la entrega se coordina en el domicilio del cliente | Requerimientos RF-10 |
@@ -81,7 +81,10 @@ Sin los productos y las fotos no se puede armar el catálogo; es lo más urgente
 | Carga máxima | Sin cifra general: cada variante tiene `carga_maxima_kg` opcional con el dato del fabricante | Diseño §5 |
 | Llamadas | El número +56 9 7381 2422 también recibe llamadas: la página ofrece "Llamar" junto a WhatsApp | Requerimientos RF-12 |
 | "Más pedido" | No se muestra la etiqueta de producto más pedido: el negocio aún no tiene datos para saberlo | Diseño §1 |
-| Fotos de muestra | Fotos de Unsplash solo en desarrollo; antes de publicar se reemplazan por las del dueño y se quita `images.unsplash.com` de `next.config.ts` | Diseño §1, §5 |
+| Imágenes provisorias | Ilustraciones simples y coherentes (no fotos de internet ni baños de revista) hasta que lleguen las fotos reales; ninguna imagen se repite en dos secciones | Diseño §1 |
+| Ajustes visuales del inicio | Botón "Cotizar por WhatsApp" en la portada; sellos como línea discreta con checks; selector y productos fusionados en una sola sección; escala de títulos con menos azul y menos negrita; contenedor único; la barra fija aparece cuando el botón de la portada sale de la pantalla | 04 §3 |
+| Cifras de los precios | Figtree solo para precios, porque Atkinson no tiene cero sin tachar | Diseño §1 |
+| Mensaje de respuesta | "Le respondemos en minutos…" solo en la barra fija (computador) y en el contacto del pie | 04 §3 |
 
 ## 3. Plan de trabajo (30 nov – 4 dic)
 
@@ -109,7 +112,7 @@ De lunes a jueves se construye; el viernes queda de colchón por si algo se atra
 - [ ] 🔒 RLS activado en todas las tablas, con tabla `admins` para los permisos de escritura
 - [ ] 🔒 Buckets de Storage con lectura pública y escritura solo admin: `fotos` (solo imágenes, 5 MB máximo) y `manuales` (solo PDF, 10 MB máximo)
 - [ ] 🔒 La secret key de Supabase nunca en el frontend ni con prefijo `NEXT_PUBLIC_`
-- [ ] Cargar los 3 productos con variantes y fotos de muestra (de internet), listas para reemplazar por las reales
+- [ ] Cargar los 3 productos con variantes de muestra, listos para reemplazar por los reales
 
 ### Miércoles 2 dic: páginas restantes y panel del dueño
 
@@ -129,7 +132,7 @@ De lunes a jueves se construye; el viernes queda de colchón por si algo se atra
 - [ ] Contador de clics de WhatsApp en el panel
 - [ ] SEO básico y vista previa al compartir (Open Graph)
 - [ ] Revisión de accesibilidad: tamaño de letra, contraste y botones
-- [ ] Reemplazar las fotos de muestra (Unsplash) por las reales y el logo provisorio por el del dueño
+- [ ] Reemplazar las ilustraciones provisorias por las fotos reales y el logo provisorio por el del dueño
 - [ ] Conectar el dominio a Vercel
 - [ ] Probar en varios celulares
 - [ ] 🔒 Cabeceras de seguridad (HSTS, CSP estática sin nonce, X-Frame-Options, etc.) y nota A en securityheaders.com

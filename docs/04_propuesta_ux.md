@@ -21,12 +21,13 @@ Este documento define **cómo se ve y cómo se usa** la página: la dirección v
 
 - **Personalidad, "el maestro ordenado":** cercano, preciso y sin adornos. La página muestra trabajo bien hecho y precios claros.
 - **Lo memorable, en un solo lugar:** la portada pregunta "¿Qué le cuesta más en el baño?", con respuestas grandes para tocar.
-- **Color:** base blanca; texto azul noche `#1F2A44`; color del tema solo en fondos de sección y títulos; amarillo `#FFD84D` solo en sellos de confianza; verde `#157347` exclusivo de WhatsApp.
-- **Fotos:** reales y con luz natural; personas mayores en situaciones cotidianas; productos sobre muro blanco, todos encuadrados igual.
+- **Color:** base blanca; texto y títulos en azul noche `#1F2A44`; color del tema en fondos de sección, el título principal, links, botones secundarios e íconos; verde `#157347` exclusivo de WhatsApp.
+- **Fotos:** reales y con luz natural; personas mayores en situaciones cotidianas; productos sobre muro blanco, todos encuadrados igual. Ninguna imagen se repite en dos secciones. Mientras no lleguen: ilustraciones simples y coherentes sobre fondo neutro.
 - **Íconos:** de línea (trazo 2 px, puntas redondeadas), siempre con texto.
 - **Bordes:** botones 12 px, tarjetas 20 px, fotos 24 px. Casi sin sombras: solo la barra fija.
 - **Espaciado:** 20 px a los lados en 360 px; 56 px entre secciones en celular, 96 px en computador; máximo 65 caracteres por línea.
-- **Tipografía:** solo Atkinson Hyperlegible, regular y negrita, sin mayúsculas sostenidas. 18 px texto, 20 px destacado, 22 px subtítulo, 28 px título de sección, 32 px título principal (44 px en computador).
+- **Tipografía:** Atkinson Hyperlegible, regular y negrita, sin mayúsculas sostenidas. 18 px texto, 20 px destacado, 22 px subtítulo, 28 px título de sección, 32 px título principal (44 px en computador). Negrita solo en títulos, precios y botones. Precios en Figtree, para evitar el cero tachado de Atkinson.
+- **Contenedor:** todas las secciones comparten el mismo ancho máximo y el mismo borde izquierdo.
 - **Movimiento:** solo como respuesta a una acción (al elegir una opción se marca y cambia el total, 150 ms). Nada se mueve solo.
 - **Tono:** de usted, en español chileno simple.
 
@@ -37,19 +38,18 @@ Este documento define **cómo se ve y cómo se usa** la página: la dirección v
 ### Inicio
 
 1. **Encabezado:** logo y botón "Menú" con texto, que al tocarlo abre: Productos y precios · Envíos e instalación · Preguntas frecuentes · Contacto.
-2. **Portada:** "Barras de seguridad para el baño, instaladas en su casa". "Para bañarse y usar el WC sin miedo a caerse. Instalamos en toda la Región Metropolitana y enviamos a todo Chile." Sellos: 10 años instalando · Garantía de 6 meses · Precios con IVA incluido. Foto real de una barra instalada.
-3. **"¿Qué le cuesta más en el baño?"** (acción principal). "Toque la que más se parezca a su caso."
-   - Pararse o sentarse en el WC → Barra de seguridad para baño
-   - Entrar o salir de la ducha → Barra de seguridad para baño
-   - Afirmarse junto a la tina sin estorbar el paso → Barra plegable
-   - Pasar la pierna por el borde de la tina → Rebaje de tina
+2. **Portada:** "Barras de seguridad para el baño, instaladas en su casa". "Para bañarse y usar el WC sin miedo a caerse. Instalamos en toda la Región Metropolitana y enviamos a todo Chile." Botón principal **"Cotizar por WhatsApp"** debajo del texto. Debajo, una línea discreta con checks (sin fondo): 10 años instalando · Garantía de 6 meses · Precios con IVA incluido. Imagen de una barra instalada junto al WC. La barra fija aparece recién cuando este botón sale de la pantalla.
+3. **"¿Qué le cuesta más en el baño?"** (selector y productos en una sola sección). "Elija la situación que más se parezca a la suya. Todos los precios incluyen IVA." Cada tarjeta muestra arriba la situación y debajo el producto que la resuelve, con sus dos precios y "Ver detalle y cotizar":
+   - Le cuesta pararse del WC o entrar a la ducha → Barra de seguridad para baño
+   - Necesita afirmarse junto a la tina sin estorbar el paso → Barra plegable para tina
+   - Le cuesta pasar la pierna por el borde de la tina → Rebaje de tina antideslizante
    - No estoy seguro → WhatsApp con el mensaje de asesoría
-4. **Nuestros productos:** tarjetas con foto, nombre, "Ideal para", dos precios y "Ver detalle y precios".
+4. *(Fusionada con la sección 3.)*
 5. **¿Por qué instalada y no comprarla en la ferretería?** *Oculta hasta que el dueño confirme los datos.*
 6. **Quién va a su casa:** foto, nombre y experiencia del técnico. *Oculta hasta recibir foto y nombre.*
 7. **Cómo funciona,** en 3 pasos: escríbanos o llámenos → le confirmamos precio y día → lo instalamos o se lo enviamos.
 8. **Reseñas:** oculta mientras no haya (RF-30).
-9. **¿Dónde atendemos?** Región Metropolitana (lo instalamos) y regiones (se lo enviamos con manual).
+9. **¿Dónde atendemos?** Región Metropolitana (lo instalamos) y regiones (se lo enviamos con manual). "Le respondemos en minutos…" va solo en la barra fija y en el contacto del pie, no aquí.
 10. **Preguntas frecuentes:** las 3 más importantes.
 11. **Cierre:** "¿No sabe cuál necesita?" con el botón de asesoría.
 12. **Pie de página:** horario, teléfono, cobertura, garantía y nombre de quien vende (sin RUT).
