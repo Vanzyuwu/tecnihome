@@ -82,7 +82,17 @@ Tipo tienda (inspirado en tiendas como Falabella y en el banner de mentoracare.c
 
 ### Despacho e instalación
 
-Región Metropolitana · Regiones · Cómo pagar · Garantía y cambios · Quién vende. Acción: cotizar.
+Página `/despacho-e-instalacion`, con el mismo banner que el catálogo (foto distinta) y más detalle, solo con datos confirmados (lo pendiente va con TODO en el código):
+
+1. **Banner:** "Envíos, instalación y pagos" + bajada + "Cotizar por WhatsApp".
+2. **"En esta página":** atajos grandes a cada sección.
+3. **En resumen:** Región Metropolitana vs. Regiones (¿lo instalan?, plazo, costo de envío, manual, precio que aplica). En computador es una tabla accesible; en celular, dos tarjetas.
+4. **Instalación en la RM:** qué incluye, cómo se coordina (3 pasos) y tipos de muro (TODO confirmar).
+5. **Envíos a regiones:** Starken a domicilio (sin retiro), unas 48 horas, envío aparte según ciudad, manual en PDF (también el rebaje de tina).
+6. **Cómo pagar:** transferencia, efectivo o link de pago con tarjeta; se paga antes del envío o la instalación; boleta o factura.
+7. **Garantía y cambios:** 6 meses, producto e instalación; cambios si llega dañado o no es lo que buscaba; visita técnica por fallas fuera de garantía $60.000 (TODO confirmar redacción).
+8. **Quién vende y horario:** persona natural con 10 años de experiencia (nombre pendiente, sin RUT); lunes a viernes de 9:00 a 19:00, sin fines de semana.
+9. **Cierre:** "¿Le quedó alguna duda?" con WhatsApp y Llamar.
 
 ### Preguntas frecuentes
 
