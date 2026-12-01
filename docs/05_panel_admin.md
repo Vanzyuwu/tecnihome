@@ -12,7 +12,7 @@ Este documento muestra cómo se ve y cómo se usa el panel del dueño, pantalla 
 
 - **Mismas reglas que la página pública:** texto de 18 px o más, botones de 48 px o más, contraste de 4,5:1, trato de usted, Atkinson Hyperlegible y los componentes de `components/ui`.
 - **Una tarea por pantalla.** Nada de tablas anchas: en celular todo se ve como lista.
-- **Menú fijo con 5 secciones:** Productos · Textos · Reseñas · Cotizaciones · Apariencia. En celular va en una barra abajo, con ícono **y** texto; en computador, a la izquierda.
+- **Menú con 5 secciones:** Productos · Textos · Reseñas · Cotizaciones · Apariencia (más "Inicio del panel"). En computador va fijo a la izquierda; en celular, un botón **"Menú del panel: [sección actual]"** que se abre al tocar. (Se descartó una barra abajo: 5 secciones con texto de 18 px no caben en 360 px.)
 - **"Cerrar sesión" siempre visible** arriba a la derecha.
 - **Después de cada acción, un aviso en palabras** que se queda unos segundos y se anuncia a lectores de pantalla: "Producto guardado. Ya se ve en la página."
 - **Errores sin códigos técnicos:** "No pudimos guardar. Revise su conexión e intente de nuevo." Cada campo con error dice qué corregir ("Escriba un precio mayor a 0").
@@ -56,7 +56,8 @@ Error: "El correo o la contraseña no coinciden. Revise e intente de nuevo." Sup
 
 ```
 ┌──────────────────────────────────┐
-│ Tecnihome · Panel   [Cerrar sesión]│
+│ [logo]  [Ver mi página] [Cerrar sesión]│
+│ [Menú del panel: Inicio        ▾]│
 ├──────────────────────────────────┤
 │ Hola, [Nombre]                   │
 │ ┌──────────────┐┌──────────────┐ │
@@ -79,7 +80,6 @@ Error: "El correo o la contraseña no coinciden. Revise e intente de nuevo." Sup
 │ └──────────────────────────────┘ │
 │ Ver mi página ↗                  │
 ├──────────────────────────────────┤
-│ Productos Textos Reseñas Cotiz. Apar.│  ← barra de menú fija
 └──────────────────────────────────┘
 ```
 

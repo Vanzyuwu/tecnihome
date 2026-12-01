@@ -12,8 +12,10 @@ import { supabaseEnv } from "./env";
  * el token con Supabase; `getSession()` no es confiable en el servidor.
  */
 export async function crearClienteServidor() {
-  const { url, publishableKey } = supabaseEnv();
+  // Primero las cookies: así Next sabe que esto depende de cada visita y no
+  // intenta armar la página al compilar.
   const almacenCookies = await cookies();
+  const { url, publishableKey } = supabaseEnv();
 
   return createServerClient(url, publishableKey, {
     cookies: {
