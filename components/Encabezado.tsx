@@ -23,8 +23,6 @@ export const MENU = [
   { href: "/", texto: "Inicio" },
   { href: "/productos", texto: "Productos" },
   { href: "/despacho-e-instalacion", texto: "Envíos e instalación" },
-  // RF-11: sección del inicio (no hay página aparte por ahora)
-  { href: "/#preguntas", texto: "Preguntas frecuentes" },
   { href: "/contacto", texto: "Contacto" },
 ];
 
