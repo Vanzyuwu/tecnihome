@@ -82,6 +82,7 @@ Sin los productos y las fotos no se puede armar el catálogo; es lo más urgente
 | Llamadas | El número +56 9 7381 2422 también recibe llamadas: la página ofrece "Llamar" junto a WhatsApp | Requerimientos RF-12 |
 | "Más pedido" | No se muestra la etiqueta de producto más pedido: el negocio aún no tiene datos para saberlo | Diseño §1 |
 | Imágenes provisorias | Ilustraciones simples y coherentes (no fotos de internet ni baños de revista) hasta que lleguen las fotos reales; ninguna imagen se repite en dos secciones | Diseño §1 |
+| Portada con foto | Portada a todo el ancho con una foto grande de fondo (estilo mentoracare.cl): azul noche con el texto a la izquierda y la foto fundida a la derecha; en celular, la foto bajo un velo azul noche al 80 %. Foto provisoria de Unsplash (pareja mayor en su casa) hasta tener una foto real del dueño instalando; `images.unsplash.com` vuelve a estar permitido en `next.config.ts` solo para ella | 04 §3 |
 | Ajustes visuales del inicio | Botón "Cotizar por WhatsApp" en la portada; sellos como línea discreta con checks; selector y productos fusionados en una sola sección; escala de títulos con menos azul y menos negrita; contenedor único; la barra fija aparece cuando el botón de la portada sale de la pantalla | 04 §3 |
 | Cifras de los precios | Figtree solo para precios, porque Atkinson no tiene cero sin tachar | Diseño §1 |
 | Mensaje de respuesta | "Le respondemos en minutos…" solo en la barra fija (computador) y en el contacto del pie | 04 §3 |
@@ -136,7 +137,7 @@ De lunes a jueves se construye; el viernes queda de colchón por si algo se atra
 - [ ] Contador de clics de WhatsApp en el panel
 - [ ] SEO básico y vista previa al compartir (Open Graph)
 - [ ] Revisión de accesibilidad: tamaño de letra, contraste y botones
-- [ ] Reemplazar las ilustraciones provisorias por las fotos reales y el logo provisorio por el del dueño
+- [ ] Reemplazar las ilustraciones provisorias por las fotos reales, la foto provisoria de la portada por una del dueño instalando (y quitar `images.unsplash.com` de `next.config.ts`), y el logo provisorio por el del dueño
 - [ ] Conectar el dominio a Vercel
 - [ ] Probar en varios celulares
 - [ ] 🔒 Cabeceras de seguridad (HSTS, CSP estática sin nonce, X-Frame-Options, etc.) y nota A en securityheaders.com

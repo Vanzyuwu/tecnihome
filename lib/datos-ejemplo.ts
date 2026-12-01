@@ -31,6 +31,15 @@ export type Producto = {
   variantes: Variante[];
 };
 
+/**
+ * Foto PROVISORIA de la portada (Unsplash, solo mientras no llegue una foto
+ * real del dueño instalando). Muestra a quienes usan las barras, en su casa.
+ */
+export const FOTO_PORTADA = {
+  src: "https://images.unsplash.com/photo-1758691031818-02a1e7d90aff?auto=format&fit=crop&w=1920&q=75",
+  alt: "Pareja de adultos mayores sonriendo en el living de su casa",
+};
+
 export const PRODUCTOS_EJEMPLO: Producto[] = [
   {
     slug: "barra-de-bano",

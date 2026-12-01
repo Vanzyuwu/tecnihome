@@ -66,26 +66,6 @@ const svgProps = (etiqueta: string, ancho: number, alto: number) => ({
   className: "block h-full w-full",
 });
 
-/** Portada: WC con una barra de seguridad instalada al lado. */
-export function IlustracionPortada() {
-  const id = "portada";
-  return (
-    <svg {...svgProps("Ilustración de un WC con una barra de seguridad instalada al lado", 560, 420)}>
-      <DefsAcero id={id} />
-      <Pared ancho={560} alto={420} piso={340} />
-      {/* WC */}
-      <g fill="#fff" stroke={LOZA_BORDE} strokeWidth="3" strokeLinejoin="round">
-        <rect x="170" y="140" width="130" height="80" rx="12" />
-        <rect x="222" y="128" width="26" height="12" rx="4" />
-        <rect x="150" y="226" width="170" height="20" rx="10" />
-        <path d="M162 246h146c0 46-26 70-46 76v18h-54v-18c-20-6-46-30-46-76Z" />
-      </g>
-      {/* Barra al lado del WC */}
-      <Barra id={id} x1={350} x2={500} y={214} />
-    </svg>
-  );
-}
-
 /** Barra de seguridad para baño, sola, de frente. */
 export function IlustracionBarra() {
   const id = "barra";

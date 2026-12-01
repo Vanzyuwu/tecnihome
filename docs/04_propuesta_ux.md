@@ -39,7 +39,7 @@ Este documento define **cómo se ve y cómo se usa** la página: la dirección v
 ### Inicio
 
 1. **Encabezado:** logo y botón "Menú" con texto, que al tocarlo abre: Productos y precios · Envíos e instalación · Preguntas frecuentes · Contacto.
-2. **Portada:** "Barras de seguridad para el baño, instaladas en su casa". "Para bañarse y usar el WC sin miedo a caerse. Instalamos en toda la Región Metropolitana y enviamos a todo Chile." Botón principal **"Cotizar por WhatsApp"** debajo del texto. Debajo, una línea discreta con checks (sin fondo): 10 años instalando · Garantía de 6 meses · Precios con IVA incluido. Imagen de una barra instalada junto al WC. La barra fija aparece recién cuando este botón sale de la pantalla.
+2. **Portada a todo el ancho, con foto grande de fondo:** a la izquierda, sobre azul noche, "Barras de seguridad para el baño, instaladas en su casa" y "Para bañarse y usar el WC sin miedo a caerse. Instalamos en toda la Región Metropolitana y enviamos a todo Chile." Botones **"Cotizar por WhatsApp"** (verde) y **"Llamar"** (borde blanco). Debajo, una línea con checks: 10 años instalando · Garantía de 6 meses · Precios con IVA incluido. La foto ocupa el lado derecho y se funde con un degradado azul noche; en celular queda de fondo bajo un velo al 80 %, para que el texto blanco tenga siempre 4,5:1 o más. Foto provisoria hasta tener una real del dueño. La barra fija aparece recién cuando el botón de WhatsApp sale de la pantalla.
 3. **"¿Qué le cuesta más en el baño?"** (selector y productos en una sola sección). "Elija la situación que más se parezca a la suya. Todos los precios incluyen IVA." Cada tarjeta muestra arriba la situación y debajo el producto que la resuelve, con sus dos precios y "Ver detalle y cotizar":
    - Le cuesta pararse del WC o entrar a la ducha → Barra de seguridad para baño
    - Necesita afirmarse junto a la tina sin estorbar el paso → Barra plegable para tina
@@ -99,7 +99,7 @@ Base (shadcn/ui en `components/ui/`, adaptados): `Button` (variantes whatsapp, p
 
 Públicos: `TituloSeccion`, `BotonWhatsApp`, `BarraContacto` (WhatsApp y Llamar), `Encabezado` con menú, `TarjetaProducto` (situación → producto), `Ilustraciones`, `FichaCotizar` (tamaño, opción, total y cotizar), `PiePagina`. Pendientes para las páginas siguientes: `GaleriaFotos`, `TablaComparacion`, `PresentacionTecnico`, `EtiquetaAgotado`.
 
-**Lighthouse (celular, versión de producción, 30/11):** inicio 94 rendimiento / 100 accesibilidad; ficha 96 / 100. Buenas prácticas y SEO 100 en ambas. Meta: 90 o más.
+**Lighthouse (celular, versión de producción):** 30/11, inicio 94 / 100 y ficha 96 / 100 (rendimiento / accesibilidad); 01/12, con la portada de foto grande, inicio 92 / 100. Buenas prácticas y SEO 100 en ambas. Meta: 90 o más.
 
 Panel del dueño: `CampoTexto`, `CampoPrecio`, `Interruptor` (siempre con texto), `SubirArchivo`, `ConfirmarBorrado`, `AvisoGuardado`, `FilaProducto`, `VistaPreviaTema`.
 

@@ -1,13 +1,14 @@
-import { CheckIcon, HouseIcon, PackageIcon } from "lucide-react";
+import { CheckIcon, HouseIcon, PackageIcon, PhoneIcon } from "lucide-react";
+import Image from "next/image";
 import type { ReactNode } from "react";
 import { TituloSeccion } from "@/components/TituloSeccion";
 import { BotonWhatsApp, IconoWhatsApp } from "@/components/BotonWhatsApp";
-import { IlustracionPortada } from "@/components/Ilustraciones";
 import { TarjetaProducto } from "@/components/TarjetaProducto";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { PRODUCTOS_EJEMPLO } from "@/lib/datos-ejemplo";
-import { linkConMensaje, MENSAJE_ASESORIA } from "@/lib/whatsapp";
+import { FOTO_PORTADA, PRODUCTOS_EJEMPLO } from "@/lib/datos-ejemplo";
+import { LINK_LLAMAR, linkConMensaje, MENSAJE_ASESORIA } from "@/lib/whatsapp";
 
 /**
  * Inicio (RF-01), según docs/04_propuesta_ux.md.
@@ -58,27 +59,49 @@ export default function Inicio() {
 
   return (
     <>
-      {/* Portada: qué es, dónde, y la acción principal */}
-      <section>
-        <div className="contenedor grid items-center gap-8 pt-8 pb-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:py-20">
-          <div className="flex flex-col items-start gap-6">
-            <h1 className="titulo-portada">Barras de seguridad para el baño, instaladas en su casa</h1>
-            <p className="max-w-[34rem] text-xl">
+      {/*
+        Portada a todo el ancho: foto grande y texto blanco encima.
+        Contraste: en celular la foto va bajo un velo azul noche al 80 %; en
+        computador la foto ocupa el lado derecho y se funde hacia el azul
+        noche donde está el texto. El texto blanco queda siempre sobre 4,5:1.
+      */}
+      <section className="relative isolate overflow-hidden bg-texto text-white">
+        <div className="absolute inset-0 -z-10 lg:left-[36%]">
+          <Image
+            src={FOTO_PORTADA.src}
+            alt={FOTO_PORTADA.alt}
+            fill
+            preload
+            sizes="(min-width: 1024px) 64vw, 100vw"
+            className="object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-texto/80 lg:bg-transparent lg:-left-px lg:bg-gradient-to-r lg:from-texto lg:from-5% lg:via-texto/35 lg:via-45% lg:to-transparent" />
+        </div>
+
+        <div className="contenedor flex min-h-[34rem] flex-col justify-center py-14 lg:min-h-[38rem] lg:py-24">
+          <div className="flex max-w-[34rem] flex-col items-start gap-6">
+            <h1 className="titulo-portada text-white!">Barras de seguridad para el baño, instaladas en su casa</h1>
+            <p className="text-xl">
               Para bañarse y usar el WC sin miedo a caerse. Instalamos en toda
               la Región Metropolitana y enviamos a todo Chile.
             </p>
-            <BotonWhatsApp id="cta-portada" texto="Cotizar por WhatsApp" className="w-full sm:w-auto" />
+            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+              <BotonWhatsApp id="cta-portada" texto="Cotizar por WhatsApp" />
+              <Button asChild variant="claro" size="lg">
+                <a href={LINK_LLAMAR}>
+                  <PhoneIcon aria-hidden="true" />
+                  Llamar
+                </a>
+              </Button>
+            </div>
             <ul className="flex flex-col gap-x-6 gap-y-1 sm:flex-row sm:flex-wrap">
               {CONFIANZA.map((t) => (
                 <li key={t} className="flex items-center gap-2">
-                  <CheckIcon aria-hidden="true" className="size-6 text-primary" />
+                  <CheckIcon aria-hidden="true" className="size-6 text-etiqueta" />
                   {t}
                 </li>
               ))}
             </ul>
-          </div>
-          <div className="aspect-[4/3] overflow-hidden rounded-imagen bg-neutro">
-            <IlustracionPortada />
           </div>
         </div>
       </section>
