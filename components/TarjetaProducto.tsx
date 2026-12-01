@@ -18,7 +18,7 @@ export function TarjetaProducto({ producto }: { producto: Producto }) {
       href={`/productos/${producto.slug}`}
       className="group flex h-full flex-col overflow-hidden rounded-imagen border border-border bg-background transition-[border-color,transform] duration-150 hover:border-primary active:scale-[0.99]"
     >
-      <div className="aspect-[16/10] bg-neutro">
+      <div data-imagen className="aspect-[16/10] bg-neutro">
         <IlustracionProducto tipo={producto.ilustracion} />
       </div>
 

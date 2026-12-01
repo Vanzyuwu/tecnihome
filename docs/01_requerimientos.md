@@ -126,7 +126,7 @@ Cada requerimiento tiene un código (RF para funcionales, RNF para no funcionale
 | --- | --- | --- | --- |
 | RNF-01 | Accesibilidad | Texto normal de 18 px como mínimo; títulos de 28 a 32 px (el título principal llega a 44 px en computador); tipografía Atkinson Hyperlegible | Alta |
 | RNF-02 | Accesibilidad | Contraste mínimo de 4,5:1 entre texto y fondo en todos los temas | Alta |
-| RNF-03 | Accesibilidad | Botones de al menos 48 px de alto, con texto y no solo ícono | Alta |
+| RNF-03 | Accesibilidad | Botones de al menos 48 px de alto, con texto y no solo ícono. Única excepción (decidida el 01/12): las flechas de la fila de productos, de 56 px, con nombre para lectores de pantalla | Alta |
 | RNF-04 | Accesibilidad | El color nunca es la única señal (ej. "Agotado" escrito con palabras) | Alta |
 | RNF-05 | Accesibilidad | El diseño no se rompe al agrandar el texto con el zoom del navegador | Alta |
 | RNF-06 | Usabilidad | Lenguaje simple, sin tecnicismos; pocas opciones por pantalla y sin animaciones que distraigan; se trata al visitante de usted | Alta |
