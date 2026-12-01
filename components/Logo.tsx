@@ -8,7 +8,7 @@ export function Logo({ claro = false }: { claro?: boolean }) {
   return (
     // Sin aria-label: el nombre del link es el mismo texto que se ve
     // (así lo encuentra también quien maneja el computador por voz).
-    <Link href="/" className="flex w-fit items-center gap-3">
+    <Link href="/" className="flex w-fit min-w-0 items-center gap-2 sm:gap-3">
       <span
         aria-hidden="true"
         className={`flex size-12 shrink-0 items-center justify-center rounded-xl ${claro ? "bg-white text-titulo" : "bg-titulo text-white"}`}

@@ -42,7 +42,7 @@ const TRANSICION = {
 };
 
 const opcionEstilo =
-  "flex min-h-16 w-full items-center gap-4 rounded-tarjeta border-2 border-border bg-background px-5 py-3 text-left text-xl transition-[border-color,background-color,transform] duration-150 hover:border-primary hover:bg-secondary active:scale-[0.99]";
+  "flex h-full min-h-16 w-full items-center gap-4 rounded-tarjeta border-2 border-border bg-background px-5 py-3 text-left text-xl transition-[border-color,background-color,transform] duration-150 hover:border-primary hover:bg-secondary active:scale-[0.99]";
 
 export function Orientador({ productos }: { productos: Producto[] }) {
   const [paso, setPaso] = useState<Paso>({ tipo: "donde" });
@@ -84,7 +84,7 @@ export function Orientador({ productos }: { productos: Producto[] }) {
                   {paso.tipo === "donde" ? "¿Dónde necesita apoyo?" : "En la tina, ¿qué le cuesta más?"}
                 </h3>
               </div>
-              <ul className="grid gap-3 sm:grid-cols-2">
+              <ul className={`grid gap-3 sm:grid-cols-2 ${paso.tipo === "donde" ? "lg:grid-cols-4" : ""}`}>
                 {(paso.tipo === "donde" ? PREGUNTA_DONDE : PREGUNTA_TINA).map((o) => (
                   <li key={o.texto}>
                     {o.ir === "asesoria" ? (

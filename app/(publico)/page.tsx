@@ -113,9 +113,7 @@ export default function Inicio() {
           <TituloSeccion id="titulo-orientador" bajada="Responda 1 o 2 preguntas y le decimos qué le sirve. Sin compromiso.">
             ¿Qué le cuesta más en el baño?
           </TituloSeccion>
-          <div className="max-w-[52rem]">
-            <Orientador productos={productos} />
-          </div>
+          <Orientador productos={productos} />
         </div>
       </section>
 
@@ -182,7 +180,7 @@ export default function Inicio() {
       <section id="preguntas" aria-labelledby="titulo-preguntas" className="scroll-mt-4 bg-secondary">
         <div className="contenedor flex flex-col gap-8 py-14 lg:py-20">
           <TituloSeccion id="titulo-preguntas">Preguntas frecuentes</TituloSeccion>
-          <Accordion type="single" collapsible className="max-w-[48rem]">
+          <Accordion type="single" collapsible>
             {PREGUNTAS.map((p) => (
               <AccordionItem key={p.pregunta} value={p.pregunta}>
                 <AccordionTrigger>{p.pregunta}</AccordionTrigger>

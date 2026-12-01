@@ -77,7 +77,7 @@ function AccordionContent({
       className="overflow-hidden data-open:animate-accordion-down data-closed:animate-accordion-up"
       {...props}
     >
-      <div className={cn("px-5 pb-5", className)}>{children}</div>
+      <div className={cn("max-w-[65ch] px-5 pb-5", className)}>{children}</div>
     </AccordionPrimitive.Content>
   )
 }

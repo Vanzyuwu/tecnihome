@@ -31,7 +31,7 @@ export function Encabezado() {
 
   return (
     <header className="border-b border-border bg-background">
-      <div className="contenedor flex items-center justify-between gap-4 py-3">
+      <div className="contenedor flex items-center justify-between gap-2 py-3">
         <Logo />
 
         {/* Computador: links visibles */}
@@ -56,7 +56,7 @@ export function Encabezado() {
           aria-expanded={abierto}
           aria-controls="menu-celular"
           onClick={() => setAbierto((a) => !a)}
-          className="inline-flex min-h-12 items-center gap-2 rounded-boton border-2 border-border px-4 font-bold active:scale-[0.98] lg:hidden"
+          className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-boton border-2 border-border px-3 font-bold active:scale-[0.98] lg:hidden"
         >
           {abierto ? <XIcon aria-hidden="true" className="size-6" /> : <MenuIcon aria-hidden="true" className="size-6" />}
           {abierto ? "Cerrar" : "Menú"}
