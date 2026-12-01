@@ -61,7 +61,12 @@ Este documento define **cómo se ve y cómo se usa** la página: la dirección v
 
 ### Catálogo `/productos`
 
-"Productos y precios". "Todos los precios incluyen IVA. Toque un producto para ver sus medidas y cotizar." Tarjetas en una columna; un agotado muestra "Agotado" y "Escríbanos para saber cuándo vuelve". Al final, "¿No sabe cuál elegir?" con asesoría. Filtros por zona solo con más de 6 productos.
+Tipo tienda (inspirado en tiendas como Falabella y en el banner de mentoracare.cl):
+
+1. **Banner grande** con foto de fondo bajo un velo azul noche (texto blanco con 4,5:1 o más) y texto centrado: "Productos y precios" + "Barras de seguridad y rebaje de tina, instalados en su casa en la Región Metropolitana o enviados a todo Chile. Todos los precios incluyen IVA." + botón "No sé cuál elegir" (WhatsApp de asesoría). Foto provisoria distinta a la del inicio.
+2. **Buscador y filtros** a la izquierda (fijos al bajar en computador): "Buscar producto" (entiende palabras con o sin tilde), "¿Dónde lo necesita?" (En el WC / En la ducha / En la tina), "Ordenar por" (menor precio, mayor precio, nombre) y "Solo productos disponibles". En celular el buscador queda visible y los filtros se abren con el botón "Filtros".
+3. **Grilla** con las tarjetas tipo vitrina (1 columna en celular, 2 en tablet, 3 en computador grande) y el conteo "3 productos" (anunciado a lectores de pantalla).
+4. **Sin resultados:** "No encontramos productos con esos filtros." con "Limpiar filtros" y "Preguntar por WhatsApp".
 
 ### Ficha de producto `/productos/[slug]`
 

@@ -15,6 +15,10 @@ export type Variante = {
   carga_maxima_kg?: number;
 };
 
+export type Zona = "WC" | "Ducha" | "Tina";
+
+export const ZONAS: Zona[] = ["WC", "Ducha", "Tina"];
+
 export type Producto = {
   slug: string;
   nombre: string;
@@ -23,6 +27,8 @@ export type Producto = {
   /** La situación que resuelve, en palabras de quien lo necesita. */
   situacion: string;
   idealPara: string[];
+  /** Dónde se usa: sirve para el filtro "¿Dónde lo necesita?" del catálogo. */
+  zonas: Zona[];
   material?: string;
   medidas?: string;
   ilustracion: "barra" | "plegable" | "rebaje";
@@ -40,6 +46,12 @@ export const FOTO_PORTADA = {
   alt: "Pareja de adultos mayores sonriendo en el living de su casa",
 };
 
+/** Foto PROVISORIA del banner del catálogo (distinta a la de la portada). */
+export const FOTO_CATALOGO = {
+  src: "https://images.unsplash.com/photo-1758686254563-5c5ab338c8b9?auto=format&fit=crop&w=1920&q=75",
+  alt: "Señora sonriendo en el living de su casa",
+};
+
 export const PRODUCTOS_EJEMPLO: Producto[] = [
   {
     slug: "barra-de-bano",
@@ -49,6 +61,7 @@ export const PRODUCTOS_EJEMPLO: Producto[] = [
       "Un punto firme para afirmarse al entrar a la ducha, al sentarse o al pararse del WC.",
     situacion: "Le cuesta pararse del WC o entrar a la ducha",
     idealPara: ["ducha", "WC"],
+    zonas: ["WC", "Ducha"],
     ilustracion: "barra",
     agotado: false,
     destacado: true,
@@ -62,6 +75,7 @@ export const PRODUCTOS_EJEMPLO: Producto[] = [
       "Se baja para afirmarse y se levanta cuando no se usa, para dejar libre el paso.",
     situacion: "Necesita afirmarse junto a la tina sin estorbar el paso",
     idealPara: ["junto a la tina", "baños pequeños"],
+    zonas: ["Tina"],
     ilustracion: "plegable",
     material: "Acero inoxidable",
     agotado: false,
@@ -76,6 +90,7 @@ export const PRODUCTOS_EJEMPLO: Producto[] = [
       "Rebajamos el borde de la tina y lo cubrimos con fibra de vidrio antideslizante. Así entrar ya no es un salto.",
     situacion: "Le cuesta pasar la pierna por el borde de la tina",
     idealPara: ["tinas altas", "rodillas o caderas delicadas"],
+    zonas: ["Tina"],
     ilustracion: "rebaje",
     material: "Fibra de vidrio antideslizante",
     agotado: false,

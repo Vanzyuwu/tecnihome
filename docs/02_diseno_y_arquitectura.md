@@ -82,7 +82,7 @@ Mientras no lleguen las fotos y el logo del dueño, se usan ilustraciones provis
 | Ruta | Página | Contenido | Requerimientos |
 | --- | --- | --- | --- |
 | `/` | Inicio | Quién es, qué vende, "cómo funciona" en 3 pasos, destacados, reseñas, WhatsApp | RF-01 |
-| `/productos` | Catálogo | Tarjetas con foto, nombre y precio "desde" | RF-02 |
+| `/productos` | Catálogo | Banner con foto, buscador, filtros (zona del baño, orden, solo disponibles) y grilla de tarjetas con precio "desde" | RF-02 |
 | `/productos/[slug]` | Ficha de producto | Fotos, descripción, selector de opción, botón de cotizar | RF-03, RF-04, RF-05 |
 | `/despacho-e-instalacion` | Despacho, pagos e instalación | Instalación en toda la Región Metropolitana (10 días hábiles; garantía de 6 meses para producto e instalación; visita técnica por fallas fuera de garantía $60.000), envíos a regiones con manual, pagos | RF-10 |
 | `/preguntas-frecuentes` | Preguntas frecuentes | Acordeón | RF-11 |
