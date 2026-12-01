@@ -89,13 +89,14 @@ Mientras no lleguen las fotos y el logo del dueño, se usan ilustraciones provis
 | `/contacto` | Contacto | WhatsApp, horario (lunes a viernes, 9:00–19:00) y cobertura | RF-12 |
 | `/admin/login` | Ingreso del dueño | Correo y contraseña, link "Olvidé mi contraseña"; **queda fuera de la protección del proxy** | RF-15 |
 | `/admin/restablecer-contrasena` | Restablecer contraseña | Pide el correo y envía el link de Supabase; al volver desde el correo, permite escribir la nueva contraseña. Fuera del proxy; su URL se registra en Supabase (*Redirect URLs*) | RF-16 |
-| `/admin` | Panel del dueño (inicio) | Resumen y botón "Cerrar sesión"; sin link en el menú público | RF-17 |
-| `/admin/productos` | Productos | Crear, editar, borrar, fotos, agotado, destacado | RF-18 a RF-23 |
-| `/admin/productos/[id]/variantes` | Variantes | Crear, editar y borrar variantes con sus dos precios | RF-27 |
-| `/admin/productos/[id]/manual` | Manual PDF | Subir o reemplazar el manual de instalación | RF-29 |
+| `/admin` | Panel del dueño (inicio) | Accesos grandes a cada sección y "Cerrar sesión" siempre visible; sin link en el menú público | RF-17 |
+| `/admin/productos` | Productos | Lista con buscador e interruptores "Agotado", "En el inicio" y "Visible en la página" | RF-18 a RF-23 |
+| `/admin/productos/nuevo` y `/admin/productos/[id]` | Editar producto | Bloques: datos, fotos, tamaños y precios (variantes), manual PDF y zona de peligro (borrar) | RF-18 a RF-23, RF-27, RF-29, RF-34 |
+| `/admin/textos` | Textos de la página | Lista de textos por página y sección; preguntas frecuentes; horario | RF-32, RF-33, RF-36 |
+| `/admin/textos/[seccion]` | Editar una sección de textos | Formulario con nombre, dónde aparece, límite de caracteres y "Ver en la página" | RF-32 |
 | `/admin/resenas` | Reseñas | Agregar, editar, ocultar y borrar reseñas | RF-31 |
-| `/admin/clics` | Clics de WhatsApp | Clics por producto y por mes | RF-24 |
-| `/admin/apariencia` | Apariencia | Elegir uno de los 4 temas | RF-25 |
+| `/admin/cotizaciones` | Cotizaciones por WhatsApp | Clics por producto y por mes, en una tabla simple | RF-24 |
+| `/admin/apariencia` | Apariencia | Elegir uno de los 4 temas con vista previa y cambiar las fotos de la página (inicio y banners) | RF-25, RF-35 |
 
 **Menú principal (encabezado, estilo mentoracare.cl):** Inicio (`/`) · Productos (`/productos`) · Envíos e instalación (`/despacho-e-instalacion`) · Contacto (`/contacto`), más el botón verde "Cotizar" (WhatsApp). La página actual va marcada. Sobre el encabezado, una barra superior azul noche: "Instalamos en toda la Región Metropolitana · Enviamos a todo Chile" y, en computador, el horario y "Llamar al +56 9 7381 2422". "Nosotros / Quiénes somos" se agrega cuando lleguen la foto y el nombre del técnico.
 
@@ -187,16 +188,23 @@ Todas las tablas se crean el martes, en migraciones SQL dentro de `supabase/migr
 | --- | --- | --- | --- |
 | `admins` | `user_id` (referencia a `auth.users`) | Solo admin | Nadie desde la app (se carga a mano) |
 | `categorias` | `id`, `nombre`, `orden` | Público | Solo admin |
-| `productos` | `id`, `slug`, `nombre`, `descripcion`, `material`, `medidas`, `categoria_id`, `fotos` (lista de rutas en el bucket `fotos`), `foto_principal`, `manual_pdf` (ruta en el bucket `manuales`, nullable; RF-28/RF-29), `agotado`, `destacado`, `activo`, `creado_en` | Público (solo `activo = true`) | Solo admin |
+| `productos` | `id`, `slug`, `nombre`, `descripcion`, `material`, `medidas`, `categoria_id`, `zonas` (lista: `WC`, `Ducha`, `Tina`; filtro del catálogo), `manual_pdf` (ruta en el bucket `manuales`, nullable; RF-28/RF-29), `agotado`, `destacado`, `activo`, `creado_en` | Público (solo `activo = true`) | Solo admin |
 | `variantes` | `id`, `producto_id`, `nombre` (ej. "60 cm"), `descripcion`, `precio_solo`, `precio_instalado`, `carga_maxima_kg` (opcional: dato del fabricante; la ficha lo muestra solo si existe, nunca una cifra general), `orden`, `activo` | Público (solo activas) | Solo admin |
 | `clics` | `id`, `producto_id` (nullable para asesoría/flotante), `variante_id` (nullable), `tipo` (`producto`, `asesoria`, `general`), `opcion` (`solo`, `instalado`, nullable), `creado_en` | Solo admin | Solo vía función `registrar_clic` |
 | `limite_clics` | `hash`, `cantidad`, `creado_en` | Nadie desde la app | Solo vía función `registrar_clic` |
-| `configuracion` | `id` (fila única), `tema` (`calido`, `calma`, `fresco`, `energia`) | Público | Solo admin |
+| `fotos_producto` | `id`, `producto_id`, `ruta` (bucket `fotos`), `descripcion` (obligatoria, máx. 150), `es_principal`, `orden`, `creado_en` | Público (de productos activos) | Solo admin |
+| `configuracion` | `id` (fila única), `tema` (`calido`, `calma`, `fresco`, `energia`), horario (`dias_atencion`, `hora_inicio`, `hora_termino`), fotos de la página (`foto_portada`, `foto_productos`, `foto_envios`, `foto_contacto`, cada una con su `_descripcion`) | Público | Solo admin |
+| `textos` | `clave` (PK, de una lista fija en el código), `valor` (texto plano), `actualizado_en` | Público | Solo admin |
+| `preguntas_frecuentes` | `id`, `pregunta` (máx. 120), `respuesta` (máx. 600), `orden`, `visible` | Público (solo visibles) | Solo admin |
 | `resenas` | `id`, `nombre` (o iniciales), `comuna`, `texto`, `visible`, `creado_en` | Público (solo visibles) | Solo admin |
 
 **Variantes (RF-26, RF-27):** los precios viven **solo** en `variantes`; `productos` no tiene columnas de precio. Un producto sin versiones tiene una sola variante. El catálogo muestra el precio "desde" (la variante activa más barata).
 
 **Reseñas (RF-30, RF-31):** la sección del inicio no se muestra mientras no haya reseñas visibles.
+
+**Fotos (RF-21, RF-34):** cada producto tiene una sola foto con `es_principal = true` (índice único parcial) y las demás ordenadas por `orden`. La principal se ve en el catálogo, en la vitrina del inicio y arriba en la ficha; las adicionales, en la galería de la ficha. Proporción esperada 4:3 para productos y 3:2 para la foto del inicio y los banners. Las rutas en Storage llevan un nombre único (`productos/<id>/<uuid>.webp`), así reemplazar una foto no deja la anterior en caché.
+
+**Textos editables (RF-32):** las claves posibles, su ubicación, su límite y su texto por defecto viven en `lib/textos.ts` (una sola fuente). La página lee de la tabla `textos` y, si una clave no existe o la base no responde, usa el texto por defecto. Lista completa en [Panel del dueño](05_panel_admin.md) §4.
 
 **Límite de clics (RNF-15, RNF-26):** el route handler calcula `sha256(IP + user agent + sal del día)`, donde la sal del día se deriva de `CLICS_SECRETO` y la fecha. Ese hash va solo a `limite_clics` (nunca a `clics`), sirve para cortar a los visitantes que superan el tope y las filas se borran a las 24 horas. El tope exacto se define al implementarlo (jueves).
 

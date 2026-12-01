@@ -102,10 +102,10 @@ Cada requerimiento tiene un código (RF para funcionales, RNF para no funcionale
 | RF-15 | Iniciar sesión | El dueño entra al panel en `/admin` con correo y contraseña; la ruta no aparece en el menú público | Alta |
 | RF-16 | Recuperar contraseña | El dueño puede restablecer su contraseña por correo | Alta |
 | RF-17 | Cerrar sesión | Botón visible para salir del panel | Alta |
-| RF-18 | Crear producto | Ingresar nombre, descripción, material, medidas, precio solo accesorio, precio con instalación y categoría | Alta |
+| RF-18 | Crear producto | Ingresar nombre, descripción, material, medidas, categoría, dónde se usa (WC, ducha, tina), agotado y destacado; los precios van en sus variantes (RF-27) | Alta |
 | RF-19 | Editar producto | Modificar cualquier dato de un producto, incluidos los dos precios | Alta |
-| RF-20 | Eliminar producto | Borrar un producto, con confirmación antes de hacerlo | Alta |
-| RF-21 | Subir fotos | Subir una o más fotos por producto y elegir la principal | Alta |
+| RF-20 | Ocultar o eliminar producto | Ocultar un producto de la página sin borrarlo, o borrarlo con confirmación que dice qué se borra (se borran también sus fotos y su manual del Storage) | Alta |
+| RF-21 | Subir fotos | Subir fotos por producto en espacios con nombre claro y vista previa de dónde aparecen ("Foto principal", "Fotos adicionales"); elegir la principal, ordenar las adicionales con botones subir y bajar, y reemplazar una foto sin perder su lugar. Detalle en RF-34 | Alta |
 | RF-22 | Marcar agotado | Activar o desactivar "Agotado" en un producto | Media |
 | RF-23 | Marcar destacado | Elegir qué productos aparecen en la página de inicio | Media |
 | RF-24 | Ver clics de WhatsApp | Ver cuántos clics de cotización tuvo cada producto, por mes | Media |
@@ -113,12 +113,25 @@ Cada requerimiento tiene un código (RF para funcionales, RNF para no funcionale
 
 | ID | Requerimiento | Descripción | Prioridad |
 | --- | --- | --- | --- |
-| RF-27 | Administrar variantes | Crear, editar y borrar variantes de un producto, cada una con su nombre y sus dos precios | Alta |
+| RF-27 | Administrar variantes | Crear, editar y borrar variantes de un producto, cada una con su nombre, sus dos precios y la carga máxima en kg (opcional, dato del fabricante). Un producto sin versiones tiene una sola variante | Alta |
 | RF-29 | Subir manual PDF | Subir o reemplazar el manual de instalación de cada producto | Media |
 
 | ID | Requerimiento | Descripción | Prioridad |
 | --- | --- | --- | --- |
 | RF-31 | Administrar reseñas | Agregar, editar, ocultar y borrar reseñas (nombre o iniciales del cliente, comuna y texto), solo con permiso del cliente | Media |
+
+**Requerimiento nuevo (01/12): textos y fotos editables por el dueño.** Detalle de pantallas en [Panel del dueño](05_panel_admin.md).
+
+| ID | Requerimiento | Descripción | Prioridad |
+| --- | --- | --- | --- |
+| RF-32 | Editar textos de la página | El dueño edita los textos que cambian con el negocio: título y subtítulo del inicio, la línea de confianza, los 3 pasos de "Cómo funciona", los textos de Envíos e instalación, las condiciones de la garantía y los textos de Contacto. Cada texto se edita en un formulario con el nombre de la sección, dónde aparece, un límite de caracteres y un botón "Ver en la página". Solo texto plano, sin HTML; se respetan los saltos de línea. Si un texto no existe en la base, se usa el texto por defecto del código | Alta |
+| RF-33 | Administrar preguntas frecuentes | Agregar, editar, ocultar, ordenar (botones subir y bajar) y borrar las preguntas frecuentes del inicio | Media |
+| RF-34 | Fotos con descripción y control de formato | Cada foto pide una descripción corta obligatoria (texto alternativo). Antes de subir: solo JPG, PNG o WebP; si pesa más de 5 MB o es muy grande, se achica en el navegador; si su proporción no es la esperada, se avisa y se muestra cómo se va a recortar. Al borrar o reemplazar una foto, se borra también del Storage | Alta |
+| RF-35 | Fotos de la página | El dueño cambia la foto grande del inicio y las fotos de los banners de Productos, Envíos y Contacto, cada una con su descripción y vista previa | Media |
+| RF-36 | Editar horario de atención | El dueño elige los días y las horas de atención; con eso se arman los textos de horario y se calcula el aviso fuera de horario (RF-08) | Media |
+| RF-37 | Avisos claros en el panel | Mensaje después de cada acción ("Producto guardado. Ya se ve en la página"), errores en palabras simples sin códigos técnicos, confirmación antes de borrar diciendo qué se borra, y aviso al salir de un formulario con cambios sin guardar | Alta |
+
+**No editable desde el panel:** el número de WhatsApp, que sigue fijo en el código por seguridad.
 
 ## 5. Requerimientos no funcionales
 
@@ -159,6 +172,9 @@ Cada requerimiento tiene un código (RF para funcionales, RNF para no funcionale
 | RNF-28 | Hay un respaldo semanal de la base de datos y copia de las fotos originales | Media |
 | RNF-29 | El sitio público sigue funcionando aunque la base de datos no responda (páginas con ISR) | Media |
 | RNF-30 | Las dependencias se revisan con Dependabot y `npm audit` antes de cada publicación | Media |
+| RNF-31 | Los textos editables son solo texto plano con límite de caracteres, validados con Zod en el servidor; nunca se interpretan como HTML (sin `dangerouslySetInnerHTML`) | Alta |
+| RNF-32 | Cada cambio guardado en el panel se refleja en la página pública al guardar (revalidación de las páginas afectadas) | Alta |
+| RNF-33 | El panel cumple las mismas reglas de accesibilidad que la página pública (18 px, botones de 48 px, contraste 4,5:1, trato de usted) y funciona en celular y computador | Alta |
 
 Los controles concretos de cada requerimiento están en la sección 6 de [Diseño y arquitectura técnica](02_diseno_y_arquitectura.md).
 

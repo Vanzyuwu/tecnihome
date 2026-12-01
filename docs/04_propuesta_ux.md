@@ -122,6 +122,6 @@ Públicos: `TituloSeccion`, `BotonWhatsApp`, `BarraContacto` (WhatsApp y Llamar)
 
 Panel del dueño: `CampoTexto`, `CampoPrecio`, `Interruptor` (siempre con texto), `SubirArchivo`, `ConfirmarBorrado`, `AvisoGuardado`, `FilaProducto`, `VistaPreviaTema`.
 
-## 6. Panel del dueño (resumen)
+## 6. Panel del dueño
 
-Uso principal desde el celular, una tarea por pantalla, mismos tamaños y tipografía que la página pública. Login y restablecer contraseña; inicio del panel con resumen y accesos; productos con interruptores "Agotado" y "En el inicio" en la lista; edición en bloques (datos, fotos, tamaños y precios, manual, zona de peligro); reseñas con "Publique solo reseñas que el cliente le autorizó"; "Cotizaciones por WhatsApp" por mes; "Colores de la página" con vista previa de cada tema. Todo cambio se confirma con palabras; borrar pide confirmación con el nombre del producto.
+Detalle completo, pantalla por pantalla y con los espacios de fotos, en [Panel del dueño](05_panel_admin.md).
