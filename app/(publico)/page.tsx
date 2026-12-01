@@ -1,6 +1,6 @@
 import { CheckIcon, HouseIcon, PackageIcon } from "lucide-react";
 import type { ReactNode } from "react";
-import { BarraApoyo, TituloSeccion } from "@/components/BarraApoyo";
+import { TituloSeccion } from "@/components/TituloSeccion";
 import { BotonWhatsApp, IconoWhatsApp } from "@/components/BotonWhatsApp";
 import { IlustracionPortada } from "@/components/Ilustraciones";
 import { TarjetaProducto } from "@/components/TarjetaProducto";
@@ -77,12 +77,8 @@ export default function Inicio() {
               ))}
             </ul>
           </div>
-          <div className="relative">
-            <div className="aspect-[4/3] overflow-hidden rounded-imagen bg-neutro">
-              <IlustracionPortada />
-            </div>
-            {/* La barra de apoyo como base de la imagen */}
-            <BarraApoyo className="absolute inset-x-10 bottom-0 translate-y-1/2" />
+          <div className="aspect-[4/3] overflow-hidden rounded-imagen bg-neutro">
+            <IlustracionPortada />
           </div>
         </div>
       </section>
@@ -118,25 +114,23 @@ export default function Inicio() {
         </div>
       </section>
 
-      {/* Cómo funciona: es una secuencia real; la barra de apoyo une los pasos */}
+      {/* Cómo funciona: es una secuencia real, por eso va numerada */}
       <section aria-labelledby="titulo-pasos">
         <div className="contenedor flex flex-col gap-10 py-14 lg:py-20">
           <TituloSeccion id="titulo-pasos">Cómo funciona</TituloSeccion>
-          {/* Los círculos numerados son los anillos de la barra de apoyo; entre
-              uno y otro va un tramo de la barra (vertical en celular, horizontal
-              en computador). */}
+          {/* Una línea fina une los pasos (vertical en celular, horizontal en computador). */}
           <ol className="grid gap-8 lg:grid-cols-3 lg:gap-10">
             {PASOS.map((paso, i) => (
               <li key={paso.titulo} className="relative flex gap-4 lg:flex-col">
                 {i < PASOS.length - 1 && (
                   <span
                     aria-hidden="true"
-                    className="absolute top-11 -bottom-8 left-[19px] w-1.5 rounded-full bg-primary lg:top-[19px] lg:right-[-2.5rem] lg:bottom-auto lg:left-11 lg:h-1.5 lg:w-auto"
+                    className="absolute top-11 -bottom-8 left-[21px] w-0.5 bg-primary/30 lg:top-[21px] lg:right-[-2.5rem] lg:bottom-auto lg:left-11 lg:h-0.5 lg:w-auto"
                   />
                 )}
                 <span
                   aria-hidden="true"
-                  className="precio relative flex size-11 shrink-0 items-center justify-center rounded-full border-[3px] border-primary bg-background text-xl text-primary"
+                  className="precio relative flex size-11 shrink-0 items-center justify-center rounded-full border-2 border-primary bg-background text-xl text-primary"
                 >
                   {i + 1}
                 </span>

@@ -3,7 +3,6 @@
 import { MenuIcon, XIcon } from "lucide-react";
 import { AnimatePresence, m } from "motion/react";
 import { useEffect, useState } from "react";
-import { BarraApoyo } from "./BarraApoyo";
 import { Logo } from "./Logo";
 
 /**
@@ -35,14 +34,16 @@ export function Encabezado() {
       <div className="contenedor flex items-center justify-between gap-4 py-3">
         <Logo />
 
-        {/* Computador: links visibles; la barra de apoyo aparece bajo el link */}
+        {/* Computador: links visibles */}
         <nav aria-label="Menú principal" className="hidden lg:block">
           <ul className="flex gap-2">
             {MENU.map((item) => (
               <li key={item.href}>
-                <a href={item.href} className="group relative inline-flex min-h-12 items-center px-3">
+                <a
+                  href={item.href}
+                  className="inline-flex min-h-12 items-center px-3 underline-offset-[6px] hover:underline hover:decoration-2"
+                >
                   {item.texto}
-                  <BarraApoyo className="absolute inset-x-3 bottom-1.5 origin-left scale-x-0 transition-transform duration-200 group-hover:scale-x-100 group-focus-visible:scale-x-100" />
                 </a>
               </li>
             ))}

@@ -59,7 +59,7 @@ No usar: amarillo ni naranja como color de texto sobre fondo claro (1,4:1 y 2,5:
 - Bordes por jerarquía: botones 12 px, tarjetas 20 px, fotos 24 px; casi sin sombras (solo la barra fija)
 - Espaciado: 20 px a los lados en 360 px; 56 px entre secciones en celular y 96 px en computador; líneas de máximo 65 caracteres
 - Movimiento solo como respuesta a una acción, con Motion (`MotionConfig reducedMotion="user"` + `LazyMotion`): abrir el menú, desplegar una respuesta, cambio del total al elegir una opción, aviso de opción faltante, y un leve hundimiento (escala 0,98) al tocar botones y tarjetas. Nada se mueve solo: no hay aparición de secciones al hacer scroll
-- **Identidad: "la barra de apoyo".** Una línea gruesa con dos anillos en los extremos, como una barra de seguridad vista de frente (`components/BarraApoyo.tsx`). Se repite bajo cada título de sección, en el borde entre ilustración y texto de las tarjetas, como base de la imagen de portada y de la ficha, uniendo los pasos de "Cómo funciona" (los números son sus anillos) y bajo los links del menú al pasar el mouse
+- **Identidad:** sin un detalle gráfico repetido por ahora (descartada el 01/12 ("la barra de apoyo" no gustó); la identidad queda en la paleta, las ilustraciones y la tipografía, y se puede proponer otro detalle más adelante). Los pasos de "Cómo funciona" se unen con una línea fina y suave
 - Tono: de usted, en español chileno simple
 - Sin carruseles, pop-ups, menús por hover, íconos sin texto, letra gris clara, degradados ni palabras destacadas en otro color dentro de los títulos
 
@@ -173,7 +173,7 @@ app/
   admin/  login/, restablecer-contrasena/, productos/ (con variantes y manual), resenas/, clics/, apariencia/
   api/clics/        route handler que recibe los clics
 lib/  supabase/ (cliente servidor y navegador), whatsapp.ts, temas.ts, validaciones.ts
-components/  ui/ (shadcn/ui adaptados), BarraApoyo, BotonWhatsApp, TarjetaProducto, FichaCotizar, Ilustraciones, ...
+components/  ui/ (shadcn/ui adaptados), TituloSeccion, BotonWhatsApp, TarjetaProducto, FichaCotizar, Ilustraciones, ...
 supabase/  migrations/ (tablas, políticas RLS y buckets en SQL)
 ```
 

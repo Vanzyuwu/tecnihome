@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FichaCotizar } from "@/components/FichaCotizar";
 import { ChevronLeftIcon, ShieldCheckIcon } from "lucide-react";
-import { BarraApoyo, TituloSeccion } from "@/components/BarraApoyo";
+import { TituloSeccion } from "@/components/TituloSeccion";
 import { IlustracionProducto } from "@/components/Ilustraciones";
 import { TarjetaProducto } from "@/components/TarjetaProducto";
 import { buscarProducto, PRODUCTOS_EJEMPLO } from "@/lib/datos-ejemplo";
@@ -62,11 +62,8 @@ export default async function FichaProducto({ params }: PageProps<"/productos/[s
 
       {/* Celular: foto, nombre, elegir. Computador: foto a la izquierda y todo lo demás a la derecha. */}
       <div className="contenedor grid gap-x-14 gap-y-6 pt-2 pb-14 lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
-        <div className="relative lg:sticky lg:top-6 lg:row-span-2 lg:self-start">
-          <div className="aspect-[4/3] overflow-hidden rounded-imagen bg-neutro">
-            <IlustracionProducto tipo={producto.ilustracion} />
-          </div>
-          <BarraApoyo className="absolute inset-x-10 bottom-0 translate-y-1/2" />
+        <div className="aspect-[4/3] overflow-hidden rounded-imagen bg-neutro lg:sticky lg:top-6 lg:row-span-2 lg:self-start">
+          <IlustracionProducto tipo={producto.ilustracion} />
         </div>
 
         <div className="flex flex-col gap-3">

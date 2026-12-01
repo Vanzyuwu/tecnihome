@@ -24,7 +24,7 @@ Este documento define **cómo se ve y cómo se usa** la página: la dirección v
 - **Color:** base blanca; texto y títulos en azul noche `#1F2A44`; color del tema en fondos de sección, el título principal, links, botones secundarios e íconos; verde `#157347` exclusivo de WhatsApp.
 - **Fotos:** reales y con luz natural; personas mayores en situaciones cotidianas; productos sobre muro blanco, todos encuadrados igual. Ninguna imagen se repite en dos secciones. Mientras no lleguen: ilustraciones simples y coherentes sobre fondo neutro.
 - **Íconos:** Lucide, de línea, siempre con texto al lado.
-- **Identidad, "la barra de apoyo":** línea gruesa con dos anillos en los extremos (una barra de seguridad vista de frente). Va bajo cada título de sección, en el borde de las tarjetas, como base de las imágenes, uniendo los pasos y bajo los links del menú al pasar el mouse.
+- **Identidad:** sin detalle gráfico repetido por ahora (descartada el 01/12 ("la barra de apoyo" no gustó); la identidad queda en la paleta, las ilustraciones y la tipografía, y se puede proponer otro detalle más adelante).
 - **Bordes:** botones 12 px, tarjetas 20 px, fotos 24 px. Casi sin sombras: solo la barra fija.
 - **Espaciado:** 20 px a los lados en 360 px; 56 px entre secciones en celular, 96 px en computador; máximo 65 caracteres por línea.
 - **Tipografía:** Atkinson Hyperlegible, regular y negrita, sin mayúsculas sostenidas. 18 px texto, 20 px destacado, 22 px subtítulo, 28 px título de sección, 32 px título principal (44 px en computador). Negrita solo en títulos, precios y botones. Precios en Figtree, para evitar el cero tachado de Atkinson.
@@ -97,7 +97,7 @@ Un hijo busca "barra de seguridad baño adulto mayor" y llega a la ficha de la b
 
 Base (shadcn/ui en `components/ui/`, adaptados): `Button` (variantes whatsapp, primario, contorno, claro, link; tamaños 48 y 56 px), `Card`, `Accordion`, `RadioGroup`.
 
-Públicos: `BarraApoyo` y `TituloSeccion`, `BotonWhatsApp`, `BarraContacto` (WhatsApp y Llamar), `Encabezado` con menú, `TarjetaProducto` (situación → producto), `Ilustraciones`, `FichaCotizar` (tamaño, opción, total y cotizar), `PiePagina`. Pendientes para las páginas siguientes: `GaleriaFotos`, `TablaComparacion`, `PresentacionTecnico`, `EtiquetaAgotado`.
+Públicos: `TituloSeccion`, `BotonWhatsApp`, `BarraContacto` (WhatsApp y Llamar), `Encabezado` con menú, `TarjetaProducto` (situación → producto), `Ilustraciones`, `FichaCotizar` (tamaño, opción, total y cotizar), `PiePagina`. Pendientes para las páginas siguientes: `GaleriaFotos`, `TablaComparacion`, `PresentacionTecnico`, `EtiquetaAgotado`.
 
 **Lighthouse (celular, versión de producción, 30/11):** inicio 94 rendimiento / 100 accesibilidad; ficha 96 / 100. Buenas prácticas y SEO 100 en ambas. Meta: 90 o más.
 

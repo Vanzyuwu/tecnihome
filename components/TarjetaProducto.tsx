@@ -3,15 +3,13 @@ import Link from "next/link";
 import { Card } from "@/components/ui/card";
 import type { Producto } from "@/lib/datos-ejemplo";
 import { formatearPrecio } from "@/lib/precios";
-import { BarraApoyo } from "./BarraApoyo";
 import { IlustracionProducto } from "./Ilustraciones";
 
 /**
  * Tarjeta "situación → producto": arriba lo que le cuesta a la persona,
  * debajo el producto que lo resuelve con sus dos precios. Toda la tarjeta
  * lleva a la ficha, donde se elige la opción y se cotiza.
- * La barra de apoyo marca el borde entre la ilustración y el texto, como
- * una barra montada en la pared. Un agotado se dice con palabras (RF-09).
+ * Un agotado se dice con palabras (RF-09).
  */
 export function TarjetaProducto({ producto }: { producto: Producto }) {
   const varias = producto.variantes.length > 1;
@@ -24,11 +22,7 @@ export function TarjetaProducto({ producto }: { producto: Producto }) {
         <IlustracionProducto tipo={producto.ilustracion} />
       </div>
 
-      <div className="relative">
-        <BarraApoyo className="absolute inset-x-6 top-0 -translate-y-1/2" />
-      </div>
-
-      <div className="flex flex-1 flex-col gap-4 p-5 pt-7">
+      <div className="flex flex-1 flex-col gap-4 p-5">
         <div className="flex flex-col gap-1">
           <h3 className="titulo-3">{producto.situacion}</h3>
           <p>
