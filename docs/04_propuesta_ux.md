@@ -23,12 +23,13 @@ Este documento define **cómo se ve y cómo se usa** la página: la dirección v
 - **Lo memorable, en un solo lugar:** la portada pregunta "¿Qué le cuesta más en el baño?", con respuestas grandes para tocar.
 - **Color:** base blanca; texto y títulos en azul noche `#1F2A44`; color del tema en fondos de sección, el título principal, links, botones secundarios e íconos; verde `#157347` exclusivo de WhatsApp.
 - **Fotos:** reales y con luz natural; personas mayores en situaciones cotidianas; productos sobre muro blanco, todos encuadrados igual. Ninguna imagen se repite en dos secciones. Mientras no lleguen: ilustraciones simples y coherentes sobre fondo neutro.
-- **Íconos:** de línea (trazo 2 px, puntas redondeadas), siempre con texto.
+- **Íconos:** Lucide, de línea, siempre con texto al lado.
+- **Identidad, "la barra de apoyo":** línea gruesa con dos anillos en los extremos (una barra de seguridad vista de frente). Va bajo cada título de sección, en el borde de las tarjetas, como base de las imágenes, uniendo los pasos y bajo los links del menú al pasar el mouse.
 - **Bordes:** botones 12 px, tarjetas 20 px, fotos 24 px. Casi sin sombras: solo la barra fija.
 - **Espaciado:** 20 px a los lados en 360 px; 56 px entre secciones en celular, 96 px en computador; máximo 65 caracteres por línea.
 - **Tipografía:** Atkinson Hyperlegible, regular y negrita, sin mayúsculas sostenidas. 18 px texto, 20 px destacado, 22 px subtítulo, 28 px título de sección, 32 px título principal (44 px en computador). Negrita solo en títulos, precios y botones. Precios en Figtree, para evitar el cero tachado de Atkinson.
 - **Contenedor:** todas las secciones comparten el mismo ancho máximo y el mismo borde izquierdo.
-- **Movimiento:** solo como respuesta a una acción (al elegir una opción se marca y cambia el total, 150 ms). Nada se mueve solo.
+- **Movimiento (Motion, respeta "reducir movimiento"):** solo como respuesta a una acción: abrir el menú, desplegar una respuesta, cambio del total al elegir una opción y un leve hundimiento al tocar botones y tarjetas (150-200 ms). Nada se mueve solo: no hay aparición al hacer scroll, carruseles, partículas, 3D ni texto animado.
 - **Tono:** de usted, en español chileno simple.
 
 ## 3. Páginas (celular de 360 px)
@@ -94,7 +95,11 @@ Un hijo busca "barra de seguridad baño adulto mayor" y llega a la ficha de la b
 
 ## 5. Componentes
 
-Públicos: `BotonWhatsApp`, `BotonLlamar`, `BarraContacto`, `Encabezado` con menú, `SelloConfianza`, `SelectorSituacion`, `TarjetaProducto`, `GaleriaFotos`, `SelectorVariante`, `SelectorOpcion`, `ResumenPrecio`, `AvisoFueraHorario`, `TablaComparacion`, `PresentacionTecnico`, `PasosComoFunciona`, `BloqueCobertura`, `Acordeon`, `EtiquetaAgotado`, `PiePagina`.
+Base (shadcn/ui en `components/ui/`, adaptados): `Button` (variantes whatsapp, primario, contorno, claro, link; tamaños 48 y 56 px), `Card`, `Accordion`, `RadioGroup`.
+
+Públicos: `BarraApoyo` y `TituloSeccion`, `BotonWhatsApp`, `BarraContacto` (WhatsApp y Llamar), `Encabezado` con menú, `TarjetaProducto` (situación → producto), `Ilustraciones`, `FichaCotizar` (tamaño, opción, total y cotizar), `PiePagina`. Pendientes para las páginas siguientes: `GaleriaFotos`, `TablaComparacion`, `PresentacionTecnico`, `EtiquetaAgotado`.
+
+**Lighthouse (celular, versión de producción, 30/11):** inicio 94 rendimiento / 100 accesibilidad; ficha 96 / 100. Buenas prácticas y SEO 100 en ambas. Meta: 90 o más.
 
 Panel del dueño: `CampoTexto`, `CampoPrecio`, `Interruptor` (siempre con texto), `SubirArchivo`, `ConfirmarBorrado`, `AvisoGuardado`, `FilaProducto`, `VistaPreviaTema`.
 

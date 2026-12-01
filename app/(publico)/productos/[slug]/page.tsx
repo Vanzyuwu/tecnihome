@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FichaCotizar } from "@/components/FichaCotizar";
-import { IconoEscudo, IconoVolver } from "@/components/Iconos";
+import { ChevronLeftIcon, ShieldCheckIcon } from "lucide-react";
+import { BarraApoyo, TituloSeccion } from "@/components/BarraApoyo";
 import { IlustracionProducto } from "@/components/Ilustraciones";
 import { TarjetaProducto } from "@/components/TarjetaProducto";
 import { buscarProducto, PRODUCTOS_EJEMPLO } from "@/lib/datos-ejemplo";
@@ -54,15 +55,18 @@ export default async function FichaProducto({ params }: PageProps<"/productos/[s
           href="/#productos"
           className="inline-flex min-h-12 items-center gap-1 text-titulo underline underline-offset-4"
         >
-          <IconoVolver />
+          <ChevronLeftIcon aria-hidden="true" className="size-6" />
           Volver a productos
         </Link>
       </div>
 
       {/* Celular: foto, nombre, elegir. Computador: foto a la izquierda y todo lo demás a la derecha. */}
       <div className="contenedor grid gap-x-14 gap-y-6 pt-2 pb-14 lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
-        <div className="aspect-[4/3] overflow-hidden rounded-3xl bg-neutro lg:sticky lg:top-6 lg:row-span-2">
-          <IlustracionProducto tipo={producto.ilustracion} />
+        <div className="relative lg:sticky lg:top-6 lg:row-span-2 lg:self-start">
+          <div className="aspect-[4/3] overflow-hidden rounded-imagen bg-neutro">
+            <IlustracionProducto tipo={producto.ilustracion} />
+          </div>
+          <BarraApoyo className="absolute inset-x-10 bottom-0 translate-y-1/2" />
         </div>
 
         <div className="flex flex-col gap-3">
@@ -78,7 +82,7 @@ export default async function FichaProducto({ params }: PageProps<"/productos/[s
         <div className="flex flex-col gap-8 pt-2 lg:col-start-2">
 
           {producto.agotado ? (
-            <p className="rounded-[20px] border-2 border-texto p-5 text-xl">
+            <p className="rounded-tarjeta border-2 border-texto p-5 text-xl">
               Agotado por ahora. Escríbanos para saber cuándo vuelve.
             </p>
           ) : (
@@ -88,7 +92,7 @@ export default async function FichaProducto({ params }: PageProps<"/productos/[s
           {detalles.length > 0 && (
             <section aria-labelledby="titulo-detalles" className="flex flex-col gap-3">
               <h2 id="titulo-detalles" className="titulo-3">Detalles</h2>
-              <dl className="divide-y divide-texto/10 border-y border-texto/10">
+              <dl className="divide-y divide-border border-y border-border">
                 {detalles.map((d) => (
                   <div key={d.termino} className="flex flex-wrap justify-between gap-x-4 py-3">
                     <dt>{d.termino}</dt>
@@ -99,8 +103,8 @@ export default async function FichaProducto({ params }: PageProps<"/productos/[s
             </section>
           )}
 
-          <section aria-labelledby="titulo-garantia" className="flex gap-4 rounded-[20px] bg-seccion p-5">
-            <IconoEscudo tamano={28} className="text-titulo" />
+          <section aria-labelledby="titulo-garantia" className="flex gap-4 rounded-tarjeta bg-secondary p-5">
+            <ShieldCheckIcon aria-hidden="true" className="size-7 shrink-0 text-primary" />
             <div className="flex flex-col gap-1">
               <h2 id="titulo-garantia" className="titulo-3">Garantía de 6 meses</h2>
               <p>Cubre el producto y la instalación.</p>
@@ -113,11 +117,9 @@ export default async function FichaProducto({ params }: PageProps<"/productos/[s
       </div>
 
       {otros.length > 0 && (
-        <section aria-labelledby="titulo-otros" className="border-t border-texto/10">
-          <div className="contenedor flex flex-col gap-6 py-14">
-            <h2 id="titulo-otros" className="titulo-2">
-              También le puede servir
-            </h2>
+        <section aria-labelledby="titulo-otros" className="bg-secondary">
+          <div className="contenedor flex flex-col gap-10 py-14">
+            <TituloSeccion id="titulo-otros">También le puede servir</TituloSeccion>
             <div className="grid gap-6 md:grid-cols-2">
               {otros.map((p) => (
                 <TarjetaProducto key={p.slug} producto={p} />

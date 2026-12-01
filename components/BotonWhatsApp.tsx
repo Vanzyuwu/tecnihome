@@ -1,3 +1,5 @@
+import { cn } from "cn";
+import { Button } from "@/components/ui/button";
 import { linkConMensaje, MENSAJE_GENERAL } from "@/lib/whatsapp";
 
 type Props = {
@@ -21,23 +23,20 @@ export function BotonWhatsApp({
   mensaje = MENSAJE_GENERAL,
   href,
   id,
-  className = "",
+  className,
 }: Props) {
   return (
-    <a
-      id={id}
-      href={href ?? linkConMensaje(mensaje)}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`inline-flex min-h-14 items-center justify-center gap-3 rounded-xl bg-whatsapp px-6 py-3 text-lg font-bold text-white hover:bg-whatsapp-hover ${className}`}
-    >
-      <IconoWhatsApp />
-      <span>{texto}</span>
-      <span className="sr-only">(se abre WhatsApp)</span>
-    </a>
+    <Button asChild variant="whatsapp" size="lg" className={cn("gap-3", className)}>
+      <a id={id} href={href ?? linkConMensaje(mensaje)} target="_blank" rel="noopener noreferrer">
+        <IconoWhatsApp />
+        <span>{texto}</span>
+        <span className="sr-only">(se abre WhatsApp)</span>
+      </a>
+    </Button>
   );
 }
 
+/** Lucide no incluye logos de marcas, por eso este ícono es propio. */
 export function IconoWhatsApp({ tamano = 28 }: { tamano?: number }) {
   return (
     <svg

@@ -1,7 +1,9 @@
 "use client";
 
+import { MenuIcon, XIcon } from "lucide-react";
+import { AnimatePresence, m } from "motion/react";
 import { useEffect, useState } from "react";
-import { IconoCerrar, IconoMenu } from "./Iconos";
+import { BarraApoyo } from "./BarraApoyo";
 import { Logo } from "./Logo";
 
 /**
@@ -29,20 +31,18 @@ export function Encabezado() {
   }, [abierto]);
 
   return (
-    <header className="border-b border-texto/10 bg-fondo">
+    <header className="border-b border-border bg-background">
       <div className="contenedor flex items-center justify-between gap-4 py-3">
         <Logo />
 
-        {/* Computador: links visibles */}
+        {/* Computador: links visibles; la barra de apoyo aparece bajo el link */}
         <nav aria-label="Menú principal" className="hidden lg:block">
-          <ul className="flex gap-1">
+          <ul className="flex gap-2">
             {MENU.map((item) => (
               <li key={item.href}>
-                <a
-                  href={item.href}
-                  className="inline-flex min-h-12 items-center rounded-xl px-4 underline-offset-4 hover:bg-seccion hover:underline"
-                >
+                <a href={item.href} className="group relative inline-flex min-h-12 items-center px-3">
                   {item.texto}
+                  <BarraApoyo className="absolute inset-x-3 bottom-1.5 origin-left scale-x-0 transition-transform duration-200 group-hover:scale-x-100 group-focus-visible:scale-x-100" />
                 </a>
               </li>
             ))}
@@ -55,30 +55,35 @@ export function Encabezado() {
           aria-expanded={abierto}
           aria-controls="menu-celular"
           onClick={() => setAbierto((a) => !a)}
-          className="inline-flex min-h-12 items-center gap-2 rounded-xl border-2 border-texto/15 px-4 font-bold lg:hidden"
+          className="inline-flex min-h-12 items-center gap-2 rounded-boton border-2 border-border px-4 font-bold active:scale-[0.98] lg:hidden"
         >
-          {abierto ? <IconoCerrar /> : <IconoMenu />}
+          {abierto ? <XIcon aria-hidden="true" className="size-6" /> : <MenuIcon aria-hidden="true" className="size-6" />}
           {abierto ? "Cerrar" : "Menú"}
         </button>
       </div>
 
-      {abierto && (
-        <nav id="menu-celular" aria-label="Menú principal" className="border-t border-texto/10 lg:hidden">
-          <ul className="contenedor flex flex-col py-2">
-            {MENU.map((item) => (
-              <li key={item.href} className="border-b border-texto/10 last:border-b-0">
-                <a
-                  href={item.href}
-                  onClick={() => setAbierto(false)}
-                  className="flex min-h-14 items-center text-xl"
-                >
-                  {item.texto}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )}
+      <AnimatePresence initial={false}>
+        {abierto && (
+          <m.nav
+            id="menu-celular"
+            aria-label="Menú principal"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            className="overflow-hidden border-t border-border lg:hidden"
+          >
+            <ul className="contenedor flex flex-col py-2">
+              {MENU.map((item) => (
+                <li key={item.href} className="border-b border-border last:border-b-0">
+                  <a href={item.href} onClick={() => setAbierto(false)} className="flex min-h-14 items-center text-xl">
+                    {item.texto}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </m.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

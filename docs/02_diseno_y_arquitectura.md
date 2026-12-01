@@ -55,10 +55,11 @@ No usar: amarillo ni naranja como color de texto sobre fondo claro (1,4:1 y 2,5:
 - Lo memorable está en un solo lugar: el selector "¿Qué le cuesta más en el baño?" en la portada; todo lo demás es tranquilo
 - Color: base blanca, texto azul noche, color del tema para fondos de sección, el título principal, links, botones secundarios e íconos; verde solo para WhatsApp. Los demás títulos van en azul noche
 - Fotos reales con luz natural: baños de verdad, manos tomando la barra; productos sobre muro blanco, todos encuadrados igual. Nunca la misma imagen en dos secciones ni baños de revista. Mientras no lleguen, ilustraciones simples y coherentes entre sí (`components/Ilustraciones.tsx`) sobre fondo neutro `#EEF1F5`
-- Íconos de línea (trazo 2 px, puntas redondeadas), siempre con texto; sin emojis
+- Íconos de Lucide (`lucide-react`), de línea y siempre con texto al lado; sin emojis. El logo de WhatsApp es propio porque Lucide no incluye marcas
 - Bordes por jerarquía: botones 12 px, tarjetas 20 px, fotos 24 px; casi sin sombras (solo la barra fija)
 - Espaciado: 20 px a los lados en 360 px; 56 px entre secciones en celular y 96 px en computador; líneas de máximo 65 caracteres
-- Movimiento solo como respuesta a una acción (elegir una opción); nada se mueve solo
+- Movimiento solo como respuesta a una acción, con Motion (`MotionConfig reducedMotion="user"` + `LazyMotion`): abrir el menú, desplegar una respuesta, cambio del total al elegir una opción, aviso de opción faltante, y un leve hundimiento (escala 0,98) al tocar botones y tarjetas. Nada se mueve solo: no hay aparición de secciones al hacer scroll
+- **Identidad: "la barra de apoyo".** Una línea gruesa con dos anillos en los extremos, como una barra de seguridad vista de frente (`components/BarraApoyo.tsx`). Se repite bajo cada título de sección, en el borde entre ilustración y texto de las tarjetas, como base de la imagen de portada y de la ficha, uniendo los pasos de "Cómo funciona" (los números son sus anillos) y bajo los links del menú al pasar el mouse
 - Tono: de usted, en español chileno simple
 - Sin carruseles, pop-ups, menús por hover, íconos sin texto, letra gris clara, degradados ni palabras destacadas en otro color dentro de los títulos
 
@@ -137,6 +138,8 @@ Cada clic se registra en la tabla `clics` **en segundo plano** (`navigator.sendB
 | Capa | Tecnología | Rol |
 | --- | --- | --- |
 | Frontend | Next.js (App Router) + TypeScript + Tailwind CSS | Páginas públicas y panel |
+| Componentes | shadcn/ui (base Radix) en `components/ui/`, adaptados a docs/: botones de 48/56 px, texto de 18 px, colores conectados a la paleta y a los 4 temas | Botón, tarjeta, acordeón y selector de opciones accesibles |
+| Íconos y movimiento | `lucide-react` y `motion` | Íconos con texto; microinteracciones que respetan "reducir movimiento" |
 | Backend | Server actions y route handlers de Next.js | Lógica del panel y registro de clics |
 | Base de datos | Supabase (PostgreSQL) con RLS | Productos, categorías, clics, configuración, admins |
 | Login | Supabase Auth | Solo la cuenta del dueño |
@@ -170,7 +173,7 @@ app/
   admin/  login/, restablecer-contrasena/, productos/ (con variantes y manual), resenas/, clics/, apariencia/
   api/clics/        route handler que recibe los clics
 lib/  supabase/ (cliente servidor y navegador), whatsapp.ts, temas.ts, validaciones.ts
-components/  BotonWhatsApp, TarjetaProducto, SelectorOpcion, ...
+components/  ui/ (shadcn/ui adaptados), BarraApoyo, BotonWhatsApp, TarjetaProducto, FichaCotizar, Ilustraciones, ...
 supabase/  migrations/ (tablas, políticas RLS y buckets en SQL)
 ```
 

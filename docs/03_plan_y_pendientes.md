@@ -85,6 +85,10 @@ Sin los productos y las fotos no se puede armar el catálogo; es lo más urgente
 | Ajustes visuales del inicio | Botón "Cotizar por WhatsApp" en la portada; sellos como línea discreta con checks; selector y productos fusionados en una sola sección; escala de títulos con menos azul y menos negrita; contenedor único; la barra fija aparece cuando el botón de la portada sale de la pantalla | 04 §3 |
 | Cifras de los precios | Figtree solo para precios, porque Atkinson no tiene cero sin tachar | Diseño §1 |
 | Mensaje de respuesta | "Le respondemos en minutos…" solo en la barra fija (computador) y en el contacto del pie | 04 §3 |
+| Base de componentes | shadcn/ui (Radix), lucide-react y motion, adaptados a las reglas de accesibilidad de docs/ | Diseño §1, §4 |
+| Identidad visual | "La barra de apoyo" como detalle gráfico que se repite | Diseño §1; 04 §2 |
+| Movimiento | Solo como respuesta a una acción, con reducedMotion="user"; sin aparición de secciones al hacer scroll (opción elegida el 30/11) | Diseño §1 |
+| Meta de calidad | Lighthouse en celular: 90 o más en rendimiento y accesibilidad (30/11: inicio 94/100, ficha 96/100) | 04 §5 |
 
 ## 3. Plan de trabajo (30 nov – 4 dic)
 

@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
 /*
  * Diseño base (docs/02_diseno_y_arquitectura.md, sección 1).
@@ -6,6 +8,10 @@
  * En Tailwind v4 los colores y tamaños se declaran aquí con @theme.
  * Cada variable --color-X genera las clases bg-X, text-X, border-X, etc.
  * Ejemplo: --color-seccion  →  bg-seccion
+ *
+ * Los componentes de shadcn/ui (components/ui) usan sus propios nombres
+ * (--primary, --background, --border…); más abajo se conectan a esta
+ * paleta, así que también cambian con el tema que elige el dueño.
  */
 @theme {
   /* Colores fijos: iguales en todos los temas */
@@ -38,6 +44,66 @@
   --text-h2: 1.75rem; /* 28 px */
   --text-h1: 2rem; /* 32 px */
   --text-portada: 2.75rem; /* 44 px: solo el título de la portada en computador */
+
+  /* Bordes por jerarquía (docs/04): botones 12, tarjetas 20, fotos 24 */
+  --radius-boton: 0.75rem;
+  --radius-tarjeta: 1.25rem;
+  --radius-imagen: 1.5rem;
+}
+
+/*
+ * Conexión de shadcn/ui con nuestra paleta. Ningún texto queda en gris
+ * claro: el texto secundario (muted-foreground) tiene 9:1 sobre blanco.
+ */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: var(--color-fondo);
+  --foreground: var(--color-texto);
+  --card: var(--color-fondo);
+  --card-foreground: var(--color-texto);
+  --popover: var(--color-fondo);
+  --popover-foreground: var(--color-texto);
+  --primary: var(--color-titulo);
+  --primary-foreground: #ffffff;
+  --secondary: var(--color-seccion);
+  --secondary-foreground: var(--color-texto);
+  --muted: var(--color-neutro);
+  --muted-foreground: #3d4a63;
+  --accent: var(--color-seccion);
+  --accent-foreground: var(--color-texto);
+  --destructive: #b42318;
+  --border: rgb(31 42 68 / 0.15);
+  /* Bordes de campos y radios: 3:1 o más (contraste de elementos no textuales) */
+  --input: #6e7a8c;
+  --ring: var(--color-titulo);
+  --radius: 0.75rem;
 }
 
 /*
@@ -116,12 +182,24 @@
 }
 
 @layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    font-family: var(--font-sans);
+  }
+
   body {
     background-color: var(--color-fondo);
     color: var(--color-texto);
-    font-family: var(--font-sans);
     font-size: var(--text-base);
     line-height: 1.6;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
   }
 
   /* Foco bien visible para quien navega con teclado */
