@@ -2,13 +2,14 @@ import { CheckIcon, HouseIcon, PackageIcon, PhoneIcon } from "lucide-react";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { TituloSeccion } from "@/components/TituloSeccion";
-import { BotonWhatsApp, IconoWhatsApp } from "@/components/BotonWhatsApp";
-import { TarjetaProducto } from "@/components/TarjetaProducto";
+import { BotonWhatsApp } from "@/components/BotonWhatsApp";
+import { FilaProductos } from "@/components/FilaProductos";
+import { Orientador } from "@/components/Orientador";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { FOTO_PORTADA, PRODUCTOS_EJEMPLO } from "@/lib/datos-ejemplo";
-import { LINK_LLAMAR, linkConMensaje, MENSAJE_ASESORIA } from "@/lib/whatsapp";
+import { LINK_LLAMAR, MENSAJE_ASESORIA } from "@/lib/whatsapp";
 
 /**
  * Inicio (RF-01), según docs/04_propuesta_ux.md.
@@ -106,39 +107,30 @@ export default function Inicio() {
         </div>
       </section>
 
-      {/* Situación y producto, en un solo paso */}
-      <section id="productos" aria-labelledby="titulo-productos" className="scroll-mt-4 bg-secondary">
-        <div className="contenedor flex flex-col gap-10 py-14 lg:py-20">
-          <TituloSeccion id="titulo-productos" bajada="Elija la situación que más se parezca a la suya. Todos los precios incluyen IVA.">
+      {/* Orientador: una pregunta por pantalla (idea de mentoracare.cl) */}
+      <section aria-labelledby="titulo-orientador" className="bg-secondary">
+        <div className="contenedor flex flex-col gap-8 py-14 lg:py-20">
+          <TituloSeccion id="titulo-orientador" bajada="Responda 1 o 2 preguntas y le decimos qué le sirve. Sin compromiso.">
             ¿Qué le cuesta más en el baño?
           </TituloSeccion>
-
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {productos.map((producto) => (
-              <TarjetaProducto key={producto.slug} producto={producto} />
-            ))}
+          <div className="max-w-[52rem]">
+            <Orientador productos={productos} />
           </div>
+        </div>
+      </section>
 
-          <a
-            href={linkConMensaje(MENSAJE_ASESORIA)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex min-h-[4.5rem] items-center justify-between gap-4 rounded-tarjeta border-2 border-dashed border-input bg-background px-5 py-4 transition-[border-color,transform] duration-150 hover:border-whatsapp active:scale-[0.99]"
-          >
-            <span className="flex flex-col">
-              <span className="titulo-3">No estoy seguro</span>
-              <span>Le orientamos por WhatsApp, sin compromiso.</span>
-            </span>
-            <span className="text-whatsapp">
-              <IconoWhatsApp tamano={32} />
-            </span>
-            <span className="sr-only">(se abre WhatsApp)</span>
-          </a>
+      {/* Todos los productos, en una fila que se desliza (nunca sola) */}
+      <section id="productos" aria-labelledby="titulo-productos" className="scroll-mt-4">
+        <div className="contenedor flex flex-col gap-8 py-14 lg:py-20">
+          <TituloSeccion id="titulo-productos" bajada="Toque un producto para ver sus detalles y cotizar. Todos los precios incluyen IVA.">
+            Todos nuestros productos
+          </TituloSeccion>
+          <FilaProductos productos={productos} etiqueta="Todos nuestros productos" />
         </div>
       </section>
 
       {/* Cómo funciona: es una secuencia real, por eso va numerada */}
-      <section aria-labelledby="titulo-pasos">
+      <section aria-labelledby="titulo-pasos" className="bg-secondary">
         <div className="contenedor flex flex-col gap-10 py-14 lg:py-20">
           <TituloSeccion id="titulo-pasos">Cómo funciona</TituloSeccion>
           {/* Una línea fina une los pasos (vertical en celular, horizontal en computador). */}
@@ -171,7 +163,7 @@ export default function Inicio() {
       </section>
 
       {/* Dónde atendemos */}
-      <section id="cobertura" aria-labelledby="titulo-cobertura" className="scroll-mt-4 bg-secondary">
+      <section id="cobertura" aria-labelledby="titulo-cobertura" className="scroll-mt-4">
         <div className="contenedor flex flex-col gap-10 py-14 lg:py-20">
           <TituloSeccion id="titulo-cobertura">¿Dónde atendemos?</TituloSeccion>
           <div className="grid gap-4 md:grid-cols-2">
@@ -187,7 +179,7 @@ export default function Inicio() {
       </section>
 
       {/* Preguntas frecuentes (las 3 más importantes) */}
-      <section id="preguntas" aria-labelledby="titulo-preguntas" className="scroll-mt-4">
+      <section id="preguntas" aria-labelledby="titulo-preguntas" className="scroll-mt-4 bg-secondary">
         <div className="contenedor flex flex-col gap-8 py-14 lg:py-20">
           <TituloSeccion id="titulo-preguntas">Preguntas frecuentes</TituloSeccion>
           <Accordion type="single" collapsible className="max-w-[48rem]">
@@ -204,7 +196,7 @@ export default function Inicio() {
       </section>
 
       {/* Cierre */}
-      <section className="pb-14 lg:pb-20">
+      <section className="py-14 lg:py-20">
         <div className="contenedor">
           <div className="flex flex-col items-start gap-6 rounded-imagen bg-texto px-6 py-10 text-white lg:flex-row lg:items-center lg:justify-between lg:px-12">
             <div className="flex max-w-[36rem] flex-col gap-3">
@@ -224,7 +216,7 @@ export default function Inicio() {
 
 function BloqueCobertura({ icono, titulo, children }: { icono: ReactNode; titulo: string; children: ReactNode }) {
   return (
-    <Card className="flex-row gap-4 border-transparent p-6">
+    <Card className="flex-row gap-4 border-transparent bg-secondary p-6">
       <span className="text-primary">{icono}</span>
       <div className="flex flex-col gap-1">
         <h3 className="titulo-3">{titulo}</h3>

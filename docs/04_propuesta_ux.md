@@ -40,12 +40,13 @@ Este documento define **cómo se ve y cómo se usa** la página: la dirección v
 
 1. **Encabezado:** logo y botón "Menú" con texto, que al tocarlo abre: Productos y precios · Envíos e instalación · Preguntas frecuentes · Contacto.
 2. **Portada a todo el ancho, con foto grande de fondo:** a la izquierda, sobre azul noche, "Barras de seguridad para el baño, instaladas en su casa" y "Para bañarse y usar el WC sin miedo a caerse. Instalamos en toda la Región Metropolitana y enviamos a todo Chile." Botones **"Cotizar por WhatsApp"** (verde) y **"Llamar"** (borde blanco). Debajo, una línea con checks: 10 años instalando · Garantía de 6 meses · Precios con IVA incluido. La foto ocupa el lado derecho y se funde con un degradado azul noche; en celular queda de fondo bajo un velo al 80 %, para que el texto blanco tenga siempre 4,5:1 o más. Foto provisoria hasta tener una real del dueño. La barra fija aparece recién cuando el botón de WhatsApp sale de la pantalla.
-3. **"¿Qué le cuesta más en el baño?"** (selector y productos en una sola sección). "Elija la situación que más se parezca a la suya. Todos los precios incluyen IVA." Cada tarjeta muestra arriba la situación y debajo el producto que la resuelve, con sus dos precios y "Ver detalle y cotizar":
-   - Le cuesta pararse del WC o entrar a la ducha → Barra de seguridad para baño
-   - Necesita afirmarse junto a la tina sin estorbar el paso → Barra plegable para tina
-   - Le cuesta pasar la pierna por el borde de la tina → Rebaje de tina antideslizante
-   - No estoy seguro → WhatsApp con el mensaje de asesoría
-4. *(Fusionada con la sección 3.)*
+3. **Orientador "¿Qué le cuesta más en el baño?"** (idea de mentoracare.cl, una pregunta por pantalla). "Responda 1 o 2 preguntas y le decimos qué le sirve. Sin compromiso."
+   - Pregunta 1 de 2, "¿Dónde necesita apoyo?": En el WC / En la ducha → Barra de seguridad para baño; En la tina → pregunta 2; No estoy seguro → WhatsApp con el mensaje de asesoría.
+   - Pregunta 2 de 2, "En la tina, ¿qué le cuesta más?": Pasar la pierna por el borde → Rebaje de tina; Afirmarse al entrar o salir, sin que estorbe → Barra plegable.
+   - Resultado: "Le recomendamos" + producto, descripción y dos botones que cotizan directo por WhatsApp ("Cotizar instalado $75.000" verde lleno y "Cotizar solo el producto $35.000" con borde verde); si el producto tiene varios tamaños, "Ver tamaños y cotizar" lleva a la ficha. Además "Ver detalle del producto" y "Volver a empezar".
+   - Al cambiar de paso el foco va al título nuevo; el cambio es un fundido corto que respeta "reducir movimiento".
+   - Recorrido más corto: "En el WC" + "Cotizar instalado" = 2 toques desde el inicio hasta WhatsApp.
+4. **"Todos nuestros productos"**: fila deslizable (inspirada en vitrinas de tiendas) con todos los productos, pensada para cuando haya más. Tarjeta tipo vitrina: ilustración, nombre, descripción y franja de precio ("Instalado desde $75.000" grande, "Solo el producto $35.000"). Nunca se mueve sola: avanza al deslizar o con los botones "Anteriores" / "Siguientes" (con texto), que solo aparecen si hay más productos de los que caben.
 5. **¿Por qué instalada y no comprarla en la ferretería?** *Oculta hasta que el dueño confirme los datos.*
 6. **Quién va a su casa:** foto, nombre y experiencia del técnico. *Oculta hasta recibir foto y nombre.*
 7. **Cómo funciona,** en 3 pasos: escríbanos o llámenos → le confirmamos precio y día → lo instalamos o se lo enviamos.
@@ -97,9 +98,9 @@ Un hijo busca "barra de seguridad baño adulto mayor" y llega a la ficha de la b
 
 Base (shadcn/ui en `components/ui/`, adaptados): `Button` (variantes whatsapp, primario, contorno, claro, link; tamaños 48 y 56 px), `Card`, `Accordion`, `RadioGroup`.
 
-Públicos: `TituloSeccion`, `BotonWhatsApp`, `BarraContacto` (WhatsApp y Llamar), `Encabezado` con menú, `TarjetaProducto` (situación → producto), `Ilustraciones`, `FichaCotizar` (tamaño, opción, total y cotizar), `PiePagina`. Pendientes para las páginas siguientes: `GaleriaFotos`, `TablaComparacion`, `PresentacionTecnico`, `EtiquetaAgotado`.
+Públicos: `TituloSeccion`, `BotonWhatsApp`, `BarraContacto` (WhatsApp y Llamar), `Encabezado` con menú, `Orientador`, `FilaProductos`, `TarjetaProducto` (vitrina con franja de precio), `Ilustraciones`, `FichaCotizar` (tamaño, opción, total y cotizar), `PiePagina`. Pendientes para las páginas siguientes: `GaleriaFotos`, `TablaComparacion`, `PresentacionTecnico`, `EtiquetaAgotado`.
 
-**Lighthouse (celular, versión de producción):** 30/11, inicio 94 / 100 y ficha 96 / 100 (rendimiento / accesibilidad); 01/12, con la portada de foto grande, inicio 92 / 100. Buenas prácticas y SEO 100 en ambas. Meta: 90 o más.
+**Lighthouse (celular, versión de producción):** 30/11, inicio 94 / 100 y ficha 96 / 100 (rendimiento / accesibilidad); 01/12, con la portada de foto grande, inicio 92 / 100; con el orientador y la fila de productos, inicio 94 / 100. Buenas prácticas y SEO 100 en ambas. Meta: 90 o más.
 
 Panel del dueño: `CampoTexto`, `CampoPrecio`, `Interruptor` (siempre con texto), `SubirArchivo`, `ConfirmarBorrado`, `AvisoGuardado`, `FilaProducto`, `VistaPreviaTema`.
 

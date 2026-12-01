@@ -15,6 +15,8 @@ const buttonVariants = cva(
     variants: {
       variant: {
         whatsapp: "bg-whatsapp text-white hover:bg-whatsapp-hover",
+        // Segunda opción de WhatsApp en la misma pantalla: sigue siendo verde (RNF-09)
+        whatsappContorno: "border-2 border-whatsapp bg-background text-whatsapp hover:bg-whatsapp/10",
         primario: "bg-primary text-primary-foreground hover:bg-texto",
         contorno: "border-2 border-primary bg-background text-primary hover:bg-secondary",
         claro: "border-2 border-white/70 bg-transparent text-white hover:bg-white/10",
