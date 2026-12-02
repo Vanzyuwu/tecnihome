@@ -10,7 +10,9 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { FOTO_PORTADA } from "@/lib/datos-ejemplo";
+import { obtenerPreguntas, obtenerTextos } from "@/lib/contenido";
 import { obtenerProductos } from "@/lib/productos";
+import { ENLACES_PREGUNTA } from "@/lib/textos";
 import { LINK_LLAMAR, MENSAJE_ASESORIA } from "@/lib/whatsapp";
 
 /**
@@ -21,78 +23,11 @@ import { LINK_LLAMAR, MENSAJE_ASESORIA } from "@/lib/whatsapp";
  *  - Reseñas (RF-30)
  */
 
-const CONFIANZA = ["10 años instalando", "Garantía de 6 meses", "Precios con IVA incluido"];
-
-const PASOS = [
-  {
-    titulo: "Escríbanos o llámenos",
-    texto: "Cuéntenos qué necesita. Si puede, mándenos una foto del baño.",
-  },
-  {
-    titulo: "Le confirmamos el precio y el día",
-    texto: "Usted paga por transferencia, en efectivo o con link de pago con tarjeta, antes de la instalación o el envío.",
-  },
-  {
-    titulo: "Lo instalamos o se lo enviamos",
-    texto: "En la Región Metropolitana vamos a su casa en hasta 10 días hábiles. A regiones se lo enviamos por Starken, con su manual.",
-  },
-];
-
-// RF-11: las preguntas frecuentes viven en el inicio (no hay página aparte
-// mientras sean menos de 12). Cada respuesta enlaza al detalle en Envíos.
-const ENVIOS = "/despacho-e-instalacion";
-const PREGUNTAS: { pregunta: string; respuesta: string; link?: { href: string; texto: string } }[] = [
-  {
-    pregunta: "¿Cuánto se demoran en instalar?",
-    respuesta: "En la Región Metropolitana lo instalamos en un plazo de hasta 10 días hábiles.",
-    link: { href: `${ENVIOS}#instalacion`, texto: "Ver cómo es la instalación" },
-  },
-  {
-    pregunta: "¿Instalan en mi comuna?",
-    respuesta:
-      "Instalamos en todas las comunas de la Región Metropolitana. Si vive en otra región, le enviamos el producto con su manual de instalación.",
-    link: { href: `${ENVIOS}#instalacion`, texto: "Ver instalación en la RM" },
-  },
-  {
-    // TODO(dueño): confirmar esta respuesta sobre tipos de muro.
-    pregunta: "¿En qué muros se pueden instalar?",
-    respuesta:
-      "Se instalan en muros de hormigón o ladrillo. En tabique se necesita un refuerzo interior; nuestro técnico revisa su muro antes de instalar.",
-  },
-  {
-    pregunta: "¿Envían a regiones?",
-    respuesta:
-      "Sí. Lo enviamos a su domicilio por Starken (unas 48 horas), con un manual de instalación en PDF. El envío lo cobra Starken según su ciudad.",
-    link: { href: `${ENVIOS}#regiones`, texto: "Ver envíos a regiones" },
-  },
-  {
-    pregunta: "¿Cómo pago?",
-    respuesta:
-      "Por transferencia, en efectivo o con link de pago con tarjeta. Se paga antes del envío o de la instalación, y le entregamos boleta o factura.",
-    link: { href: `${ENVIOS}#pagos`, texto: "Ver formas de pago" },
-  },
-  {
-    // TODO(dueño): confirmar la redacción de la visita técnica.
-    pregunta: "¿Qué cubre la garantía?",
-    respuesta:
-      "La garantía dura 6 meses y cubre el producto y la instalación. Si algo falla después de ese plazo, la visita técnica cuesta $60.000.",
-    link: { href: `${ENVIOS}#garantia`, texto: "Ver garantía y cambios" },
-  },
-  {
-    pregunta: "¿Qué pasa si el producto llega dañado o no es lo que buscaba?",
-    respuesta: "Se lo cambiamos. Escríbanos por WhatsApp y lo coordinamos.",
-    link: { href: `${ENVIOS}#garantia`, texto: "Ver garantía y cambios" },
-  },
-  {
-    pregunta: "¿Atienden los fines de semana?",
-    respuesta:
-      "No. Atendemos de lunes a viernes, de 9:00 a 19:00, y le respondemos en minutos dentro de ese horario.",
-  },
-];
-
 export default async function Inicio() {
   // Orientador: todos (recomienda por slug). Fila: los marcados "Destacado en el inicio".
-  const todos = await obtenerProductos();
+  const [todos, textos, preguntas] = await Promise.all([obtenerProductos(), obtenerTextos(), obtenerPreguntas()]);
+  const confianza = [textos["inicio.confianza_1"], textos["inicio.confianza_2"], textos["inicio.confianza_3"]].filter(Boolean);
+  const pasos = [1, 2, 3].map((n) => ({ titulo: textos[`pasos.${n}.titulo`], texto: textos[`pasos.${n}.texto`] }));
   const destacados = todos.filter((p) => p.destacado);
   const productos = destacados.length > 0 ? destacados : todos;
 
@@ -119,11 +54,8 @@ export default async function Inicio() {
 
         <div className="contenedor flex min-h-[34rem] flex-col justify-center py-14 lg:min-h-[38rem] lg:py-24">
           <div className="flex max-w-[34rem] flex-col items-start gap-6">
-            <h1 className="titulo-portada text-white!">Barras de seguridad para el baño, instaladas en su casa</h1>
-            <p className="text-xl">
-              Para bañarse y usar el WC sin miedo a caerse. Instalamos en toda
-              la Región Metropolitana y enviamos a todo Chile.
-            </p>
+            <h1 className="titulo-portada text-white!">{textos["inicio.titulo"]}</h1>
+            <p className="text-xl">{textos["inicio.subtitulo"]}</p>
             <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
               <BotonWhatsApp id="cta-portada" texto="Cotizar por WhatsApp" />
               <Button asChild variant="claro" size="lg">
@@ -134,7 +66,7 @@ export default async function Inicio() {
               </Button>
             </div>
             <ul className="flex flex-col gap-x-6 gap-y-1 sm:flex-row sm:flex-wrap">
-              {CONFIANZA.map((t) => (
+              {confianza.map((t) => (
                 <li key={t} className="flex items-center gap-2">
                   <CheckIcon aria-hidden="true" className="size-6 text-etiqueta" />
                   {t}
@@ -171,9 +103,9 @@ export default async function Inicio() {
           <TituloSeccion id="titulo-pasos">Cómo funciona</TituloSeccion>
           {/* Una línea fina une los pasos (vertical en celular, horizontal en computador). */}
           <ol className="grid gap-8 lg:grid-cols-3 lg:gap-10">
-            {PASOS.map((paso, i) => (
-              <li key={paso.titulo} className="relative flex gap-4 lg:flex-col">
-                {i < PASOS.length - 1 && (
+            {pasos.map((paso, i) => (
+              <li key={i} className="relative flex gap-4 lg:flex-col">
+                {i < pasos.length - 1 && (
                   <span
                     aria-hidden="true"
                     className="absolute top-11 -bottom-8 left-[21px] w-0.5 bg-primary/30 lg:top-[21px] lg:right-[-2.5rem] lg:bottom-auto lg:left-11 lg:h-0.5 lg:w-auto"
@@ -214,27 +146,32 @@ export default async function Inicio() {
         </div>
       </section>
 
-      {/* Preguntas frecuentes (las 3 más importantes) */}
-      <section id="preguntas" aria-labelledby="titulo-preguntas" className="scroll-mt-4 bg-secondary xl:scroll-mt-24">
-        <div className="contenedor flex flex-col gap-8 py-14 lg:py-20">
-          <TituloSeccion id="titulo-preguntas">Preguntas frecuentes</TituloSeccion>
-          <Accordion type="single" collapsible>
-            {PREGUNTAS.map((p) => (
-              <AccordionItem key={p.pregunta} value={p.pregunta}>
-                <AccordionTrigger>{p.pregunta}</AccordionTrigger>
-                <AccordionContent>
-                  <p>{p.respuesta}</p>
-                  {p.link && (
-                    <Link href={p.link.href} className="mt-2 inline-flex min-h-12 items-center font-bold text-primary underline underline-offset-4">
-                      {p.link.texto}
-                    </Link>
-                  )}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </div>
-      </section>
+      {/* Preguntas frecuentes (se ocultan si el dueño no deja ninguna visible) */}
+      {preguntas.length > 0 && (
+        <section id="preguntas" aria-labelledby="titulo-preguntas" className="scroll-mt-4 bg-secondary xl:scroll-mt-24">
+          <div className="contenedor flex flex-col gap-8 py-14 lg:py-20">
+            <TituloSeccion id="titulo-preguntas">Preguntas frecuentes</TituloSeccion>
+            <Accordion type="single" collapsible>
+              {preguntas.map((p) => {
+                const link = p.enlace ? ENLACES_PREGUNTA[p.enlace] : null;
+                return (
+                  <AccordionItem key={p.id} value={String(p.id)}>
+                    <AccordionTrigger>{p.pregunta}</AccordionTrigger>
+                    <AccordionContent>
+                      <p className="whitespace-pre-line">{p.respuesta}</p>
+                      {link && (
+                        <Link href={link.href} className="mt-2 inline-flex min-h-12 items-center font-bold text-primary underline underline-offset-4">
+                          {link.texto}
+                        </Link>
+                      )}
+                    </AccordionContent>
+                  </AccordionItem>
+                );
+              })}
+            </Accordion>
+          </div>
+        </section>
+      )}
 
       {/* Cierre */}
       <section className="py-14 lg:py-20">

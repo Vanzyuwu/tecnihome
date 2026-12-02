@@ -15,7 +15,7 @@ import { LINK_LLAMAR, linkConMensaje, MENSAJE_GENERAL } from "@/lib/whatsapp";
  * - En la ficha de producto no se muestra: la reemplaza la barra con el
  *   precio elegido (FichaCotizar).
  */
-export function BarraContacto() {
+export function BarraContacto({ respuesta, horario }: { respuesta: string; horario: string }) {
   const ruta = usePathname();
   // Parte en "visible" para que al cargar el inicio no aparezcan dos botones.
   const [ctaEnPantalla, setCtaEnPantalla] = useState(true);
@@ -38,7 +38,7 @@ export function BarraContacto() {
     >
       <div className="contenedor flex items-center gap-3 py-3 lg:justify-end">
         <p className="mr-auto hidden lg:block">
-          ¿Tiene dudas? Le respondemos en minutos, de lunes a viernes de 9:00 a 19:00.
+          ¿Tiene dudas? {respuesta}, {horario.charAt(0).toLowerCase() + horario.slice(1)}.
         </p>
         <Button asChild variant="whatsapp" size="lg" className="flex-1 lg:flex-none">
           <a href={linkConMensaje(MENSAJE_GENERAL)} target="_blank" rel="noopener noreferrer">

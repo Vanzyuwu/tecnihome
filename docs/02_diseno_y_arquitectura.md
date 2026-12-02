@@ -195,7 +195,7 @@ Todas las tablas se crean el martes, en migraciones SQL dentro de `supabase/migr
 | `fotos_producto` | `id`, `producto_id`, `ruta` (bucket `fotos`), `descripcion` (obligatoria, máx. 150), `es_principal`, `orden`, `creado_en` | Público (de productos activos) | Solo admin |
 | `configuracion` | `id` (fila única), `tema` (`calido`, `calma`, `fresco`, `energia`), horario (`dias_atencion`, `hora_inicio`, `hora_termino`), fotos de la página (`foto_portada`, `foto_productos`, `foto_envios`, `foto_contacto`, cada una con su `_descripcion`) | Público | Solo admin |
 | `textos` | `clave` (PK, de una lista fija en el código), `valor` (texto plano), `actualizado_en` | Público | Solo admin |
-| `preguntas_frecuentes` | `id`, `pregunta` (máx. 120), `respuesta` (máx. 600), `orden`, `visible` | Público (solo visibles) | Solo admin |
+| `preguntas_frecuentes` | `id`, `pregunta` (máx. 120), `respuesta` (máx. 600), `orden`, `visible`, `enlace` (opcional: `instalacion`, `regiones`, `pagos` o `garantia`; link a esa parte de Envíos) | Público (solo visibles) | Solo admin |
 | `resenas` | `id`, `nombre` (o iniciales), `comuna`, `texto`, `visible`, `creado_en` | Público (solo visibles) | Solo admin |
 
 **Variantes (RF-26, RF-27):** los precios viven **solo** en `variantes`; `productos` no tiene columnas de precio. Un producto sin versiones tiene una sola variante. El catálogo muestra el precio "desde" (la variante activa más barata).

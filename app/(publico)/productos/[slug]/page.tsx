@@ -6,7 +6,9 @@ import { ChevronLeftIcon, FileTextIcon, ShieldCheckIcon } from "lucide-react";
 import { TituloSeccion } from "@/components/TituloSeccion";
 import { GaleriaProducto } from "@/components/GaleriaProducto";
 import { TarjetaProducto } from "@/components/TarjetaProducto";
+import { obtenerHorario, obtenerTextos } from "@/lib/contenido";
 import { buscarProducto, obtenerProductos } from "@/lib/productos";
+import { lineas } from "@/lib/textos";
 
 /**
  * Ficha de producto (RF-03, RF-04, RF-05, RF-26): galería de fotos, tamaños
@@ -39,6 +41,7 @@ export default async function FichaProducto({ params }: PageProps<"/productos/[s
   const producto = await buscarProducto(slug);
   if (!producto) notFound();
 
+  const [textos, horario] = await Promise.all([obtenerTextos(), obtenerHorario()]);
   const otros = (await obtenerProductos()).filter((p) => p.slug !== producto.slug).slice(0, 4);
   const cargas = producto.variantes
     .filter((v) => v.carga_maxima_kg)
@@ -94,7 +97,7 @@ export default async function FichaProducto({ params }: PageProps<"/productos/[s
               Agotado por ahora. Escríbanos para saber cuándo vuelve.
             </p>
           ) : (
-            <FichaCotizar producto={producto} variantes={producto.variantes} />
+            <FichaCotizar producto={producto} variantes={producto.variantes} horario={horario} />
           )}
 
           {detalles.length > 0 && (
@@ -127,11 +130,11 @@ export default async function FichaProducto({ params }: PageProps<"/productos/[s
           <section aria-labelledby="titulo-garantia" className="flex gap-4 rounded-tarjeta bg-secondary p-5">
             <ShieldCheckIcon aria-hidden="true" className="size-7 shrink-0 text-primary" />
             <div className="flex flex-col gap-1">
-              <h2 id="titulo-garantia" className="titulo-3">Garantía de 6 meses</h2>
-              <p>Cubre el producto y la instalación.</p>
-              <p>Si el producto llega dañado o no es lo que buscaba, se lo cambiamos.</p>
-              {/* TODO(dueño): confirmar esta redacción de la visita técnica. */}
-              <p>Visita técnica por fallas fuera de garantía: $60.000.</p>
+              <h2 id="titulo-garantia" className="titulo-3">Garantía de {textos["garantia.duracion"]}</h2>
+              {lineas(textos["garantia.cubre"]).map((l) => (
+                <p key={l}>{l}</p>
+              ))}
+              <p>{textos["garantia.visita_tecnica"]}</p>
             </div>
           </section>
         </div>

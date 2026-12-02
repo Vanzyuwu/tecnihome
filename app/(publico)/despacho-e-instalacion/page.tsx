@@ -21,6 +21,9 @@ import { TituloSeccion } from "@/components/TituloSeccion";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { FOTO_ENVIOS } from "@/lib/datos-ejemplo";
+import { obtenerHorario, obtenerTextos } from "@/lib/contenido";
+import { textoHorario } from "@/lib/horario";
+import { lineas } from "@/lib/textos";
 import { LINK_LLAMAR, MENSAJE_ASESORIA, WHATSAPP_VISIBLE } from "@/lib/whatsapp";
 
 /**
@@ -32,7 +35,7 @@ import { LINK_LLAMAR, MENSAJE_ASESORIA, WHATSAPP_VISIBLE } from "@/lib/whatsapp"
 export const metadata: Metadata = {
   title: "Envíos, instalación y pagos | Tecnihome ayudando con sentido",
   description:
-    "Instalación de barras de seguridad en toda la Región Metropolitana en hasta 10 días hábiles. Envíos a regiones por Starken con manual de instalación. Pagos, garantía de 6 meses y cambios.",
+    "Instalación de barras de seguridad en toda la Región Metropolitana en hasta 10 días hábiles. Envíos a regiones por Starken con manual de instalación. Pagos, garantía y cambios.",
 };
 
 const SECCIONES = [
@@ -51,12 +54,15 @@ const COMPARACION: { tema: string; rm: ReactNode; regiones: ReactNode }[] = [
   { tema: "Precio", rm: 'El precio "Instalado en su casa"', regiones: 'El precio "Solo el producto"' },
 ];
 
-export default function PaginaEnvios() {
+export default async function PaginaEnvios() {
+  const [textos, horario] = await Promise.all([obtenerTextos(), obtenerHorario()]);
+  const garantia = textos["garantia.duracion"];
+
   return (
     <>
       <BannerPagina
         titulo="Envíos, instalación y pagos"
-        bajada="Instalamos en su casa en toda la Región Metropolitana y enviamos a todo Chile. Aquí le explicamos paso a paso cómo funciona, cómo pagar y qué cubre la garantía."
+        bajada={textos["envios.bajada"]}
         foto={FOTO_ENVIOS}
         posicionFoto="center 35%"
       >
@@ -134,11 +140,7 @@ export default function PaginaEnvios() {
 
       {/* Instalación en la RM */}
       <Seccion id="instalacion" icono={<WrenchIcon aria-hidden="true" className="size-8" />} titulo="Instalación en la Región Metropolitana">
-        <p className="max-w-[65ch] text-xl">
-          Vamos a su casa, en cualquier comuna de la Región Metropolitana, y le
-          dejamos el producto instalado. No tenemos local: todo se coordina en
-          su domicilio.
-        </p>
+        <p className="max-w-[65ch] text-xl">{textos["envios.instalacion"]}</p>
         <div className="grid gap-6 lg:grid-cols-2">
           <Card className="gap-4 p-6">
             <h3 className="titulo-3">Qué incluye</h3>
@@ -146,7 +148,7 @@ export default function PaginaEnvios() {
               items={[
                 "El producto y su instalación en su casa.",
                 "Visita de un técnico con 10 años de experiencia.",
-                "Garantía de 6 meses para el producto y la instalación.",
+                `Garantía de ${garantia} para el producto y la instalación.`,
                 "Plazo de hasta 10 días hábiles.",
               ]}
             />
@@ -181,10 +183,7 @@ export default function PaginaEnvios() {
 
       {/* Envíos a regiones */}
       <Seccion id="regiones" icono={<TruckIcon aria-hidden="true" className="size-8" />} titulo="Envíos a regiones" fondo>
-        <p className="max-w-[65ch] text-xl">
-          Si vive fuera de la Región Metropolitana, le enviamos el producto a su
-          domicilio para que lo instale usted o alguien de confianza.
-        </p>
+        <p className="max-w-[65ch] text-xl">{textos["envios.regiones"]}</p>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           <Dato icono={<TruckIcon aria-hidden="true" className="size-7" />} titulo="Por Starken">
             Llega a su domicilio. No hay retiro en persona.
@@ -203,10 +202,7 @@ export default function PaginaEnvios() {
 
       {/* Cómo pagar */}
       <Seccion id="pagos" icono={<CreditCardIcon aria-hidden="true" className="size-8" />} titulo="Cómo pagar">
-        <p className="max-w-[65ch] text-xl">
-          El pago se acuerda por WhatsApp y se hace <strong>antes</strong> del
-          envío o de la instalación. Todos los precios incluyen IVA.
-        </p>
+        <p className="max-w-[65ch] text-xl">{textos["envios.pagos"]}</p>
         <div className="grid gap-4 md:grid-cols-3">
           <Dato icono={<LandmarkIcon aria-hidden="true" className="size-7" />} titulo="Transferencia">
             Le enviamos los datos por WhatsApp.
@@ -227,19 +223,17 @@ export default function PaginaEnvios() {
       <Seccion id="garantia" icono={<ShieldCheckIcon aria-hidden="true" className="size-8" />} titulo="Garantía y cambios" fondo>
         <div className="grid gap-6 lg:grid-cols-2">
           <Card className="gap-4 p-6">
-            <h3 className="titulo-3">Garantía de 6 meses</h3>
-            <Lista items={["Cubre el producto.", "Cubre también la instalación.", "Si algo falla dentro de ese plazo, escríbanos y lo revisamos."]} />
+            <h3 className="titulo-3">Garantía de {garantia}</h3>
+            <Lista items={lineas(textos["garantia.cubre"])} />
           </Card>
           <Card className="gap-4 p-6">
             <h3 className="titulo-3">Cambios</h3>
             <p>Le cambiamos el producto si:</p>
-            <Lista items={["Llega dañado.", "No es lo que usted buscaba."]} />
+            <Lista items={lineas(textos["garantia.cambios"])} />
           </Card>
         </div>
-        {/* TODO(dueño): confirmar la redacción de la visita técnica. */}
         <Aviso icono={<WrenchIcon aria-hidden="true" className="size-6" />} titulo="Visita técnica por fallas fuera de garantía">
-          Si algo falla después de los 6 meses, la visita técnica cuesta{" "}
-          <span className="precio">$60.000</span>.
+          {textos["garantia.visita_tecnica"]}
         </Aviso>
       </Seccion>
 
@@ -250,8 +244,8 @@ export default function PaginaEnvios() {
             {/* TODO(dueño): agregar el nombre del dueño cuando lo envíe (sin RUT). */}
             Vende una persona natural con 10 años de experiencia instalando en casas.
           </Dato>
-          <Dato icono={<CalendarCheckIcon aria-hidden="true" className="size-7" />} titulo="Lunes a viernes, de 9:00 a 19:00">
-            Le respondemos en minutos dentro del horario. No atendemos fines de semana.
+          <Dato icono={<CalendarCheckIcon aria-hidden="true" className="size-7" />} titulo={textoHorario(horario)}>
+            {textos["atencion.respuesta"]} dentro del horario.
           </Dato>
         </div>
       </Seccion>

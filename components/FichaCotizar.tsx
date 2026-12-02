@@ -6,7 +6,7 @@ import { useId, useRef, useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import type { Variante } from "@/lib/productos-tipos";
-import { estaFueraDeHorario } from "@/lib/horario";
+import { estaFueraDeHorario, hora, type Horario } from "@/lib/horario";
 import { formatearPrecio } from "@/lib/precios";
 import { linkCotizacion, type Opcion } from "@/lib/whatsapp";
 import { IconoWhatsApp } from "./BotonWhatsApp";
@@ -14,6 +14,7 @@ import { IconoWhatsApp } from "./BotonWhatsApp";
 type Props = {
   producto: { nombre: string; slug: string };
   variantes: Variante[];
+  horario: Horario;
 };
 
 const OPCIONES: { valor: Opcion; titulo: string; detalle: string }[] = [
@@ -36,8 +37,8 @@ const tarjeta =
 
 /** Lectura del horario en el navegador (en el servidor no se sabe la hora del visitante). */
 const sinSuscripcion = () => () => {};
-function useFueraDeHorario() {
-  return useSyncExternalStore(sinSuscripcion, () => estaFueraDeHorario(), () => false);
+function useFueraDeHorario(horario: Horario) {
+  return useSyncExternalStore(sinSuscripcion, () => estaFueraDeHorario(horario), () => false);
 }
 
 /** El precio cambia con un fundido corto (respeta "reducir movimiento"). */
@@ -61,13 +62,13 @@ function PrecioAnimado({ valor, className }: { valor: number; className?: string
  * Selección de tamaño (si hay más de uno) y de opción, total y botón de
  * cotizar (RF-04, RF-05, RF-26). Recorrido: elegir opción + cotizar = 2 toques.
  */
-export function FichaCotizar({ producto, variantes }: Props) {
+export function FichaCotizar({ producto, variantes, horario }: Props) {
   const [indiceVariante, setIndiceVariante] = useState(0);
   const [opcion, setOpcion] = useState<Opcion | null>(null);
   const [falta, setFalta] = useState(false);
   const opcionesRef = useRef<HTMLFieldSetElement>(null);
   const id = useId();
-  const fueraDeHorario = useFueraDeHorario();
+  const fueraDeHorario = useFueraDeHorario(horario);
 
   const varias = variantes.length > 1;
   const variante = variantes[indiceVariante];
@@ -196,7 +197,7 @@ export function FichaCotizar({ producto, variantes }: Props) {
         {fueraDeHorario && (
           <p className="flex gap-2 rounded-boton bg-secondary px-4 py-3">
             <ClockIcon aria-hidden="true" className="mt-0.5 size-6 shrink-0 text-primary" />
-            Ahora estamos fuera de horario. Le responderemos el próximo día hábil desde las 9:00.
+            Ahora estamos fuera de horario. Le responderemos el próximo día de atención desde las {hora(horario.inicio)}.
           </p>
         )}
       </div>

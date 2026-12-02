@@ -206,8 +206,9 @@ Validación: precios enteros mayores a 0 y precio instalado mayor o igual al pre
 
 - El contador cambia de color y dice "Se pasó por 5 letras" si excede el límite; no deja guardar.
 - **"Volver al texto original"** restaura el texto por defecto (con confirmación).
-- **Preguntas frecuentes:** lista con **Subir / Bajar / Editar / Ocultar / Borrar** y **+ Agregar pregunta** (pregunta máx. 120, respuesta máx. 600).
-- **Horario:** casillas para los días (lunes a domingo) y dos selectores de hora (inicio y término). Debajo, la vista previa: "Así se verá: Lunes a viernes, de 9:00 a 19:00".
+- **Preguntas frecuentes:** lista con menú "⋮ Opciones" (**Editar / Mover hacia arriba / Mover hacia abajo / Ocultar / Borrar**) y **+ Agregar pregunta** (pregunta máx. 120, respuesta máx. 600, y un link opcional a la parte de Envíos que la explica). Las 8 preguntas del inicio se cargan con la migración `20261203000000_textos_y_preguntas.sql`. Si no queda ninguna visible, la sección no aparece.
+- **Horario:** casillas para los días (lunes a domingo) y dos selectores de hora cada media hora (inicio y término). Al lado, la vista previa: "Así se verá: Lunes a viernes, de 9:00 a 19:00". Se usa en el encabezado, pie, barra de contacto, Contacto (el banner agrega "Atendemos …" después de su texto), Envíos y el aviso "fuera de horario" de la ficha.
+- **Textos en lista** (`garantia.cubre`, `garantia.cambios`): un punto por línea; la página los muestra como viñetas.
 
 ### 2.7 Reseñas `/admin/resenas`
 

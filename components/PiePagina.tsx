@@ -8,7 +8,7 @@ import { LINK_LLAMAR, linkConMensaje, MENSAJE_GENERAL, WHATSAPP_VISIBLE } from "
 // TODO(dueño): reemplazar "una persona natural" por el nombre del dueño cuando lo envíe.
 const QUIEN_VENDE = "una persona natural con 10 años de experiencia";
 
-export function PiePagina() {
+export function PiePagina({ respuesta, horario, garantia }: { respuesta: string; horario: string; garantia: string }) {
   return (
     <footer id="contacto" className="mt-auto scroll-mt-4 bg-texto text-white">
       <div className="contenedor grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-4">
@@ -30,7 +30,9 @@ export function PiePagina() {
           <a href={LINK_LLAMAR} className="inline-flex min-h-12 w-fit items-center underline underline-offset-4">
             Llamar al {WHATSAPP_VISIBLE}
           </a>
-          <p>Le respondemos en minutos, de lunes a viernes de 9:00 a 19:00.</p>
+          <p>
+            {respuesta}, {horario.charAt(0).toLowerCase() + horario.slice(1)}.
+          </p>
         </div>
 
         <div className="flex flex-col gap-2">
@@ -41,7 +43,7 @@ export function PiePagina() {
 
         <div className="flex flex-col gap-2">
           <h2 className="mb-1 text-xl font-bold">Garantía</h2>
-          <p>6 meses, para el producto y la instalación.</p>
+          <p>{garantia}, para el producto y la instalación.</p>
           <p>Cambios si el producto llega dañado o no es lo que buscaba.</p>
         </div>
       </div>

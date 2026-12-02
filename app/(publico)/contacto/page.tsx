@@ -8,6 +8,8 @@ import { TituloSeccion } from "@/components/TituloSeccion";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { FOTO_CONTACTO } from "@/lib/datos-ejemplo";
+import { obtenerHorario, obtenerTextos } from "@/lib/contenido";
+import { hora, textoHorario } from "@/lib/horario";
 import { LINK_LLAMAR, MENSAJE_GENERAL, WHATSAPP_VISIBLE } from "@/lib/whatsapp";
 
 /**
@@ -18,15 +20,19 @@ import { LINK_LLAMAR, MENSAJE_GENERAL, WHATSAPP_VISIBLE } from "@/lib/whatsapp";
 export const metadata: Metadata = {
   title: "Contacto | Tecnihome ayudando con sentido",
   description:
-    "Escríbanos por WhatsApp o llámenos al +56 9 7381 2422, de lunes a viernes de 9:00 a 19:00. Instalamos en toda la Región Metropolitana y enviamos a todo Chile.",
+    "Escríbanos por WhatsApp o llámenos al +56 9 7381 2422. Instalamos en toda la Región Metropolitana y enviamos a todo Chile.",
 };
 
-export default function PaginaContacto() {
+export default async function PaginaContacto() {
+  const [textos, horario] = await Promise.all([obtenerTextos(), obtenerHorario()]);
+  const horarioTexto = textoHorario(horario);
+  const minuscula = horarioTexto.charAt(0).toLowerCase() + horarioTexto.slice(1);
+
   return (
     <>
       <BannerPagina
         titulo="Contacto"
-        bajada="Le responde directamente el técnico. Escríbanos o llámenos de lunes a viernes, de 9:00 a 19:00."
+        bajada={`${textos["contacto.bajada"]} Atendemos ${minuscula}.`}
         foto={FOTO_CONTACTO}
         posicionFoto="center 30%"
       />
@@ -41,8 +47,8 @@ export default function PaginaContacto() {
             <Card className="gap-4 p-6 sm:p-8">
               <h3 className="titulo-3">Por WhatsApp</h3>
               <p>
-                Es la forma más rápida. Puede mandarnos una foto del baño y le
-                respondemos en minutos dentro del horario.
+                Es la forma más rápida. Puede mandarnos una foto del baño.{" "}
+                {textos["atencion.respuesta"]} dentro del horario.
               </p>
               <BotonWhatsApp texto="Escribir por WhatsApp" mensaje={MENSAJE_GENERAL} className="w-full sm:w-auto sm:self-start" />
             </Card>
@@ -69,9 +75,8 @@ export default function PaginaContacto() {
           <TituloSeccion id="titulo-datos">Antes de escribirnos</TituloSeccion>
           <div className="grid gap-4 md:grid-cols-2">
             <Dato icono={<CalendarCheckIcon aria-hidden="true" className="size-7" />} titulo="Horario de atención">
-              Lunes a viernes, de 9:00 a 19:00. No atendemos fines de semana: si
-              nos escribe fuera de horario, le respondemos el próximo día hábil
-              desde las 9:00.
+              {horarioTexto}. Si nos escribe fuera de horario, le respondemos el
+              próximo día de atención desde las {hora(horario.inicio)}.
             </Dato>
             <Dato icono={<MapPinIcon aria-hidden="true" className="size-7" />} titulo="Dónde atendemos">
               Instalamos en toda la Región Metropolitana y enviamos a todo Chile

@@ -30,7 +30,7 @@ function esActual(ruta: string, href: string) {
   return href === "/" ? ruta === "/" : ruta === href || ruta.startsWith(`${href}/`);
 }
 
-export function Encabezado() {
+export function Encabezado({ horario }: { horario: string }) {
   const ruta = usePathname();
   const [abierto, setAbierto] = useState(false);
 
@@ -49,7 +49,7 @@ export function Encabezado() {
         <div className="contenedor flex min-h-11 flex-wrap items-center justify-center gap-x-6 gap-y-1 py-2 text-center lg:justify-between lg:text-left">
           <p>Instalamos en toda la Región Metropolitana · Enviamos a todo Chile</p>
           <p className="hidden items-center gap-4 lg:flex">
-            <span>Lunes a viernes, 9:00 a 19:00</span>
+            <span>{horario}</span>
             <a href={LINK_LLAMAR} className="inline-flex min-h-11 items-center gap-2 font-bold underline-offset-4 hover:underline">
               <PhoneIcon aria-hidden="true" className="size-5" />
               Llamar al <span className="precio">{WHATSAPP_VISIBLE}</span>
