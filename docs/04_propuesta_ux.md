@@ -125,3 +125,5 @@ Panel del dueño: `CampoTexto`, `CampoPrecio`, `Interruptor` (siempre con texto)
 ## 6. Panel del dueño
 
 Detalle completo, pantalla por pantalla y con los espacios de fotos, en [Panel del dueño](05_panel_admin.md).
+
+> **Actualización 03/12/2026 · Dirección "Tienda clara".** Felipe pidió subir el nivel visual de las páginas públicas. Se revisaron con la skill web-review y se rediseñaron (encabezado de una barra, portada dividida, franja de confianza, carrusel de productos con tarjetas 4:3, ficha con galería fija y bloques de información, Envíos más corta con índice lateral, Contacto en dos columnas, pie nuevo, ícono y imagen para compartir). El sistema visual quedó en [`DESIGN.md`](../DESIGN.md). Se mantiene el carrusel con flechas del inicio (pedido de Felipe). Lo que aquí se describe de cada sección sigue valiendo en contenido; la forma manda DESIGN.md.

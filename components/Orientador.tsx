@@ -65,7 +65,7 @@ export function Orientador({ productos }: { productos: Producto[] }) {
   const producto = paso.tipo === "resultado" ? productos.find((p) => p.slug === paso.slug) : undefined;
 
   return (
-    <div className="rounded-imagen border border-border bg-background p-5 shadow-[0_12px_40px_-24px_rgb(31_42_68/0.35)] sm:p-8">
+    <div className="rounded-imagen bg-background p-5 sombra-elevada sm:p-8">
       <AnimatePresence mode="wait" initial={false}>
         <m.div
           key={paso.tipo === "resultado" ? paso.slug : paso.tipo}
@@ -136,7 +136,7 @@ function Resultado({
 
   return (
     <div className="grid gap-6 md:grid-cols-[2fr_3fr] md:items-center">
-      <div className="aspect-[16/10] overflow-hidden rounded-tarjeta bg-neutro">
+      <div className="aspect-[4/3] overflow-hidden rounded-tarjeta bg-neutro">
         <ImagenProducto producto={producto} sizes="(min-width: 768px) 40vw, 100vw" />
       </div>
       <div className="flex flex-col gap-4">

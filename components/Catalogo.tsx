@@ -106,7 +106,7 @@ export function Catalogo({ productos }: { productos: Producto[] }) {
 
         <div
           id={`${id}-filtros`}
-          className={`${filtrosAbiertos ? "flex" : "hidden"} flex-col gap-6 rounded-tarjeta border border-border bg-background p-5 lg:flex`}
+          className={`${filtrosAbiertos ? "flex" : "hidden"} flex-col gap-6 rounded-tarjeta border border-border bg-background p-5 sombra-tarjeta lg:flex`}
         >
           <fieldset className="flex flex-col gap-1">
             <legend className="mb-2 font-bold">¿Dónde lo necesita?</legend>
@@ -152,9 +152,9 @@ export function Catalogo({ productos }: { productos: Producto[] }) {
       <div className="flex flex-col gap-5">
         {/* Título solo para lectores de pantalla: ordena la estructura (h1 → h2 → h3) */}
         <h2 className="sr-only">Lista de productos</h2>
-        <p aria-live="polite" className="font-bold">
+        <p aria-live="polite" className="border-b border-border pb-4 font-bold">
           {resultado.length === 1 ? "1 producto" : `${resultado.length} productos`}
-          {filtrosActivos > 0 && <span className="font-normal"> (con filtros)</span>}
+          {filtrosActivos > 0 && <span className="font-normal text-muted-foreground"> (con filtros)</span>}
         </p>
 
         {resultado.length > 0 ? (

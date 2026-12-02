@@ -1,11 +1,13 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { ReactNode } from "react";
+import { ChevronRightIcon } from "lucide-react";
 
 /**
- * Banner de página interna (estilo mentoracare.cl): foto de fondo bajo un
- * velo azul noche al 80 % (texto blanco con 4,5:1 o más sobre cualquier
- * foto), título y bajada centrados, y una acción opcional.
- * Cada página usa una foto distinta: nunca la misma imagen en dos lugares.
+ * Encabezado de página interna "Tienda clara" (DESIGN.md): ruta arriba,
+ * título y bajada a la izquierda, foto 3:2 a la derecha (la que se elige en
+ * Apariencia). Sin velo sobre el texto: la foto se ve entera y el texto
+ * queda sobre fondo claro (contraste alto siempre).
  */
 export function BannerPagina({
   titulo,
@@ -16,26 +18,45 @@ export function BannerPagina({
 }: {
   titulo: string;
   bajada: ReactNode;
-  foto: { src: string };
+  foto: { src: string; alt?: string; propia?: boolean };
   posicionFoto?: string;
   children?: ReactNode;
 }) {
   return (
-    <section className="relative isolate overflow-hidden bg-texto text-white">
-      <Image
-        src={foto.src}
-        alt=""
-        fill
-        preload
-        sizes="100vw"
-        className="-z-10 object-cover"
-        style={{ objectPosition: posicionFoto }}
-      />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-texto/80" />
-      <div className="contenedor flex flex-col items-center gap-5 py-14 text-center lg:py-20">
-        <h1 className="titulo-portada max-w-[40rem] text-white!">{titulo}</h1>
-        <p className="max-w-[40rem] text-xl">{bajada}</p>
-        {children}
+    <section className="border-b border-border bg-panel">
+      <div className="contenedor grid items-center gap-8 py-8 lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:py-12">
+        <div className="flex flex-col items-start gap-5">
+          <nav aria-label="Ruta">
+            <ol className="flex flex-wrap items-center gap-1 text-muted-foreground">
+              <li>
+                <Link href="/" className="inline-flex min-h-12 items-center underline-offset-4 hover:underline">
+                  Inicio
+                </Link>
+              </li>
+              <li aria-hidden="true">
+                <ChevronRightIcon className="size-5" />
+              </li>
+              <li aria-current="page" className="font-bold text-texto">
+                {titulo}
+              </li>
+            </ol>
+          </nav>
+          <h1 className="titulo-hero">{titulo}</h1>
+          <p className="max-w-[40rem] text-xl text-muted-foreground">{bajada}</p>
+          {children}
+        </div>
+        {/* En celular la foto (decorativa) no se muestra: el contenido queda arriba. */}
+        <div className="relative hidden aspect-[21/9] overflow-hidden rounded-imagen bg-neutro sombra-tarjeta sm:block lg:aspect-[3/2]">
+          <Image
+            src={foto.src}
+            alt={foto.propia ? (foto.alt ?? "") : ""}
+            fill
+            preload
+            sizes="(min-width: 1024px) 560px, 100vw"
+            className="object-cover"
+            style={{ objectPosition: posicionFoto }}
+          />
+        </div>
       </div>
     </section>
   );

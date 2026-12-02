@@ -34,7 +34,7 @@
 
   /* Tipografía: Atkinson Hyperlegible para todo (se carga en app/layout.tsx).
      Precios: Figtree, porque Atkinson dibuja siempre el cero tachado. */
-  --font-sans: var(--font-atkinson), system-ui, sans-serif;
+  --font-sans: var(--font-digitos), var(--font-atkinson), system-ui, sans-serif;
   --font-cifras: var(--font-figtree), var(--font-atkinson), sans-serif;
 
   /* Nada de texto bajo 18 px: las clases "chicas" quedan en 18 px */
@@ -150,6 +150,43 @@
   color: var(--color-texto);
 }
 
+/*
+ * Escala "Tienda clara" (DESIGN.md): títulos grandes y con peso, para que
+ * cada sección se lea de un vistazo. 36 → 56 px la portada; 30 → 40 px las
+ * secciones. Azul noche: el color del tema queda para acciones y detalles.
+ */
+@utility titulo-hero {
+  font-size: 2.25rem;
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-texto);
+  text-wrap: balance;
+  @media (width >= 64rem) {
+    font-size: 3.5rem;
+  }
+}
+
+@utility titulo-seccion {
+  font-size: 1.875rem;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--color-texto);
+  text-wrap: balance;
+  @media (width >= 64rem) {
+    font-size: 2.5rem;
+  }
+}
+
+/* Sombras de tarjeta (las mismas del panel): reposo y al pasar el mouse */
+@utility sombra-tarjeta {
+  box-shadow: 0 1px 2px rgb(31 42 68 / 0.06), 0 1px 3px rgb(31 42 68 / 0.04);
+}
+@utility sombra-elevada {
+  box-shadow: 0 2px 4px rgb(31 42 68 / 0.04), 0 12px 32px -12px rgb(31 42 68 / 0.18);
+}
+
 /* Precios: cifras sin cero tachado y del mismo ancho, para que se alineen */
 @utility precio {
   font-family: var(--font-cifras);
@@ -160,7 +197,7 @@
 /* Un solo contenedor para todas las secciones: mismo ancho y mismo borde */
 @utility contenedor {
   width: 100%;
-  max-width: 72rem;
+  max-width: 76rem;
   margin-inline: auto;
   padding-inline: 1.25rem;
   @media (width >= 64rem) {

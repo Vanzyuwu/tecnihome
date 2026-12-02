@@ -87,7 +87,7 @@ export function FilaProductos({ productos, etiqueta }: { productos: Producto[]; 
       <div className={hayMas ? "sm:px-[4.5rem]" : ""}>
         <ul
           ref={filaRef}
-          className={`-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
+          className={`-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto px-5 pt-2 pb-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
             hayMas ? "sm:mx-0 sm:scroll-px-0 sm:px-0" : "lg:-mx-8 lg:scroll-px-8 lg:px-8"
           }`}
         >

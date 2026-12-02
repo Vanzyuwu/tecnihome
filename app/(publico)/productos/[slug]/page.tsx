@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FichaCotizar } from "@/components/FichaCotizar";
-import { ChevronLeftIcon, FileTextIcon, ShieldCheckIcon } from "lucide-react";
+import { ArrowRightIcon, CheckIcon, ChevronRightIcon, CreditCardIcon, FileTextIcon, ShieldCheckIcon, TruckIcon } from "lucide-react";
+import { formatearPrecio } from "@/lib/precios";
 import { TituloSeccion } from "@/components/TituloSeccion";
 import { GaleriaProducto } from "@/components/GaleriaProducto";
 import { TarjetaProducto } from "@/components/TarjetaProducto";
@@ -42,7 +43,7 @@ export default async function FichaProducto({ params }: PageProps<"/productos/[s
   if (!producto) notFound();
 
   const [textos, horario] = await Promise.all([obtenerTextos(), obtenerHorario()]);
-  const otros = (await obtenerProductos()).filter((p) => p.slug !== producto.slug).slice(0, 4);
+  const otros = (await obtenerProductos()).filter((p) => p.slug !== producto.slug).slice(0, 3);
   const cargas = producto.variantes
     .filter((v) => v.carga_maxima_kg)
     .map((v) => (producto.variantes.length > 1 ? `${v.nombre}: ${v.carga_maxima_kg} kg` : `${v.carga_maxima_kg} kg`));
@@ -59,96 +60,158 @@ export default async function FichaProducto({ params }: PageProps<"/productos/[s
     // Carga máxima: solo si el fabricante la informa, nunca una cifra general.
     cargas.length > 0 && { termino: "Carga máxima según el fabricante", valor: cargas.join(" · ") },
   ].filter(Boolean) as { termino: string; valor: string }[];
+  const desde = Math.min(...producto.variantes.map((v) => v.precio_instalado));
 
   return (
     <>
-      <div className="contenedor pt-4">
-        <Link
-          href="/#productos"
-          className="inline-flex min-h-12 items-center gap-1 text-titulo underline underline-offset-4"
-        >
-          <ChevronLeftIcon aria-hidden="true" className="size-6" />
-          Volver a productos
-        </Link>
-      </div>
+      {/* Ruta */}
+      <nav aria-label="Ruta" className="border-b border-border bg-panel">
+        <ol className="contenedor flex flex-wrap items-center gap-1 py-2 text-muted-foreground">
+          <li>
+            <Link href="/" className="inline-flex min-h-12 items-center underline-offset-4 hover:underline">
+              Inicio
+            </Link>
+          </li>
+          <li aria-hidden="true">
+            <ChevronRightIcon className="size-5" />
+          </li>
+          <li>
+            <Link href="/productos" className="inline-flex min-h-12 items-center underline-offset-4 hover:underline">
+              Productos
+            </Link>
+          </li>
+          <li aria-hidden="true">
+            <ChevronRightIcon className="size-5" />
+          </li>
+          <li aria-current="page" className="font-bold text-texto">
+            {producto.nombre}
+          </li>
+        </ol>
+      </nav>
 
-      {/* Celular: foto, nombre, elegir. Computador: foto a la izquierda y todo lo demás a la derecha. */}
-      <div className="contenedor grid gap-x-14 gap-y-6 pt-2 pb-14 lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
-        <div className="lg:sticky lg:top-6 lg:row-span-2 lg:self-start">
+      {/* Galería fija a la izquierda; a la derecha, todo lo necesario para cotizar. */}
+      <div className="contenedor grid items-start gap-x-14 gap-y-8 py-8 lg:grid-cols-[1.1fr_1fr] lg:py-12">
+        <div className="lg:sticky lg:top-28">
           <GaleriaProducto producto={producto} />
         </div>
 
-        <div className="flex flex-col gap-3">
-          <h1 className="titulo-1">{producto.nombre}</h1>
-          <p className="text-xl">{producto.descripcion}</p>
-          {producto.idealPara.length > 0 && (
-            <p>
-              <span className="font-bold">Ideal para: </span>
-              {mayusculaInicial(producto.idealPara.join(", "))}.
+        <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-3">
+            <h1 className="titulo-seccion">{producto.nombre}</h1>
+            <p className="text-lg">
+              <span className="text-muted-foreground">{producto.variantes.length > 1 ? "Instalado desde " : "Instalado "}</span>
+              <span className="precio text-2xl text-primary">{formatearPrecio(desde)}</span>
             </p>
-          )}
-        </div>
-
-        {/* Elegir y cotizar */}
-        <div className="flex flex-col gap-8 pt-2 lg:col-start-2">
+            <p className="text-xl text-muted-foreground">{producto.descripcion}</p>
+            {producto.idealPara.length > 0 && (
+              <p>
+                <span className="font-bold">Ideal para: </span>
+                {mayusculaInicial(producto.idealPara.join(", "))}.
+              </p>
+            )}
+          </div>
 
           {producto.agotado ? (
-            <p className="rounded-tarjeta border-2 border-texto p-5 text-xl">
-              Agotado por ahora. Escríbanos para saber cuándo vuelve.
-            </p>
+            <p className="rounded-tarjeta border-2 border-texto p-5 text-xl">Agotado por ahora. Escríbanos para saber cuándo vuelve.</p>
           ) : (
             <FichaCotizar producto={producto} variantes={producto.variantes} horario={horario} />
           )}
 
-          {detalles.length > 0 && (
-            <section aria-labelledby="titulo-detalles" className="flex flex-col gap-3">
-              <h2 id="titulo-detalles" className="titulo-3">Detalles</h2>
-              <dl className="divide-y divide-border border-y border-border">
-                {detalles.map((d) => (
-                  <div key={d.termino} className="flex flex-wrap justify-between gap-x-4 py-3">
-                    <dt>{d.termino}</dt>
-                    <dd>{d.valor}</dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
-          )}
-
-          {producto.manualUrl && (
-            <a
-              href={producto.manualUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-12 items-center gap-2 self-start font-bold text-primary underline underline-offset-4"
-            >
-              <FileTextIcon aria-hidden="true" className="size-6" />
-              Ver manual de instalación (PDF)
-              <span className="sr-only">(se abre en otra pestaña)</span>
-            </a>
-          )}
-
-          <section aria-labelledby="titulo-garantia" className="flex gap-4 rounded-tarjeta bg-secondary p-5">
-            <ShieldCheckIcon aria-hidden="true" className="size-7 shrink-0 text-primary" />
-            <div className="flex flex-col gap-1">
-              <h2 id="titulo-garantia" className="titulo-3">Garantía de {textos["garantia.duracion"]}</h2>
-              {lineas(textos["garantia.cubre"]).map((l) => (
-                <p key={l}>{l}</p>
-              ))}
-              <p>{textos["garantia.visita_tecnica"]}</p>
-            </div>
-          </section>
+          {/* Confianza, en corto */}
+          <ul className="flex flex-col gap-3 rounded-tarjeta bg-panel p-5">
+            <li className="flex items-start gap-3">
+              <ShieldCheckIcon aria-hidden="true" className="mt-0.5 size-6 shrink-0 text-primary" />
+              <span>
+                <span className="font-bold">Garantía de {textos["garantia.duracion"]}</span> para el producto y la instalación.
+              </span>
+            </li>
+            <li className="flex items-start gap-3">
+              <TruckIcon aria-hidden="true" className="mt-0.5 size-6 shrink-0 text-primary" />
+              <span>
+                <span className="font-bold">Instalado en la RM</span> en hasta 10 días hábiles, o enviado a todo Chile por Starken.
+              </span>
+            </li>
+            <li className="flex items-start gap-3">
+              <CreditCardIcon aria-hidden="true" className="mt-0.5 size-6 shrink-0 text-primary" />
+              <span>
+                <span className="font-bold">Precios con IVA.</span> Transferencia, efectivo o tarjeta con link de pago.
+              </span>
+            </li>
+          </ul>
         </div>
       </div>
 
-      {otros.length > 0 && (
-        <section aria-labelledby="titulo-otros" className="bg-secondary">
-          <div className="contenedor flex flex-col gap-10 py-14">
-            <TituloSeccion id="titulo-otros">También le puede servir</TituloSeccion>
-            <div className="grid gap-6 md:grid-cols-2">
-              {otros.map((p) => (
-                <TarjetaProducto key={p.slug} producto={p} />
-              ))}
+      {/* Detalles, garantía y manual: a todo el ancho, en tres bloques */}
+      <section aria-label="Más información" className="border-t border-border bg-panel">
+        <div className="contenedor grid gap-6 py-12 lg:grid-cols-3 lg:py-16">
+          {detalles.length > 0 && (
+            <div className="flex flex-col gap-4 rounded-tarjeta bg-background p-6 sombra-tarjeta">
+              <h2 className="titulo-3">Detalles</h2>
+              <dl className="divide-y divide-border">
+                {detalles.map((d) => (
+                  <div key={d.termino} className="flex flex-col gap-0.5 py-3 first:pt-0 last:pb-0">
+                    <dt className="text-muted-foreground">{d.termino}</dt>
+                    <dd className="font-bold">{d.valor}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
+          )}
+
+          <div className="flex flex-col gap-4 rounded-tarjeta bg-background p-6 sombra-tarjeta">
+            <h2 className="titulo-3">Garantía de {textos["garantia.duracion"]}</h2>
+            <ul className="flex flex-col gap-2">
+              {lineas(textos["garantia.cubre"]).map((l) => (
+                <li key={l} className="flex gap-2">
+                  <CheckIcon aria-hidden="true" className="mt-1 size-5 shrink-0 text-primary" />
+                  {l}
+                </li>
+              ))}
+            </ul>
+            <p className="text-muted-foreground">{textos["garantia.visita_tecnica"]}</p>
+            <Link
+              href="/despacho-e-instalacion#garantia"
+              className="mt-auto inline-flex min-h-12 w-fit items-center gap-2 font-bold text-primary underline-offset-4 hover:underline"
+            >
+              Ver garantía y cambios
+              <ArrowRightIcon aria-hidden="true" className="size-5" />
+            </Link>
+          </div>
+
+          <div className="flex flex-col gap-4 rounded-tarjeta bg-background p-6 sombra-tarjeta">
+            <h2 className="titulo-3">Manual de instalación</h2>
+            {producto.manualUrl ? (
+              <>
+                <p className="text-muted-foreground">Para instalarlo usted o alguien de confianza, si vive fuera de la Región Metropolitana.</p>
+                <a
+                  href={producto.manualUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-auto inline-flex min-h-12 w-fit items-center gap-2 font-bold text-primary underline-offset-4 hover:underline"
+                >
+                  <FileTextIcon aria-hidden="true" className="size-6" />
+                  Ver manual (PDF)
+                  <span className="sr-only">(se abre en otra pestaña)</span>
+                </a>
+              </>
+            ) : (
+              <p className="text-muted-foreground">Si lo pide enviado a regiones, le mandamos el manual de instalación junto con el producto.</p>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {otros.length > 0 && (
+        <section aria-labelledby="titulo-otros">
+          <div className="contenedor flex flex-col gap-10 py-16 lg:py-20">
+            <TituloSeccion id="titulo-otros">También le puede servir</TituloSeccion>
+            <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {otros.map((p) => (
+                <li key={p.slug}>
+                  <TarjetaProducto producto={p} />
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       )}

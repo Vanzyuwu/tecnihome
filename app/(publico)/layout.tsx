@@ -17,7 +17,7 @@ export default async function LayoutPublico({ children }: LayoutProps<"/">) {
     <Proveedores>
       {/* pb-24: espacio para que la barra fija no tape el final (en computador grande no hay barra) */}
       <div data-tema={tema} className="flex min-h-dvh flex-col bg-background pb-24 xl:pb-0">
-        <Encabezado horario={horarioTexto} />
+        <Encabezado />
         <main id="contenido" className="flex-1">
           {children}
         </main>
