@@ -208,3 +208,27 @@ create policy "admin actualiza archivos" on storage.objects for update to authen
   using (bucket_id in ('fotos', 'manuales') and public.es_admin());
 create policy "admin borra archivos" on storage.objects for delete to authenticated
   using (bucket_id in ('fotos', 'manuales') and public.es_admin());
+
+-- ── Permisos de tabla (mínimos necesarios) ─────────────────────────
+-- El proyecto se crea SIN "dar acceso automático a tablas nuevas": cada
+-- permiso se da aquí a mano. Los permisos dicen QUÉ operación se puede
+-- intentar; las reglas RLS de arriba deciden QUÉ FILAS y QUIÉN.
+--  * anon (visitantes): solo leer lo que se muestra en la página.
+--  * authenticated (sesión iniciada): leer y escribir, pero RLS exige
+--    estar en `admins` para escribir.
+--  * clics y limite_clics: nadie escribe directo; se hará con una función.
+grant select on
+  public.categorias, public.productos, public.variantes, public.fotos_producto,
+  public.configuracion, public.textos, public.preguntas_frecuentes, public.resenas
+  to anon, authenticated;
+
+grant insert, update, delete on
+  public.categorias, public.productos, public.variantes, public.fotos_producto,
+  public.textos, public.preguntas_frecuentes, public.resenas
+  to authenticated;
+
+grant update on public.configuracion to authenticated;
+grant select on public.admins, public.clics to authenticated;
+
+-- service_role solo se usa desde el panel de Supabase, nunca en la app.
+grant all on all tables in schema public to service_role;

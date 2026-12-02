@@ -247,6 +247,8 @@ create policy "solo admin escribe" on productos
   for all using (exists (select 1 from admins where user_id = auth.uid()));
 ```
 
+**Permisos de tabla explícitos.** El proyecto de Supabase se crea con "Grant API access to new tables automatically" **desactivado** y "Enable RLS on new tables automatically" **activado**. La migración da a mano solo los permisos mínimos: `anon` lee lo público, `authenticated` lee y escribe (RLS exige estar en `admins`), y nadie escribe directo en `clics` ni en `limite_clics`. Doble capa: sin permiso no se puede ni intentar, y con permiso RLS decide las filas.
+
 Mismo patrón para `categorias`, `variantes`, `configuracion` y `resenas`. `clics` y `limite_clics` solo se escriben con la función `registrar_clic`, que valida tipo y opción y aplica el tope. Storage: buckets `fotos` y `manuales` según la sección 5.
 
 **Secretos**
