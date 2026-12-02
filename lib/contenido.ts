@@ -16,6 +16,7 @@ import { TEXTOS_POR_DEFECTO, type Pregunta, type Textos } from "./textos";
 export const TAG_TEXTOS = "textos";
 export const TAG_PREGUNTAS = "preguntas";
 export const TAG_CONFIGURACION = "configuracion";
+export const TAG_RESENAS = "resenas";
 
 function cliente() {
   const { url, publishableKey } = supabaseEnv();
@@ -55,4 +56,20 @@ export async function obtenerHorario(): Promise<Horario> {
   else cacheLife("days");
   if (!data) return HORARIO_POR_DEFECTO;
   return { dias: data.dias_atencion, inicio: data.hora_inicio.slice(0, 5), termino: data.hora_termino.slice(0, 5) };
+}
+
+export type Resena = { id: number; nombre: string; comuna: string; texto: string };
+
+/** Reseñas visibles, las más nuevas primero (RF-30). */
+export async function obtenerResenas(): Promise<Resena[]> {
+  "use cache";
+  cacheTag(TAG_RESENAS);
+  const { data, error } = await cliente()
+    .from("resenas")
+    .select("id, nombre, comuna, texto")
+    .eq("visible", true)
+    .order("creado_en", { ascending: false });
+  if (error) cacheLife("minutes");
+  else cacheLife("days");
+  return data ?? [];
 }

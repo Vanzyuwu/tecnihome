@@ -140,7 +140,7 @@ De lunes a jueves se construye; el viernes queda de colchón por si algo se atra
 - [ ] 🔒 Doble verificación de admin: `proxy.ts` en `/admin` y otra vez en cada server action (con `getUser()`)
 - [ ] 🔒 Validar todos los datos con Zod (precios, textos, tipo y tamaño de fotos)
 - [ ] 🔒 Confirmación antes de borrar; número de WhatsApp fijo en el código
-- [ ] Sección de reseñas en el inicio (oculta mientras esté vacía) y su gestión en el panel
+- [x] Sección de reseñas en el inicio (oculta mientras esté vacía) y su gestión en el panel
 - [ ] Variantes y subida del manual PDF en el panel
 
 ### Jueves 3 dic: datos reales y publicación

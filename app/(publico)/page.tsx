@@ -1,4 +1,4 @@
-import { CheckIcon, HouseIcon, PackageIcon, PhoneIcon } from "lucide-react";
+import { CheckIcon, HouseIcon, PackageIcon, PhoneIcon, QuoteIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -10,22 +10,22 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { FOTO_PORTADA } from "@/lib/datos-ejemplo";
-import { obtenerPreguntas, obtenerTextos } from "@/lib/contenido";
+import { obtenerPreguntas, obtenerResenas, obtenerTextos } from "@/lib/contenido";
 import { obtenerProductos } from "@/lib/productos";
 import { ENLACES_PREGUNTA } from "@/lib/textos";
 import { LINK_LLAMAR, MENSAJE_ASESORIA } from "@/lib/whatsapp";
 
 /**
  * Inicio (RF-01), según docs/04_propuesta_ux.md.
+ * Reseñas (RF-30) y preguntas frecuentes: se muestran solo si hay alguna visible.
  * Ocultas hasta tener datos reales (no se publica nada inventado):
  *  - "¿Por qué instalada y no comprarla en la ferretería?"
  *  - "Quién va a su casa" (falta foto y nombre del técnico)
- *  - Reseñas (RF-30)
  */
 
 export default async function Inicio() {
   // Orientador: todos (recomienda por slug). Fila: los marcados "Destacado en el inicio".
-  const [todos, textos, preguntas] = await Promise.all([obtenerProductos(), obtenerTextos(), obtenerPreguntas()]);
+  const [todos, textos, preguntas, resenas] = await Promise.all([obtenerProductos(), obtenerTextos(), obtenerPreguntas(), obtenerResenas()]);
   const confianza = [textos["inicio.confianza_1"], textos["inicio.confianza_2"], textos["inicio.confianza_3"]].filter(Boolean);
   const pasos = [1, 2, 3].map((n) => ({ titulo: textos[`pasos.${n}.titulo`], texto: textos[`pasos.${n}.texto`] }));
   const destacados = todos.filter((p) => p.destacado);
@@ -129,6 +129,29 @@ export default async function Inicio() {
           </ol>
         </div>
       </section>
+
+      {/* Reseñas (RF-30): solo si hay alguna visible; las 6 más nuevas */}
+      {resenas.length > 0 && (
+        <section aria-labelledby="titulo-resenas">
+          <div className="contenedor flex flex-col gap-10 py-14 lg:py-20">
+            <TituloSeccion id="titulo-resenas">Lo que dicen nuestros clientes</TituloSeccion>
+            <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {resenas.slice(0, 6).map((r) => (
+                <li key={r.id}>
+                  <figure className="flex h-full flex-col gap-4 rounded-tarjeta border border-border bg-background p-6">
+                    <QuoteIcon aria-hidden="true" className="size-8 text-primary" />
+                    <blockquote className="flex-1 text-lg whitespace-pre-line">{r.texto}</blockquote>
+                    <figcaption>
+                      <span className="font-bold">{r.nombre}</span>
+                      <span className="text-muted-foreground"> · {r.comuna}</span>
+                    </figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {/* Dónde atendemos */}
       <section id="cobertura" aria-labelledby="titulo-cobertura" className="scroll-mt-4">

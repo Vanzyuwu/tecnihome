@@ -212,7 +212,7 @@ Validación: precios enteros mayores a 0 y precio instalado mayor o igual al pre
 
 ### 2.7 Reseñas `/admin/resenas`
 
-Recordatorio fijo arriba: **"Publique solo reseñas que el cliente le autorizó."** Lista con nombre o iniciales, comuna, el comienzo del texto e interruptor **"Visible en la página"**. **+ Agregar reseña** abre un formulario de 3 campos: nombre o iniciales (máx. 40), comuna (máx. 40) y texto (máx. 400).
+Recordatorio fijo arriba: **"Publique solo reseñas que el cliente le autorizó."** (más: nombre o iniciales, nunca dirección ni teléfono). Lista con nombre o iniciales, comuna, el comienzo del texto e interruptor **"Visible en el inicio"**, y menú "⋮ Opciones" con **Editar** y **Borrar** (con confirmación). **+ Agregar reseña** abre un formulario de 3 campos: nombre o iniciales (máx. 40), comuna (máx. 40) y texto (máx. 400).
 
 ### 2.8 Cotizaciones `/admin/cotizaciones`
 
