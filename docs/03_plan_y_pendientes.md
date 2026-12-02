@@ -21,6 +21,7 @@ Este documento sigue el avance de la página de Tecnihome ayudando con sentido: 
 3. Plan de trabajo (30 nov – 4 dic)
 4. Antes de entregarla
 5. Después del lanzamiento
+6. Hoja de ruta por tareas (desde el 03/12)
 
 ## 1. Pendientes del dueño
 
@@ -180,3 +181,44 @@ De lunes a jueves se construye; el viernes queda de colchón por si algo se atra
 - [ ] Respaldos de la base de datos
 - [ ] Acordar quién mantiene la página y si se cobra por eso
 - [ ] Repositorio ordenado en GitHub, con README, para el portafolio
+
+## 6. Hoja de ruta por tareas (desde el 03/12)
+
+Acordada con Felipe después de revisar todo lo construido. Se trabaja **una tarea a la vez**, en este orden; cada tarea termina con su commit y push. **Quién:** 🧑 Felipe · 👴 el dueño · 🤖 Claude.
+
+### Etapa 1 · Publicar
+- [ ] **1.1 Decidir el hosting.** Vercel Pro (uso comercial) u otro. 🧑 decide · 🤖 compara. *Listo cuando:* hay plan elegido.
+- [ ] **1.2 Crear la cuenta y el proyecto en Vercel** con el correo del negocio, conectado al repo de GitHub. 🧑 · 🤖 guía. *Listo cuando:* hay una dirección `*.vercel.app` que carga.
+- [ ] **1.3 Cargar las 5 variables** de `.env.local` en Vercel (las 2 secretas sin `NEXT_PUBLIC_`). 🧑 · 🤖 guía y revisa. *Listo cuando:* productos, panel y clics funcionan en esa dirección.
+- [ ] **1.4 Comprar el dominio** (`.cl` en NIC Chile, a nombre del dueño) y conectarlo a Vercel. 👴🧑 · 🤖 guía. *Listo cuando:* el dominio abre la página con candado (https).
+- [ ] **1.5 Poner la dirección real** en `NEXT_PUBLIC_SITE_URL` y en Supabase (Site URL y Redirect URLs). 🧑 · 🤖 guía. *Listo cuando:* "Olvidé mi contraseña" funciona desde el dominio.
+- [ ] **1.6 Prueba completa en producción:** cotizar, panel, subir foto, ver clic en Cotizaciones. 🧑🤖. *Listo cuando:* todo pasa y se borraron los datos de prueba.
+
+### Etapa 2 · Proteger
+- [ ] **2.1 Anti-pausa y respaldo semanal** con GitHub Actions (toque cada 3 días + `pg_dump` guardado). 🤖 · 🧑 carga los secretos. *Listo cuando:* la acción corrió verde y hay un respaldo descargable.
+- [ ] **2.2 Correo propio (SMTP)** para los avisos de Supabase, con Resend y el dominio. 🧑 · 🤖 guía. *Listo cuando:* el correo de restablecer llega desde el dominio y no a spam.
+- [ ] **2.3 Verificación en dos pasos (MFA)** en el panel: activar y pedir el código al entrar. 🤖 · 👴 la activa en su celular. *Listo cuando:* entrar al panel pide el código.
+- [ ] **2.4 Guardados "todo o nada"**: tamaños, orden de fotos y foto principal en funciones de Postgres con transacción. 🤖. *Listo cuando:* las pruebas de cortar a la mitad no dejan datos a medias.
+
+### Etapa 3 · Completar
+- [ ] **3.1 Datos del dueño:** fotos reales, logo, nombre (sin RUT), carga máxima, tipos de muro y frase de visita técnica. 👴 entrega · 🧑🤖 cargan (casi todo desde el panel). *Listo cuando:* no quedan `TODO(dueño)` ni fotos de Unsplash.
+- [ ] **3.2 Términos y cambios** (incluye revisar el derecho a retracto en ventas a distancia) y **Privacidad**. 👴 confirma con asesoría · 🤖 redacta. *Listo cuando:* las dos páginas están enlazadas en el pie.
+- [ ] **3.3 Perfil de Empresa en Google** con el correo del negocio. 👴🧑 · 🤖 guía. *Listo cuando:* aparece en Google Maps.
+
+### Etapa 4 · Asegurar la calidad
+- [ ] **4.1 CI en GitHub:** lint, TypeScript y build en cada push. 🤖. *Listo cuando:* el check sale verde en GitHub.
+- [ ] **4.2 Pruebas automáticas (Playwright)** de cotizar, entrar al panel y editar un precio. 🤖. *Listo cuando:* corren en el CI.
+- [ ] **4.3 Migraciones con Supabase CLI** (`supabase db push`) en vez de copiar y pegar. 🤖 · 🧑 conecta la CLI. *Listo cuando:* la próxima migración se aplica sola.
+- [ ] **4.4 Lighthouse** de las 5 páginas (meta: 90+ en todo) y **pasada completa con teclado**. 🤖. *Listo cuando:* hay informe y lo encontrado está arreglado.
+- [ ] **4.5 SEO básico:** `sitemap.xml`, `robots.txt` y datos estructurados (negocio local, productos y preguntas; requiere aprobar la excepción a `dangerouslySetInnerHTML` con JSON escapado). 🤖 · 🧑 aprueba. *Listo cuando:* la herramienta de Google no marca errores.
+- [ ] **4.6 Prueba con personas:** el dueño y 1 o 2 personas mayores usan la página y el panel; se anota dónde dudan. 🧑👴. *Listo cuando:* hay lista de ajustes y se aplicaron.
+
+### Etapa 5 · Cuando el negocio lo pida
+- [ ] Feriados de Chile en el horario.
+- [ ] Botón "Actualizar la página" en el panel.
+- [ ] Limpieza mensual de archivos huérfanos en Storage.
+- [ ] Historial de cambios del panel (quién cambió qué y cuándo).
+- [ ] Estadísticas de visitas que respeten la privacidad (Vercel Analytics).
+- [ ] Categorías de productos.
+- [ ] Formulario de contacto alternativo (implica datos personales y política de privacidad).
+- [ ] Acordar quién mantiene la página y si se cobra por eso.
