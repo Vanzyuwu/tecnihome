@@ -1,6 +1,6 @@
 import { cn } from "cn";
 import { Button } from "@/components/ui/button";
-import { linkConMensaje, MENSAJE_GENERAL } from "@/lib/whatsapp";
+import { linkConMensaje, MENSAJE_ASESORIA, MENSAJE_GENERAL } from "@/lib/whatsapp";
 
 type Props = {
   /** Texto visible del botón (siempre con texto, no solo ícono: RNF-03). */
@@ -16,7 +16,7 @@ type Props = {
 /**
  * Botón de WhatsApp, siempre verde #157347 en todos los temas (RNF-09).
  * Es el único elemento verde de la página: verde = cotizar.
- * El registro de clics (RF-13) se agrega el martes.
+ * Cada clic se registra solo (components/RegistroClics.tsx, RF-13).
  */
 export function BotonWhatsApp({
   texto = "Escribir por WhatsApp",
@@ -27,7 +27,13 @@ export function BotonWhatsApp({
 }: Props) {
   return (
     <Button asChild variant="whatsapp" size="lg" className={cn("gap-3", className)}>
-      <a id={id} href={href ?? linkConMensaje(mensaje)} target="_blank" rel="noopener noreferrer">
+      <a
+        id={id}
+        href={href ?? linkConMensaje(mensaje)}
+        data-clic-tipo={mensaje === MENSAJE_ASESORIA ? "asesoria" : undefined}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         <IconoWhatsApp />
         <span>{texto}</span>
         <span className="sr-only">(se abre WhatsApp)</span>

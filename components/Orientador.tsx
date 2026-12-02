@@ -88,7 +88,7 @@ export function Orientador({ productos }: { productos: Producto[] }) {
                 {(paso.tipo === "donde" ? PREGUNTA_DONDE : PREGUNTA_TINA).map((o) => (
                   <li key={o.texto}>
                     {o.ir === "asesoria" ? (
-                      <a href={linkConMensaje(MENSAJE_ASESORIA)} target="_blank" rel="noopener noreferrer" className={opcionEstilo}>
+                      <a href={linkConMensaje(MENSAJE_ASESORIA)} data-clic-tipo="asesoria" target="_blank" rel="noopener noreferrer" className={opcionEstilo}>
                         {o.icono}
                         <span className="flex-1">{o.texto}</span>
                         <span className="text-whatsapp">
@@ -156,7 +156,15 @@ function Resultado({
         ) : (
           <div className="flex flex-col gap-3">
             <Button asChild variant="whatsapp" size="lg" className="w-full justify-between gap-3 py-3 text-left whitespace-normal">
-              <a href={linkCotizacion(producto, null, "instalado", v.precio_instalado)} target="_blank" rel="noopener noreferrer">
+              <a
+                href={linkCotizacion(producto, null, "instalado", v.precio_instalado)}
+                data-clic-tipo="producto"
+                data-clic-producto={producto.id}
+                data-clic-variante={v.id}
+                data-clic-opcion="instalado"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <span className="flex items-center gap-2">
                   <IconoWhatsApp />
                   Cotizar instalado
@@ -166,7 +174,15 @@ function Resultado({
               </a>
             </Button>
             <Button asChild variant="whatsappContorno" size="lg" className="w-full justify-between gap-3 py-3 text-left whitespace-normal">
-              <a href={linkCotizacion(producto, null, "solo", v.precio_solo)} target="_blank" rel="noopener noreferrer">
+              <a
+                href={linkCotizacion(producto, null, "solo", v.precio_solo)}
+                data-clic-tipo="producto"
+                data-clic-producto={producto.id}
+                data-clic-variante={v.id}
+                data-clic-opcion="solo"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <span className="flex items-center gap-2">
                   <IconoWhatsApp />
                   Cotizar solo el producto

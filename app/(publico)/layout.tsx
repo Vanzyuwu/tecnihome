@@ -2,6 +2,7 @@ import { BarraContacto } from "@/components/BarraContacto";
 import { Encabezado } from "@/components/Encabezado";
 import { PiePagina } from "@/components/PiePagina";
 import { Proveedores } from "@/components/Proveedores";
+import { RegistroClics } from "@/components/RegistroClics";
 import { obtenerHorario, obtenerTextos } from "@/lib/contenido";
 import { textoHorario } from "@/lib/horario";
 
@@ -22,6 +23,7 @@ export default async function LayoutPublico({ children }: LayoutProps<"/">) {
         </main>
         <PiePagina respuesta={respuesta} horario={horarioTexto} garantia={textos["garantia.duracion"]} />
         <BarraContacto respuesta={respuesta} horario={horarioTexto} />
+        <RegistroClics />
       </div>
     </Proveedores>
   );

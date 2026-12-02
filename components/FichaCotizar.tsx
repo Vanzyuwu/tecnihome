@@ -12,7 +12,7 @@ import { linkCotizacion, type Opcion } from "@/lib/whatsapp";
 import { IconoWhatsApp } from "./BotonWhatsApp";
 
 type Props = {
-  producto: { nombre: string; slug: string };
+  producto: { id: number; nombre: string; slug: string };
   variantes: Variante[];
   horario: Horario;
 };
@@ -100,7 +100,15 @@ export function FichaCotizar({ producto, variantes, horario }: Props) {
     );
     return link ? (
       <Button asChild variant="whatsapp" size="lg" className={className}>
-        <a href={link} target="_blank" rel="noopener noreferrer">
+        <a
+          href={link}
+          data-clic-tipo="producto"
+          data-clic-producto={producto.id}
+          data-clic-variante={variante?.id}
+          data-clic-opcion={opcion ?? undefined}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           {contenido}
           <span className="sr-only">(se abre WhatsApp)</span>
         </a>
