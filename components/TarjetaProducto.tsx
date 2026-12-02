@@ -1,7 +1,7 @@
 import Link from "next/link";
-import type { Producto } from "@/lib/datos-ejemplo";
+import type { Producto } from "@/lib/productos-tipos";
 import { formatearPrecio } from "@/lib/precios";
-import { IlustracionProducto } from "./Ilustraciones";
+import { ImagenProducto } from "./ImagenProducto";
 
 /**
  * Tarjeta de producto tipo vitrina: nombre arriba, imagen grande y una
@@ -18,8 +18,8 @@ export function TarjetaProducto({ producto }: { producto: Producto }) {
       href={`/productos/${producto.slug}`}
       className="group flex h-full flex-col overflow-hidden rounded-imagen border border-border bg-background transition-[border-color,transform] duration-150 hover:border-primary active:scale-[0.99]"
     >
-      <div data-imagen className="aspect-[16/10] bg-neutro">
-        <IlustracionProducto tipo={producto.ilustracion} />
+      <div data-imagen className="aspect-[16/10] overflow-hidden bg-neutro">
+        <ImagenProducto producto={producto} sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw" />
       </div>
 
       <div className="flex flex-col gap-1 px-5 pt-4 pb-5">

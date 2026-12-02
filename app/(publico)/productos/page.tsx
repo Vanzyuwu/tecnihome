@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import { BannerPagina } from "@/components/BannerPagina";
 import { BotonWhatsApp } from "@/components/BotonWhatsApp";
 import { Catalogo } from "@/components/Catalogo";
-import { FOTO_CATALOGO, PRODUCTOS_EJEMPLO } from "@/lib/datos-ejemplo";
+import { FOTO_CATALOGO } from "@/lib/datos-ejemplo";
+import { obtenerProductos } from "@/lib/productos";
 import { MENSAJE_ASESORIA } from "@/lib/whatsapp";
 
 /**
  * Catálogo `/productos` (RF-02), tipo tienda: banner grande con foto
  * (estilo mentoracare.cl) y debajo buscador + filtros + grilla.
- * Con datos de ejemplo; el martes los productos vienen de Supabase.
+ * Productos desde Supabase (solo los visibles; lo asegura también RLS).
  */
 
 export const metadata: Metadata = {
@@ -17,9 +18,8 @@ export const metadata: Metadata = {
     "Barras de seguridad para baño, barra plegable para tina y rebaje de tina, con precios con IVA incluido. Instalación en la Región Metropolitana y envíos a todo Chile.",
 };
 
-export default function PaginaProductos() {
-  // El martes: solo productos con `activo = true` (lo asegura también la regla RLS).
-  const productos = PRODUCTOS_EJEMPLO;
+export default async function PaginaProductos() {
+  const productos = await obtenerProductos();
 
   return (
     <>

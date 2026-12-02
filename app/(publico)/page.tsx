@@ -9,7 +9,8 @@ import { Orientador } from "@/components/Orientador";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { FOTO_PORTADA, PRODUCTOS_EJEMPLO } from "@/lib/datos-ejemplo";
+import { FOTO_PORTADA } from "@/lib/datos-ejemplo";
+import { obtenerProductos } from "@/lib/productos";
 import { LINK_LLAMAR, MENSAJE_ASESORIA } from "@/lib/whatsapp";
 
 /**
@@ -89,8 +90,11 @@ const PREGUNTAS: { pregunta: string; respuesta: string; link?: { href: string; t
   },
 ];
 
-export default function Inicio() {
-  const productos = PRODUCTOS_EJEMPLO.filter((p) => p.destacado);
+export default async function Inicio() {
+  // Orientador: todos (recomienda por slug). Fila: los marcados "Destacado en el inicio".
+  const todos = await obtenerProductos();
+  const destacados = todos.filter((p) => p.destacado);
+  const productos = destacados.length > 0 ? destacados : todos;
 
   return (
     <>
@@ -147,7 +151,7 @@ export default function Inicio() {
           <TituloSeccion id="titulo-orientador" bajada="Responda 1 o 2 preguntas y le decimos qué le sirve. Sin compromiso.">
             ¿Qué le cuesta más en el baño?
           </TituloSeccion>
-          <Orientador productos={productos} />
+          <Orientador productos={todos} />
         </div>
       </section>
 

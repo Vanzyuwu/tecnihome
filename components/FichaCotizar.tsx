@@ -5,7 +5,7 @@ import { AnimatePresence, m } from "motion/react";
 import { useId, useRef, useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import type { Variante } from "@/lib/datos-ejemplo";
+import type { Variante } from "@/lib/productos-tipos";
 import { estaFueraDeHorario } from "@/lib/horario";
 import { formatearPrecio } from "@/lib/precios";
 import { linkCotizacion, type Opcion } from "@/lib/whatsapp";

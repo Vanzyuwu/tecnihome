@@ -1,11 +1,11 @@
 import { ChevronRightIcon } from "lucide-react";
 import Link from "next/link";
 import { Mensaje } from "@/components/admin/Campo";
+import { EncabezadoPagina, Panel } from "@/components/admin/Estructura";
 import { SECCIONES_PANEL } from "@/components/admin/secciones";
 import { requireAdmin } from "@/lib/auth";
 
-/** Inicio del panel (docs/05 §2.3): resumen y accesos grandes a cada sección. */
-/** Privado y por sesión: se arma en cada visita, sin validar navegación instantánea. */
+/** Inicio del panel (docs/05 §2.3): un resumen corto y el acceso a cada sección. */
 export const instant = false;
 
 export default async function InicioPanel({ searchParams }: PageProps<"/admin">) {
@@ -20,49 +20,53 @@ export default async function InicioPanel({ searchParams }: PageProps<"/admin">)
     supabase.from("productos").select("id", { count: "exact", head: true }).eq("activo", true),
     supabase.from("clics").select("id", { count: "exact", head: true }).gte("creado_en", inicioMes.toISOString()),
   ]);
-
-  const cifra = (n: number | null) => (typeof n === "number" ? n : "—");
+  const cifra = (n: number | null) => (typeof n === "number" ? n.toLocaleString("es-CL") : "—");
 
   return (
-    <div className="flex flex-col gap-8">
-      <h1 className="titulo-1">Hola, bienvenido a su panel</h1>
-      {aviso === "contrasena" && <Mensaje tipo="exito">Contraseña guardada. Desde ahora use la nueva para entrar.</Mensaje>}
+    <>
+      <EncabezadoPagina titulo="Hola, bienvenido a su panel" descripcion="Desde aquí cambia lo que se ve en su página." />
+      {aviso === "contrasena" && (
+        <div className="mb-6">
+          <Mensaje tipo="exito">Contraseña guardada. Desde ahora use la nueva para entrar.</Mensaje>
+        </div>
+      )}
 
-      <div className="grid grid-cols-2 gap-4">
-        <div className="rounded-tarjeta border border-border bg-background p-5">
-          <p className="precio text-h2 text-primary">{cifra(productos.count)}</p>
-          <p>productos a la venta</p>
-        </div>
-        <div className="rounded-tarjeta border border-border bg-background p-5">
-          <p className="precio text-h2 text-primary">{cifra(cotizaciones.count)}</p>
-          <p>cotizaciones este mes</p>
-        </div>
+      <div className="grid gap-6 lg:grid-cols-[1fr_20rem]">
+        <Panel titulo="¿Qué quiere hacer hoy?">
+          <ul className="-mx-2 flex flex-col divide-y divide-border">
+            {SECCIONES_PANEL.map(({ href, texto, detalle, Icono }) => (
+              <li key={href}>
+                <Link href={href} className="group flex min-h-16 items-center gap-4 rounded-boton px-2 py-3 hover:bg-panel">
+                  <span className="flex size-12 shrink-0 items-center justify-center rounded-boton bg-primary/10 text-primary">
+                    <Icono aria-hidden="true" className="size-6" />
+                  </span>
+                  <span className="flex min-w-0 flex-1 flex-col">
+                    <span className="font-bold">{texto}</span>
+                    <span className="text-muted-foreground">{detalle}</span>
+                  </span>
+                  <ChevronRightIcon
+                    aria-hidden="true"
+                    className="size-6 shrink-0 text-primary transition-transform duration-150 group-hover:translate-x-0.5"
+                  />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Panel>
+
+        <Panel titulo="Su página hoy">
+          <dl className="flex flex-col divide-y divide-border">
+            <div className="flex items-baseline justify-between gap-4 pb-4">
+              <dt>Productos a la venta</dt>
+              <dd className="precio text-h2 text-texto">{cifra(productos.count)}</dd>
+            </div>
+            <div className="flex items-baseline justify-between gap-4 pt-4">
+              <dt>Cotizaciones este mes</dt>
+              <dd className="precio text-h2 text-texto">{cifra(cotizaciones.count)}</dd>
+            </div>
+          </dl>
+        </Panel>
       </div>
-
-      <section aria-labelledby="titulo-secciones" className="flex flex-col gap-3">
-        <h2 id="titulo-secciones" className="titulo-3">
-          ¿Qué quiere hacer hoy?
-        </h2>
-        <ul className="flex flex-col gap-3">
-          {SECCIONES_PANEL.map(({ href, texto, detalle, Icono }) => (
-            <li key={href}>
-              <Link
-                href={href}
-                className="flex min-h-20 items-center gap-4 rounded-tarjeta border-2 border-border bg-background px-5 py-4 hover:border-primary active:scale-[0.99]"
-              >
-                <span className="flex size-12 shrink-0 items-center justify-center rounded-boton bg-primary text-white">
-                  <Icono aria-hidden="true" className="size-7" />
-                </span>
-                <span className="flex flex-1 flex-col">
-                  <span className="text-xl font-bold">{texto}</span>
-                  <span>{detalle}</span>
-                </span>
-                <ChevronRightIcon aria-hidden="true" className="size-6 shrink-0 text-primary" />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-    </div>
+    </>
   );
 }

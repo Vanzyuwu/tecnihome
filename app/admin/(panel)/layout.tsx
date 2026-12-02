@@ -1,33 +1,33 @@
 import { ExternalLinkIcon, LogOutIcon } from "lucide-react";
 import type { Metadata } from "next";
 import { Suspense, type ReactNode } from "react";
-import { MenuPanel } from "@/components/admin/MenuPanel";
+import { MenuCelular, MenuLateral } from "@/components/admin/MenuPanel";
 import { Logo } from "@/components/Logo";
 import { Button } from "@/components/ui/button";
+import { Toaster } from "@/components/ui/sonner";
 import { requireAdmin } from "@/lib/auth";
 import { cerrarSesion } from "./acciones";
 
 /**
- * Marco del panel: verifica admin (además de proxy.ts) ANTES de mostrar nada,
- * con encabezado ("Ver mi página" y "Cerrar sesión" siempre visibles) y menú.
+ * Marco del panel: verifica admin (además de proxy.ts) ANTES de mostrar nada.
+ * Barra superior blanca con "Ver mi página" y "Cerrar sesión" siempre a mano;
+ * menú lateral en computador y cajón en celular; contenido sobre fondo neutro.
  */
 export const metadata: Metadata = {
   title: "Panel | Tecnihome ayudando con sentido",
   robots: { index: false, follow: false },
 };
 
-/**
- * El panel es privado y depende de cada sesión: no se prefetchea ni se
- * valida como navegación instantánea (docs de Next: route segment "instant").
- */
+/** El panel es privado y depende de cada sesión: no se valida como navegación instantánea. */
 export const instant = false;
 
 export default function LayoutPanel({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-dvh flex-col bg-secondary/60">
-      <Suspense fallback={<p className="contenedor py-10 text-xl">Cargando el panel…</p>}>
+    <div className="flex min-h-dvh flex-col bg-panel">
+      <Suspense fallback={<p className="px-4 py-10 text-xl sm:px-8">Cargando el panel…</p>}>
         <PanelVerificado>{children}</PanelVerificado>
       </Suspense>
+      <Toaster />
     </div>
   );
 }
@@ -37,31 +37,41 @@ async function PanelVerificado({ children }: { children: ReactNode }) {
 
   return (
     <>
-      <header className="border-b border-border bg-background">
-        <div className="contenedor flex flex-wrap items-center justify-between gap-3 py-3">
-          <Logo />
-          <div className="flex flex-wrap items-center gap-2">
-            <Button asChild variant="link" className="px-2">
+      <header className="sticky top-0 z-30 border-b border-border bg-background">
+        <div className="flex items-center justify-between gap-3 px-4 py-3 sm:px-6">
+          <div className="flex items-center gap-3">
+            <MenuCelular />
+            <Logo />
+          </div>
+          <div className="flex items-center gap-1 sm:gap-2">
+            <Button asChild variant="fantasma" className="px-3">
               <a href="/" target="_blank" rel="noopener noreferrer">
-                Ver mi página
-                <ExternalLinkIcon aria-hidden="true" className="size-5" />
+                <ExternalLinkIcon aria-hidden="true" />
+                <span className="hidden sm:inline">Ver mi página</span>
+                <span className="sr-only sm:hidden">Ver mi página</span>
                 <span className="sr-only">(se abre en otra pestaña)</span>
               </a>
             </Button>
             <form action={cerrarSesion}>
-              <Button type="submit" variant="contorno">
+              <Button type="submit" variant="suave" className="px-3 sm:px-4">
                 <LogOutIcon aria-hidden="true" />
-                Cerrar sesión
+                <span className="hidden sm:inline">Cerrar sesión</span>
+                <span className="sr-only sm:hidden">Cerrar sesión</span>
               </Button>
             </form>
           </div>
         </div>
       </header>
-      <div className="contenedor grid flex-1 gap-6 py-6 lg:grid-cols-[16rem_1fr] lg:gap-10 lg:py-10">
-        <div className="lg:sticky lg:top-6 lg:self-start">
-          <MenuPanel />
-        </div>
-        <main id="contenido">{children}</main>
+
+      <div className="flex flex-1">
+        <aside className="hidden w-72 shrink-0 border-r border-border bg-background lg:block">
+          <div className="sticky top-[4.5rem] p-4">
+            <MenuLateral />
+          </div>
+        </aside>
+        <main id="contenido" className="min-w-0 flex-1 px-4 py-6 sm:px-8 lg:py-10">
+          <div className="mx-auto w-full max-w-6xl">{children}</div>
+        </main>
       </div>
     </>
   );

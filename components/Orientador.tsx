@@ -5,11 +5,11 @@ import { AnimatePresence, m } from "motion/react";
 import Link from "next/link";
 import { useRef, useState, type ReactNode, type RefObject } from "react";
 import { Button } from "@/components/ui/button";
-import type { Producto } from "@/lib/datos-ejemplo";
+import type { Producto } from "@/lib/productos-tipos";
 import { formatearPrecio } from "@/lib/precios";
 import { linkConMensaje, linkCotizacion, MENSAJE_ASESORIA } from "@/lib/whatsapp";
 import { IconoWhatsApp } from "./BotonWhatsApp";
-import { IlustracionProducto } from "./Ilustraciones";
+import { ImagenProducto } from "./ImagenProducto";
 
 /**
  * Orientador (idea tomada de mentoracare.cl): una pregunta por pantalla,
@@ -137,7 +137,7 @@ function Resultado({
   return (
     <div className="grid gap-6 md:grid-cols-[2fr_3fr] md:items-center">
       <div className="aspect-[16/10] overflow-hidden rounded-tarjeta bg-neutro">
-        <IlustracionProducto tipo={producto.ilustracion} />
+        <ImagenProducto producto={producto} sizes="(min-width: 768px) 40vw, 100vw" />
       </div>
       <div className="flex flex-col gap-4">
         <div className="flex flex-col gap-1">

@@ -3,7 +3,7 @@
 import { SearchIcon, SlidersHorizontalIcon, XIcon } from "lucide-react";
 import { useId, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { ZONAS, type Producto, type Zona } from "@/lib/datos-ejemplo";
+import { ZONAS, type Producto, type Zona } from "@/lib/productos-tipos";
 import { linkConMensaje, MENSAJE_ASESORIA } from "@/lib/whatsapp";
 import { IconoWhatsApp } from "./BotonWhatsApp";
 import { TarjetaProducto } from "./TarjetaProducto";
@@ -21,10 +21,15 @@ const desde = (p: Producto, campo: "precio_solo" | "precio_instalado") => Math.m
 /** Quita tildes y mayúsculas para que "baño" y "bano" encuentren lo mismo. */
 const normalizar = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
+type FiltroZona = Zona | "Otro";
+const NOMBRE_ZONA: Record<FiltroZona, string> = { WC: "En el WC", Ducha: "En la ducha", Tina: "En la tina", Otro: "Otros lugares" };
+
 export function Catalogo({ productos }: { productos: Producto[] }) {
   const id = useId();
   const [busqueda, setBusqueda] = useState("");
-  const [zonas, setZonas] = useState<Zona[]>([]);
+  const [zonas, setZonas] = useState<FiltroZona[]>([]);
+  // "Otros lugares" solo aparece si algún producto tiene un lugar escrito por el dueño.
+  const opcionesZona: FiltroZona[] = productos.some((p) => p.zonaOtra) ? [...ZONAS, "Otro"] : ZONAS;
   const [soloDisponibles, setSoloDisponibles] = useState(false);
   const [orden, setOrden] = useState<Orden>("menor");
   const [filtrosAbiertos, setFiltrosAbiertos] = useState(false);
@@ -33,8 +38,8 @@ export function Catalogo({ productos }: { productos: Producto[] }) {
     const q = normalizar(busqueda.trim());
     const lista = productos.filter((p) => {
       if (soloDisponibles && p.agotado) return false;
-      if (zonas.length > 0 && !p.zonas.some((z) => zonas.includes(z))) return false;
-      if (q && !normalizar(`${p.nombre} ${p.descripcion} ${p.idealPara.join(" ")}`).includes(q)) return false;
+      if (zonas.length > 0 && !zonas.some((z) => (z === "Otro" ? Boolean(p.zonaOtra) : p.zonas.includes(z)))) return false;
+      if (q && !normalizar(`${p.nombre} ${p.descripcion} ${p.idealPara.join(" ")} ${p.zonaOtra ?? ""}`).includes(q)) return false;
       return true;
     });
     return lista.sort((a, b) =>
@@ -54,7 +59,7 @@ export function Catalogo({ productos }: { productos: Producto[] }) {
     setSoloDisponibles(false);
   }
 
-  function alternarZona(z: Zona) {
+  function alternarZona(z: FiltroZona) {
     setZonas((actual) => (actual.includes(z) ? actual.filter((x) => x !== z) : [...actual, z]));
   }
 
@@ -105,10 +110,10 @@ export function Catalogo({ productos }: { productos: Producto[] }) {
         >
           <fieldset className="flex flex-col gap-1">
             <legend className="mb-2 font-bold">¿Dónde lo necesita?</legend>
-            {ZONAS.map((z) => (
+            {opcionesZona.map((z) => (
               <label key={z} className={etiquetaCasilla}>
                 <input type="checkbox" checked={zonas.includes(z)} onChange={() => alternarZona(z)} className={casilla} />
-                {z === "WC" ? "En el WC" : z === "Ducha" ? "En la ducha" : "En la tina"}
+                {NOMBRE_ZONA[z]}
               </label>
             ))}
           </fieldset>

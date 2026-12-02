@@ -21,10 +21,17 @@ const buttonVariants = cva(
         contorno: "border-2 border-primary bg-background text-primary hover:bg-secondary",
         claro: "border-2 border-white/70 bg-transparent text-white hover:bg-white/10",
         link: "text-primary underline underline-offset-4 hover:decoration-2",
+        // Panel: acciones secundarias sin borde (menú, volver, cerrar).
+        fantasma: "text-texto hover:bg-secondary",
+        // Panel: acción secundaria con borde gris (no compite con la principal).
+        suave: "border-2 border-border bg-background text-texto hover:border-primary hover:text-primary",
+        // Panel: borrar. Rojo con texto blanco (5,6:1).
+        peligro: "bg-destructive text-white hover:bg-destructive/90",
       },
       size: {
         default: "min-h-12 px-5",
         lg: "min-h-14 px-6",
+        icono: "size-12",
       },
     },
     defaultVariants: {

@@ -1,69 +1,76 @@
 "use client";
 
-import { ChevronDownIcon } from "lucide-react";
+import { MenuIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { INICIO_PANEL, SECCIONES_PANEL } from "./secciones";
 
 const TODAS = [INICIO_PANEL, ...SECCIONES_PANEL];
 
-/**
- * Menú del panel. Computador: lista fija a la izquierda.
- * Celular: botón "Menú del panel" que se abre al tocar (una barra abajo
- * con 5 secciones no cabe con texto de 18 px).
- */
-export function MenuPanel() {
+function useActual() {
   const ruta = usePathname();
-  const [abierto, setAbierto] = useState(false);
-  const actual = (href: string) => (href === "/admin" ? ruta === "/admin" : ruta.startsWith(href));
-  const nombreActual = TODAS.find((s) => actual(s.href))?.texto ?? "Panel";
+  return (href: string) => (href === "/admin" ? ruta === "/admin" : ruta.startsWith(href));
+}
 
-  const lista = (alElegir?: () => void) => (
+/** Lista de secciones: ícono + texto; la actual, con fondo azul y texto blanco. */
+function ListaSecciones({ alElegir }: { alElegir?: () => void }) {
+  const actual = useActual();
+  return (
     <ul className="flex flex-col gap-1">
-      {TODAS.map(({ href, texto, Icono }) => (
-        <li key={href}>
-          <Link
-            href={href}
-            onClick={alElegir}
-            aria-current={actual(href) ? "page" : undefined}
-            className={`flex min-h-12 items-center gap-3 rounded-boton px-3 text-lg ${
-              actual(href) ? "bg-primary font-bold text-white" : "hover:bg-secondary"
-            }`}
-          >
-            <Icono aria-hidden="true" className="size-6 shrink-0" />
-            {texto}
-          </Link>
-        </li>
-      ))}
+      {TODAS.map(({ href, texto, Icono }) => {
+        const activa = actual(href);
+        return (
+          <li key={href}>
+            <Link
+              href={href}
+              onClick={alElegir}
+              aria-current={activa ? "page" : undefined}
+              className={`flex min-h-12 items-center gap-3 rounded-boton px-3 transition-colors duration-150 ${
+                activa ? "bg-primary font-bold text-white" : "text-texto hover:bg-panel"
+              }`}
+            >
+              <Icono aria-hidden="true" className={`size-6 shrink-0 ${activa ? "" : "text-primary"}`} />
+              {texto}
+            </Link>
+          </li>
+        );
+      })}
     </ul>
   );
+}
 
+/** Menú lateral fijo (computador, 1024 px o más). */
+export function MenuLateral() {
   return (
     <nav aria-label="Menú del panel">
-      {/* Computador */}
-      <div className="hidden lg:block">{lista()}</div>
-
-      {/* Celular */}
-      <div className="lg:hidden">
-        <button
-          type="button"
-          aria-expanded={abierto}
-          aria-controls="menu-panel"
-          onClick={() => setAbierto((a) => !a)}
-          className="flex min-h-14 w-full items-center justify-between gap-3 rounded-boton border-2 border-border bg-background px-4 text-lg"
-        >
-          <span>
-            <span className="font-bold">Menú del panel:</span> {nombreActual}
-          </span>
-          <ChevronDownIcon aria-hidden="true" className={`size-6 shrink-0 transition-transform duration-150 ${abierto ? "rotate-180" : ""}`} />
-        </button>
-        {abierto && (
-          <div id="menu-panel" className="mt-2 rounded-boton border border-border bg-background p-2">
-            {lista(() => setAbierto(false))}
-          </div>
-        )}
-      </div>
+      <ListaSecciones />
     </nav>
+  );
+}
+
+/** Botón "Menú" que abre el menú como cajón lateral (celular y tablet). */
+export function MenuCelular() {
+  const [abierto, setAbierto] = useState(false);
+  return (
+    <Sheet open={abierto} onOpenChange={setAbierto}>
+      <SheetTrigger asChild>
+        <Button variant="suave" className="px-3 lg:hidden">
+          <MenuIcon aria-hidden="true" />
+          Menú
+        </Button>
+      </SheetTrigger>
+      <SheetContent side="left" className="w-[min(20rem,85vw)] gap-0 bg-background p-0">
+        <SheetHeader className="border-b border-border px-5 py-4">
+          <SheetTitle className="text-xl font-bold text-texto">Menú del panel</SheetTitle>
+          <SheetDescription className="sr-only">Elija la sección del panel que quiere abrir.</SheetDescription>
+        </SheetHeader>
+        <nav aria-label="Menú del panel" className="p-3">
+          <ListaSecciones alElegir={() => setAbierto(false)} />
+        </nav>
+      </SheetContent>
+    </Sheet>
   );
 }

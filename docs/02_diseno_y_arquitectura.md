@@ -188,7 +188,7 @@ Todas las tablas se crean el martes, en migraciones SQL dentro de `supabase/migr
 | --- | --- | --- | --- |
 | `admins` | `user_id` (referencia a `auth.users`) | Solo admin | Nadie desde la app (se carga a mano) |
 | `categorias` | `id`, `nombre`, `orden` | Público | Solo admin |
-| `productos` | `id`, `slug`, `nombre`, `descripcion`, `material`, `medidas`, `categoria_id`, `zonas` (lista: `WC`, `Ducha`, `Tina`; filtro del catálogo), `manual_pdf` (ruta en el bucket `manuales`, nullable; RF-28/RF-29), `agotado`, `destacado`, `activo`, `creado_en` | Público (solo `activo = true`) | Solo admin |
+| `productos` | `id`, `slug`, `nombre`, `descripcion`, `material`, `medidas`, `categoria_id`, `zonas` (lista: `WC`, `Ducha`, `Tina`; filtro del catálogo), `zona_otra` ("Otro lugar" en texto libre, 2 a 40 letras, nullable), `ideal_para` (lista de textos, máx. 6), `ilustracion` (dibujo provisorio mientras no haya foto: `barra`, `plegable`, `rebaje` o vacío), `manual_pdf` (ruta en el bucket `manuales`, nullable; RF-28/RF-29), `agotado`, `destacado`, `activo`, `creado_en`, `actualizado_en` | Público (solo `activo = true`) | Solo admin |
 | `variantes` | `id`, `producto_id`, `nombre` (ej. "60 cm"), `descripcion`, `precio_solo`, `precio_instalado`, `carga_maxima_kg` (opcional: dato del fabricante; la ficha lo muestra solo si existe, nunca una cifra general), `orden`, `activo` | Público (solo activas) | Solo admin |
 | `clics` | `id`, `producto_id` (nullable para asesoría/flotante), `variante_id` (nullable), `tipo` (`producto`, `asesoria`, `general`), `opcion` (`solo`, `instalado`, nullable), `creado_en` | Solo admin | Solo vía función `registrar_clic` |
 | `limite_clics` | `hash`, `cantidad`, `creado_en` | Nadie desde la app | Solo vía función `registrar_clic` |
@@ -210,7 +210,7 @@ Todas las tablas se crean el martes, en migraciones SQL dentro de `supabase/migr
 
 **Storage:** bucket `fotos` (solo `image/jpeg`, `image/png`, `image/webp`, hasta 5 MB) y bucket `manuales` (solo `application/pdf`, hasta 10 MB). Ambos con lectura pública y escritura solo admin.
 
-**Datos de muestra:** mientras no lleguen los datos reales, se cargan los 3 productos con sus variantes; las imágenes son ilustraciones provisorias hasta tener las fotos reales del dueño.
+**Datos de muestra:** la migración `20261202000000_productos_ficha_y_semilla.sql` carga los 3 productos del lanzamiento con sus variantes; se muestran con su dibujo provisorio hasta que el dueño suba las fotos desde el panel. La página pública lee los productos con `"use cache"` + `cacheTag("productos")` y el panel la renueva con `updateTag` al guardar (RNF-32).
 
 Precios en pesos chilenos, enteros, con IVA incluido. Los clics no guardan IP ni datos del visitante; solo el hash temporal de `limite_clics`.
 

@@ -2,7 +2,7 @@
 
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { Producto } from "@/lib/datos-ejemplo";
+import type { Producto } from "@/lib/productos-tipos";
 import { TarjetaProducto } from "./TarjetaProducto";
 
 /**

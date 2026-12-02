@@ -2,29 +2,31 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FichaCotizar } from "@/components/FichaCotizar";
-import { ChevronLeftIcon, ShieldCheckIcon } from "lucide-react";
+import { ChevronLeftIcon, FileTextIcon, ShieldCheckIcon } from "lucide-react";
 import { TituloSeccion } from "@/components/TituloSeccion";
-import { IlustracionProducto } from "@/components/Ilustraciones";
+import { GaleriaProducto } from "@/components/GaleriaProducto";
 import { TarjetaProducto } from "@/components/TarjetaProducto";
-import { buscarProducto, PRODUCTOS_EJEMPLO } from "@/lib/datos-ejemplo";
+import { buscarProducto, obtenerProductos } from "@/lib/productos";
 
 /**
- * Ficha de producto SIMPLE (RF-03, RF-04, RF-05, RF-26), con datos de ejemplo.
- * El martes se conecta a Supabase y suma galería de varias fotos y manual PDF.
+ * Ficha de producto (RF-03, RF-04, RF-05, RF-26): galería de fotos, tamaños
+ * y precios, detalles, manual PDF y garantía. Datos desde Supabase.
  */
 
-// Todas las fichas se generan por adelantado (generateStaticParams), así que
-// leer el slug no demora la navegación. `instant = false` solo apaga el aviso
-// de desarrollo de Next 16; el martes se revisa con Suspense al leer Supabase.
+// Las fichas se generan por adelantado (generateStaticParams) y se renuevan
+// cuando el panel guarda (updateTag). `instant = false` apaga el aviso de
+// desarrollo de Next por leer el slug de la URL.
 export const instant = false;
 
-export function generateStaticParams() {
-  return PRODUCTOS_EJEMPLO.map((p) => ({ slug: p.slug }));
+export async function generateStaticParams() {
+  const productos = await obtenerProductos();
+  // Next exige al menos una ficha al compilar; con la base vacía, una que da 404.
+  return productos.length > 0 ? productos.map((p) => ({ slug: p.slug })) : [{ slug: "sin-productos" }];
 }
 
 export async function generateMetadata({ params }: PageProps<"/productos/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const producto = buscarProducto(slug);
+  const producto = await buscarProducto(slug);
   if (!producto) return {};
   return {
     title: `${producto.nombre} | Tecnihome ayudando con sentido`,
@@ -34,16 +36,23 @@ export async function generateMetadata({ params }: PageProps<"/productos/[slug]"
 
 export default async function FichaProducto({ params }: PageProps<"/productos/[slug]">) {
   const { slug } = await params;
-  const producto = buscarProducto(slug);
+  const producto = await buscarProducto(slug);
   if (!producto) notFound();
 
-  const otros = PRODUCTOS_EJEMPLO.filter((p) => p.slug !== producto.slug);
+  const otros = (await obtenerProductos()).filter((p) => p.slug !== producto.slug).slice(0, 4);
   const cargas = producto.variantes
     .filter((v) => v.carga_maxima_kg)
     .map((v) => (producto.variantes.length > 1 ? `${v.nombre}: ${v.carga_maxima_kg} kg` : `${v.carga_maxima_kg} kg`));
   const detalles = [
     producto.material && { termino: "Material", valor: producto.material },
     producto.medidas && { termino: "Medidas", valor: producto.medidas },
+    (producto.zonas.length > 0 || producto.zonaOtra) && {
+      termino: "Se usa en",
+      valor: [...producto.zonas.map((z) => (z === "WC" ? "WC" : z.toLowerCase())), producto.zonaOtra?.toLowerCase()]
+        .filter(Boolean)
+        .join(", ")
+        .replace(/^./, (c) => c.toUpperCase()),
+    },
     // Carga máxima: solo si el fabricante la informa, nunca una cifra general.
     cargas.length > 0 && { termino: "Carga máxima según el fabricante", valor: cargas.join(" · ") },
   ].filter(Boolean) as { termino: string; valor: string }[];
@@ -62,17 +71,19 @@ export default async function FichaProducto({ params }: PageProps<"/productos/[s
 
       {/* Celular: foto, nombre, elegir. Computador: foto a la izquierda y todo lo demás a la derecha. */}
       <div className="contenedor grid gap-x-14 gap-y-6 pt-2 pb-14 lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
-        <div className="aspect-[4/3] overflow-hidden rounded-imagen bg-neutro lg:sticky lg:top-6 lg:row-span-2 lg:self-start">
-          <IlustracionProducto tipo={producto.ilustracion} />
+        <div className="lg:sticky lg:top-6 lg:row-span-2 lg:self-start">
+          <GaleriaProducto producto={producto} />
         </div>
 
         <div className="flex flex-col gap-3">
           <h1 className="titulo-1">{producto.nombre}</h1>
           <p className="text-xl">{producto.descripcion}</p>
-          <p>
-            <span className="font-bold">Ideal para: </span>
-            {mayusculaInicial(producto.idealPara.join(", "))}.
-          </p>
+          {producto.idealPara.length > 0 && (
+            <p>
+              <span className="font-bold">Ideal para: </span>
+              {mayusculaInicial(producto.idealPara.join(", "))}.
+            </p>
+          )}
         </div>
 
         {/* Elegir y cotizar */}
@@ -98,6 +109,19 @@ export default async function FichaProducto({ params }: PageProps<"/productos/[s
                 ))}
               </dl>
             </section>
+          )}
+
+          {producto.manualUrl && (
+            <a
+              href={producto.manualUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-12 items-center gap-2 self-start font-bold text-primary underline underline-offset-4"
+            >
+              <FileTextIcon aria-hidden="true" className="size-6" />
+              Ver manual de instalación (PDF)
+              <span className="sr-only">(se abre en otra pestaña)</span>
+            </a>
           )}
 
           <section aria-labelledby="titulo-garantia" className="flex gap-4 rounded-tarjeta bg-secondary p-5">

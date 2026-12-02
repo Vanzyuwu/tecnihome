@@ -54,7 +54,7 @@ export function Campo({
 /** Mensaje de estado del panel (éxito, error o información), anunciado a lectores de pantalla. */
 export function Mensaje({ tipo, children }: { tipo: "exito" | "error" | "info"; children: ReactNode }) {
   const estilos = {
-    exito: "border-whatsapp bg-whatsapp/10",
+    exito: "border-primary bg-primary/5", // el verde queda solo para WhatsApp
     error: "border-destructive bg-destructive/10",
     info: "border-primary bg-secondary",
   }[tipo];

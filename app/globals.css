@@ -29,6 +29,9 @@
   /* Fondo neutro de las ilustraciones (no cambia con el tema) */
   --color-neutro: #eef1f5;
 
+  /* Panel del dueño: fondo de trabajo frío y neutro, con paneles blancos encima */
+  --color-panel: #f2f4f7;
+
   /* Tipografía: Atkinson Hyperlegible para todo (se carga en app/layout.tsx).
      Precios: Figtree, porque Atkinson dibuja siempre el cero tachado. */
   --font-sans: var(--font-atkinson), system-ui, sans-serif;

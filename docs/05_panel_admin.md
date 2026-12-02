@@ -12,7 +12,8 @@ Este documento muestra cómo se ve y cómo se usa el panel del dueño, pantalla 
 
 - **Mismas reglas que la página pública:** texto de 18 px o más, botones de 48 px o más, contraste de 4,5:1, trato de usted, Atkinson Hyperlegible y los componentes de `components/ui`.
 - **Una tarea por pantalla.** Nada de tablas anchas: en celular todo se ve como lista.
-- **Menú con 5 secciones:** Productos · Textos · Reseñas · Cotizaciones · Apariencia (más "Inicio del panel"). En computador va fijo a la izquierda; en celular, un botón **"Menú del panel: [sección actual]"** que se abre al tocar. (Se descartó una barra abajo: 5 secciones con texto de 18 px no caben en 360 px.)
+- **Menú con 5 secciones:** Productos · Textos · Reseñas · Cotizaciones · Apariencia (más "Inicio del panel"). En computador va fijo a la izquierda (la sección actual en azul con texto blanco); en celular, un botón **"Menú"** en la barra superior que abre el menú como cajón lateral. (Se descartó una barra abajo: 5 secciones con texto de 18 px no caben en 360 px.)
+- **Estilo (02/12, pedido de Felipe: "se ve antiguo"):** componentes de shadcn/ui adaptados (18 px, 48 px): paneles blancos sobre fondo neutro frío, interruptores, casillas tipo ficha, menú "⋮ Opciones", diálogos de confirmación y avisos flotantes (sonner). Nada de links subrayados como menú.
 - **"Cerrar sesión" siempre visible** arriba a la derecha.
 - **Después de cada acción, un aviso en palabras** que se queda unos segundos y se anuncia a lectores de pantalla: "Producto guardado. Ya se ve en la página."
 - **Errores sin códigos técnicos:** "No pudimos guardar. Revise su conexión e intente de nuevo." Cada campo con error dice qué corregir ("Escriba un precio mayor a 0").
@@ -112,11 +113,15 @@ Los interruptores siempre llevan su texto y se guardan al tocarlos, con aviso "G
 
 ### 2.5 Editar producto `/admin/productos/[id]`
 
-Una sola página con bloques y un índice arriba ("Datos · Fotos · Tamaños y precios · Manual · Borrar"). Botón **Guardar cambios** fijo abajo, para los bloques de texto (las fotos se guardan solas al subirlas).
+Editor en dos columnas, como los editores de tiendas en línea. **Principal:** Información, ¿Dónde se usa? y Tamaños y precios. **Lateral:** Estado (interruptores), Fotos, Manual y Dibujo provisorio. En celular, todo en una columna. Una **barra de guardar** fija abajo aparece cuando hay cambios ("Descartar" y "Guardar cambios"). Las fotos y el manual de un producto ya creado se guardan solos al subirlos.
 
-**Bloque 1, Datos:** Nombre (máx. 80) · Descripción (máx. 300, con contador "120 de 300") · Material · Medidas · Categoría · ¿Dónde se usa? (WC / Ducha / Tina) · Agotado · Destacado en el inicio · Visible en la página.
+**Agregar producto** (`/admin/productos/nuevo`): el mismo editor, **incluidas fotos y manual**: quedan en espera y se suben al tocar "Crear producto"; luego lleva a la edición. Nace **oculto**: un producto solo puede estar "Visible en la página" si tiene foto principal o un dibujo provisorio (lo valida el servidor).
 
-**Bloque 2, Fotos** (la parte más importante; ver §3).
+**Bloque 1, Datos:** Nombre (máx. 80) · Descripción (máx. 300, con contador "120 de 300") · Material · Medidas · Ideal para (separado por comas, máx. 6) · ¿Dónde se usa? (WC / Ducha / Tina / **Otro lugar**, que abre un cuadro para escribirlo, máx. 40) · Dibujo provisorio (mientras no haya foto) · Agotado · Destacado en el inicio · Visible en la página.
+
+*Categoría:* por ahora no se muestra (no hay categorías definidas y el catálogo filtra por "¿Dónde se usa?"). Se agrega si el dueño lo pide.
+
+**Bloque 2, Fotos** (la parte más importante; ver §3). Máximo 1 principal + 8 adicionales.
 
 **Bloque 3, Tamaños y precios (variantes):**
 
@@ -256,7 +261,7 @@ Cada espacio tiene **nombre, dónde aparece y una vista previa con el recorte re
 
 **Al elegir una foto, antes de subirla:**
 1. **Tipo:** si no es JPG, PNG o WebP: "Este archivo no es una foto que podamos usar. Elija una foto JPG, PNG o WebP."
-2. **Tamaño:** si pesa más de 5 MB o mide más de 2000 px de lado, se achica en el navegador (sin instalar nada) y se convierte a WebP: "Achicamos su foto para que cargue rápido. Se ve igual."
+2. **Tamaño:** **toda** foto se redibuja en el navegador a WebP de 2000 px de lado como máximo (sin instalar nada). Si era más grande o pesaba más de 5 MB se avisa: "Achicamos su foto para que cargue rápido. Se ve igual." Redibujarla además borra los datos ocultos de la cámara, como la ubicación GPS de la casa del cliente.
 3. **Proporción:** si no es la esperada (4:3 para productos; 3:2 para el inicio y los banners), se muestra la foto con el área que se va a ver marcada: "Su foto es más alta que el espacio. Se verá la parte marcada; lo de afuera se recorta." Opciones: **Usar así** o **Elegir otra foto**.
 4. **Descripción obligatoria:** no deja guardar sin ella (máx. 150 letras), con un ejemplo a la vista.
 5. **Subiendo:** barra de progreso con texto ("Subiendo foto… 60 %").
