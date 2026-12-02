@@ -7,6 +7,9 @@ import { FormularioCorreo, FormularioNueva } from "./Formularios";
  * Paso 1: pedir el link por correo. Paso 2 (al volver del correo, ya con
  * sesión de recuperación): escribir la contraseña nueva.
  */
+/** Lee el aviso de la URL en cada visita; no se valida como navegación instantánea. */
+export const instant = false;
+
 export default async function PaginaRestablecer({ searchParams }: PageProps<"/admin/restablecer-contrasena">) {
   const { paso, error } = await searchParams;
 

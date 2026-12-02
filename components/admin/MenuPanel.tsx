@@ -1,20 +1,12 @@
 "use client";
 
-import { BarChart3Icon, ChevronDownIcon, HouseIcon, PackageIcon, PaletteIcon, StarIcon, TypeIcon } from "lucide-react";
+import { ChevronDownIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { INICIO_PANEL, SECCIONES_PANEL } from "./secciones";
 
-/** Secciones del panel (docs/05 §1). Íconos siempre con texto. */
-export const SECCIONES_PANEL = [
-  { href: "/admin/productos", texto: "Productos", detalle: "Precios, fotos y manuales", Icono: PackageIcon },
-  { href: "/admin/textos", texto: "Textos de la página", detalle: "Títulos, preguntas y horario", Icono: TypeIcon },
-  { href: "/admin/resenas", texto: "Reseñas", detalle: "Opiniones de sus clientes", Icono: StarIcon },
-  { href: "/admin/cotizaciones", texto: "Cotizaciones", detalle: "Cuántas consultas por WhatsApp", Icono: BarChart3Icon },
-  { href: "/admin/apariencia", texto: "Apariencia", detalle: "Colores y fotos de la página", Icono: PaletteIcon },
-];
-
-const TODAS = [{ href: "/admin", texto: "Inicio del panel", Icono: HouseIcon }, ...SECCIONES_PANEL];
+const TODAS = [INICIO_PANEL, ...SECCIONES_PANEL];
 
 /**
  * Menú del panel. Computador: lista fija a la izquierda.

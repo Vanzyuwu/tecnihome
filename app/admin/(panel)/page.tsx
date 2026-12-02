@@ -1,10 +1,13 @@
 import { ChevronRightIcon } from "lucide-react";
 import Link from "next/link";
 import { Mensaje } from "@/components/admin/Campo";
-import { SECCIONES_PANEL } from "@/components/admin/MenuPanel";
+import { SECCIONES_PANEL } from "@/components/admin/secciones";
 import { requireAdmin } from "@/lib/auth";
 
 /** Inicio del panel (docs/05 §2.3): resumen y accesos grandes a cada sección. */
+/** Privado y por sesión: se arma en cada visita, sin validar navegación instantánea. */
+export const instant = false;
+
 export default async function InicioPanel({ searchParams }: PageProps<"/admin">) {
   const { supabase } = await requireAdmin();
   const { aviso } = await searchParams;

@@ -8,6 +8,9 @@ const AVISOS: Record<string, { tipo: "exito" | "error" | "info"; texto: string }
   salio: { tipo: "exito", texto: "Cerró sesión. Hasta pronto." },
 };
 
+/** Lee el aviso de la URL en cada visita; no se valida como navegación instantánea. */
+export const instant = false;
+
 export default async function PaginaLogin({ searchParams }: PageProps<"/admin/login">) {
   const parametros = await searchParams;
   const clave = (parametros.error ?? parametros.aviso) as string | undefined;

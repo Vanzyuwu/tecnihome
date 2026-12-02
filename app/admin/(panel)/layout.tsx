@@ -16,6 +16,12 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+/**
+ * El panel es privado y depende de cada sesión: no se prefetchea ni se
+ * valida como navegación instantánea (docs de Next: route segment "instant").
+ */
+export const instant = false;
+
 export default function LayoutPanel({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-dvh flex-col bg-secondary/60">

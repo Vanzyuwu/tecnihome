@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { Mensaje } from "@/components/admin/Campo";
-import { SECCIONES_PANEL } from "@/components/admin/MenuPanel";
+import { SECCIONES_PANEL } from "@/components/admin/secciones";
 import { requireAdmin } from "@/lib/auth";
 
 /**
@@ -8,6 +8,9 @@ import { requireAdmin } from "@/lib/auth";
  * partes siguientes (productos, textos, reseñas, cotizaciones, apariencia).
  * Cuando cada una exista con su propia carpeta, esa ruta tiene prioridad.
  */
+/** Privado y por sesión: se arma en cada visita, sin validar navegación instantánea. */
+export const instant = false;
+
 export default async function SeccionEnConstruccion({ params }: PageProps<"/admin/[seccion]">) {
   await requireAdmin();
   const { seccion } = await params;
