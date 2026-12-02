@@ -86,7 +86,10 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-:root {
+/* También en cada [data-tema]: así el tema puede ir en un contenedor (la
+   parte pública o una vista previa del panel) y no solo en <html>. */
+:root,
+[data-tema] {
   --background: var(--color-fondo);
   --foreground: var(--color-texto);
   --card: var(--color-fondo);
@@ -166,6 +169,12 @@
 }
 
 /* Temas que elige el dueño (RF-25). Agregar un tema = sumar un bloque. */
+[data-tema="calido"] {
+  --color-seccion: #fff8e6;
+  --color-titulo: #1e5aa8;
+  --color-etiqueta: #ffd84d;
+}
+
 [data-tema="calma"] {
   --color-seccion: #eaf2fb;
   --color-titulo: #1e5aa8;

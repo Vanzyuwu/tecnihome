@@ -125,7 +125,7 @@ De lunes a jueves se construye; el viernes queda de colchón por si algo se atra
 - [ ] Página de inicio: conectarla a Supabase (la versión con datos de ejemplo se hizo el lunes)
 - [ ] Catálogo
 - [ ] Ficha de producto con selector *Solo accesorio / Con instalación (Región Metropolitana) y selector de variante*
-- [ ] Registro de clics de WhatsApp (la barra fija y los links de cotización ya están desde el lunes)
+- [x] Registro de clics de WhatsApp (la barra fija y los links de cotización ya están desde el lunes)
 - [ ] 🔒 RLS activado en todas las tablas, con tabla `admins` para los permisos de escritura
 - [ ] 🔒 Buckets de Storage con lectura pública y escritura solo admin: `fotos` (solo imágenes, 5 MB máximo) y `manuales` (solo PDF, 10 MB máximo)
 - [ ] 🔒 La secret key de Supabase nunca en el frontend ni con prefijo `NEXT_PUBLIC_`
@@ -146,14 +146,14 @@ De lunes a jueves se construye; el viernes queda de colchón por si algo se atra
 ### Jueves 3 dic: datos reales y publicación
 
 - [ ] Cargar las respuestas del formulario: productos, fotos, logo, textos y redes
-- [ ] Contador de clics de WhatsApp en el panel
+- [x] Contador de clics de WhatsApp en el panel
 - [ ] SEO básico y vista previa al compartir (Open Graph); decidir si se agregan datos estructurados `FAQPage` (requiere excepción a no usar `dangerouslySetInnerHTML`)
 - [ ] Revisión de accesibilidad: tamaño de letra, contraste y botones
 - [ ] Reemplazar las ilustraciones provisorias por las fotos reales, la foto provisoria de la portada por una del dueño instalando (y quitar `images.unsplash.com` de `next.config.ts`), y el logo provisorio por el del dueño
 - [ ] Conectar el dominio a Vercel
 - [ ] Probar en varios celulares
 - [ ] 🔒 Cabeceras de seguridad (HSTS, CSP estática sin nonce, X-Frame-Options, etc.) y nota A en securityheaders.com
-- [ ] 🔒 Límite al contador de clics con hash de IP + user agent y sal diaria, borrado a las 24 horas; sin guardar IP
+- [x] 🔒 Límite al contador de clics con hash de IP + user agent y sal diaria, borrado a las 24 horas; sin guardar IP
 - [ ] 🔒 Páginas con ISR para que funcionen aunque Supabase se pause
 - [ ] 🔒 `npm audit` y Dependabot activado
 

@@ -9,8 +9,7 @@ import { Orientador } from "@/components/Orientador";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { FOTO_PORTADA } from "@/lib/datos-ejemplo";
-import { obtenerPreguntas, obtenerResenas, obtenerTextos } from "@/lib/contenido";
+import { obtenerApariencia, obtenerPreguntas, obtenerResenas, obtenerTextos } from "@/lib/contenido";
 import { obtenerProductos } from "@/lib/productos";
 import { ENLACES_PREGUNTA } from "@/lib/textos";
 import { LINK_LLAMAR, MENSAJE_ASESORIA } from "@/lib/whatsapp";
@@ -25,7 +24,14 @@ import { LINK_LLAMAR, MENSAJE_ASESORIA } from "@/lib/whatsapp";
 
 export default async function Inicio() {
   // Orientador: todos (recomienda por slug). Fila: los marcados "Destacado en el inicio".
-  const [todos, textos, preguntas, resenas] = await Promise.all([obtenerProductos(), obtenerTextos(), obtenerPreguntas(), obtenerResenas()]);
+  const [todos, textos, preguntas, resenas, { fotos }] = await Promise.all([
+    obtenerProductos(),
+    obtenerTextos(),
+    obtenerPreguntas(),
+    obtenerResenas(),
+    obtenerApariencia(),
+  ]);
+  const FOTO_PORTADA = fotos.portada;
   const confianza = [textos["inicio.confianza_1"], textos["inicio.confianza_2"], textos["inicio.confianza_3"]].filter(Boolean);
   const pasos = [1, 2, 3].map((n) => ({ titulo: textos[`pasos.${n}.titulo`], texto: textos[`pasos.${n}.texto`] }));
   const destacados = todos.filter((p) => p.destacado);

@@ -28,8 +28,8 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  // Por ahora el tema es fijo ("Cálido"). El miércoles se leerá de la tabla
-  // `configuracion`, con "Cálido" como respaldo si la base no responde.
+  // Tema base. El tema que elige el dueño se aplica en la parte pública
+  // (app/(publico)/layout.tsx); el panel queda siempre con el de base.
   return (
     <html lang="es-CL" data-tema={TEMA_POR_DEFECTO} className={`${atkinson.variable} ${figtree.variable}`}>
       <body className="flex min-h-dvh flex-col antialiased">{children}</body>

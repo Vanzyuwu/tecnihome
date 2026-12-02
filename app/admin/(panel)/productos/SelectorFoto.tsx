@@ -16,7 +16,6 @@ import { prepararFoto, rutaNueva, subirArchivo, type FotoPreparada } from "@/lib
  * preparada y el editor la sube al crear el producto.
  */
 
-const PROPORCION = 4 / 3;
 const TOLERANCIA = 0.05;
 
 export type FotoElegida = { ruta: string | null; descripcion: string; foto: FotoPreparada };
@@ -33,6 +32,8 @@ export function SelectorFoto({
   variante = "suave",
   alListo,
   alCancelar,
+  proporcion = 4 / 3,
+  crearRuta,
 }: {
   productoId: number | null;
   textoBoton: string;
@@ -40,6 +41,10 @@ export function SelectorFoto({
   variante?: "suave" | "primario";
   alListo: (elegida: FotoElegida) => Promise<{ ok: boolean; error?: string }>;
   alCancelar?: () => void;
+  /** Ancho / alto del espacio: 4:3 en productos, 3:2 en las fotos de página. */
+  proporcion?: number;
+  /** Para fotos que no son de un producto (Apariencia): arma la ruta en Storage. */
+  crearRuta?: () => string;
 }) {
   const id = useId();
   const refArchivo = useRef<HTMLInputElement>(null);
@@ -67,7 +72,7 @@ export function SelectorFoto({
     setError(null);
     try {
       const foto = await prepararFoto(archivo);
-      const diferencia = (foto.ancho / foto.alto - PROPORCION) / PROPORCION;
+      const diferencia = (foto.ancho / foto.alto - proporcion) / proporcion;
       const recorte = Math.abs(diferencia) <= TOLERANCIA ? null : diferencia < 0 ? "alta" : "ancha";
       setPaso({ tipo: "revisar", foto, recorte, aceptoRecorte: recorte === null });
     } catch {
@@ -87,8 +92,8 @@ export function SelectorFoto({
     const { foto } = paso;
     let ruta: string | null = null;
 
-    if (productoId !== null) {
-      ruta = rutaNueva(productoId, "webp");
+    if (productoId !== null || crearRuta) {
+      ruta = crearRuta ? crearRuta() : rutaNueva(productoId!, "webp");
       setPaso({ tipo: "subiendo", porcentaje: 0 });
       try {
         await subirArchivo("fotos", ruta, foto.archivo, (porcentaje) => setPaso({ tipo: "subiendo", porcentaje }));
@@ -110,7 +115,7 @@ export function SelectorFoto({
       return;
     }
     // En modo "producto nuevo" la vista previa la sigue usando el editor.
-    if (productoId !== null) URL.revokeObjectURL(foto.vistaPrevia);
+    if (ruta !== null) URL.revokeObjectURL(foto.vistaPrevia);
     setPaso({ tipo: "inicio" });
     setDescripcion("");
     limpiarArchivo();
@@ -149,7 +154,7 @@ export function SelectorFoto({
         <div className="flex flex-col gap-4 rounded-boton border-2 border-primary bg-background p-4">
           {paso.foto.achicada && <Mensaje tipo="info">Achicamos su foto para que cargue rápido. Se ve igual.</Mensaje>}
 
-          <VistaRecorte foto={paso.foto} />
+          <VistaRecorte foto={paso.foto} proporcion={proporcion} />
           {paso.recorte && (
             <p>
               {paso.recorte === "alta" ? "Su foto es más alta que el espacio." : "Su foto es más ancha que el espacio."} Se
@@ -192,7 +197,7 @@ export function SelectorFoto({
               />
               <div className="flex flex-wrap gap-2">
                 <Button type="button" onClick={guardar}>
-                  {productoId === null ? "Agregar foto" : "Guardar foto"}
+                  {productoId === null && !crearRuta ? "Agregar foto" : "Guardar foto"}
                 </Button>
                 <Button type="button" variant="fantasma" onClick={cancelar}>
                   Cancelar
@@ -215,11 +220,11 @@ export function SelectorFoto({
   );
 }
 
-/** Muestra la foto entera con el área visible (4:3, centrada) marcada y lo demás oscurecido. */
-function VistaRecorte({ foto }: { foto: FotoPreparada }) {
+/** Muestra la foto entera con el área visible (centrada) marcada y lo demás oscurecido. */
+function VistaRecorte({ foto, proporcion: objetivo }: { foto: FotoPreparada; proporcion: number }) {
   const proporcion = foto.ancho / foto.alto;
-  const altoVisible = proporcion < PROPORCION ? proporcion / PROPORCION : 1;
-  const anchoVisible = proporcion > PROPORCION ? PROPORCION / proporcion : 1;
+  const altoVisible = proporcion < objetivo ? proporcion / objetivo : 1;
+  const anchoVisible = proporcion > objetivo ? objetivo / proporcion : 1;
   const margenY = ((1 - altoVisible) / 2) * 100;
   const margenX = ((1 - anchoVisible) / 2) * 100;
 

@@ -3,20 +3,20 @@ import { Encabezado } from "@/components/Encabezado";
 import { PiePagina } from "@/components/PiePagina";
 import { Proveedores } from "@/components/Proveedores";
 import { RegistroClics } from "@/components/RegistroClics";
-import { obtenerHorario, obtenerTextos } from "@/lib/contenido";
+import { obtenerApariencia, obtenerHorario, obtenerTextos } from "@/lib/contenido";
 import { textoHorario } from "@/lib/horario";
 
 /** Marco común de las páginas públicas: encabezado, pie y barra de contacto fija. */
 export default async function LayoutPublico({ children }: LayoutProps<"/">) {
   // Textos y horario que edita el dueño (en caché hasta que guarde un cambio).
-  const [textos, horario] = await Promise.all([obtenerTextos(), obtenerHorario()]);
+  const [textos, horario, { tema }] = await Promise.all([obtenerTextos(), obtenerHorario(), obtenerApariencia()]);
   const horarioTexto = textoHorario(horario);
   const respuesta = textos["atencion.respuesta"];
 
   return (
     <Proveedores>
       {/* pb-24: espacio para que la barra fija no tape el final (en computador grande no hay barra) */}
-      <div className="flex min-h-dvh flex-col pb-24 xl:pb-0">
+      <div data-tema={tema} className="flex min-h-dvh flex-col bg-background pb-24 xl:pb-0">
         <Encabezado horario={horarioTexto} />
         <main id="contenido" className="flex-1">
           {children}

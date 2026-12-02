@@ -1,7 +1,10 @@
 import "server-only";
 import { createClient } from "@supabase/supabase-js";
 import { cacheLife, cacheTag } from "next/cache";
+import { FOTO_CATALOGO, FOTO_CONTACTO, FOTO_ENVIOS, FOTO_PORTADA } from "./datos-ejemplo";
 import { HORARIO_POR_DEFECTO, type Horario } from "./horario";
+import { urlPublica } from "./storage";
+import { esTema, TEMA_POR_DEFECTO, type Tema } from "./temas";
 import { supabaseEnv } from "./supabase/env";
 import { TEXTOS_POR_DEFECTO, type Pregunta, type Textos } from "./textos";
 
@@ -72,4 +75,48 @@ export async function obtenerResenas(): Promise<Resena[]> {
   if (error) cacheLife("minutes");
   else cacheLife("days");
   return data ?? [];
+}
+
+/** Fotos grandes de la página que el dueño puede cambiar (docs/05 §2.9). */
+export const ESPACIOS_FOTO = ["portada", "productos", "envios", "contacto"] as const;
+export type EspacioFoto = (typeof ESPACIOS_FOTO)[number];
+export type FotoPagina = { src: string; alt: string; propia: boolean };
+
+const PROVISORIAS: Record<EspacioFoto, { src: string; alt: string }> = {
+  portada: FOTO_PORTADA,
+  productos: FOTO_CATALOGO,
+  envios: FOTO_ENVIOS,
+  contacto: FOTO_CONTACTO,
+};
+
+/**
+ * Tema de colores y fotos de la página. Si el dueño no subió una foto,
+ * se usa la provisoria (Unsplash). Mismo caché que el horario.
+ */
+export async function obtenerApariencia(): Promise<{ tema: Tema; fotos: Record<EspacioFoto, FotoPagina> }> {
+  "use cache";
+  cacheTag(TAG_CONFIGURACION);
+  const { data, error } = await cliente()
+    .from("configuracion")
+    .select(
+      "tema, foto_portada, foto_portada_descripcion, foto_productos, foto_productos_descripcion, foto_envios, foto_envios_descripcion, foto_contacto, foto_contacto_descripcion",
+    )
+    .eq("id", 1)
+    .maybeSingle();
+  if (error) cacheLife("minutes");
+  else cacheLife("days");
+
+  const fila = (data ?? {}) as Record<string, string | null>;
+  const fotos = Object.fromEntries(
+    ESPACIOS_FOTO.map((e) => {
+      const ruta = fila[`foto_${e}`];
+      return [
+        e,
+        ruta
+          ? { src: urlPublica("fotos", ruta), alt: fila[`foto_${e}_descripcion`] ?? "", propia: true }
+          : { ...PROVISORIAS[e], propia: false },
+      ];
+    }),
+  ) as Record<EspacioFoto, FotoPagina>;
+  return { tema: esTema(fila.tema) ? fila.tema : TEMA_POR_DEFECTO, fotos };
 }

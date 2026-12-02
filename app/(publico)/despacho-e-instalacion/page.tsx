@@ -20,8 +20,7 @@ import { BotonWhatsApp } from "@/components/BotonWhatsApp";
 import { TituloSeccion } from "@/components/TituloSeccion";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { FOTO_ENVIOS } from "@/lib/datos-ejemplo";
-import { obtenerHorario, obtenerTextos } from "@/lib/contenido";
+import { obtenerApariencia, obtenerHorario, obtenerTextos } from "@/lib/contenido";
 import { textoHorario } from "@/lib/horario";
 import { lineas } from "@/lib/textos";
 import { LINK_LLAMAR, MENSAJE_ASESORIA, WHATSAPP_VISIBLE } from "@/lib/whatsapp";
@@ -55,7 +54,7 @@ const COMPARACION: { tema: string; rm: ReactNode; regiones: ReactNode }[] = [
 ];
 
 export default async function PaginaEnvios() {
-  const [textos, horario] = await Promise.all([obtenerTextos(), obtenerHorario()]);
+  const [textos, horario, { fotos }] = await Promise.all([obtenerTextos(), obtenerHorario(), obtenerApariencia()]);
   const garantia = textos["garantia.duracion"];
 
   return (
@@ -63,7 +62,7 @@ export default async function PaginaEnvios() {
       <BannerPagina
         titulo="Envíos, instalación y pagos"
         bajada={textos["envios.bajada"]}
-        foto={FOTO_ENVIOS}
+        foto={fotos.envios}
         posicionFoto="center 35%"
       >
         <BotonWhatsApp texto="Cotizar por WhatsApp" />

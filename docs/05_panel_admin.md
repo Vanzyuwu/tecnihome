@@ -222,6 +222,7 @@ Selector de mes (por defecto, el actual). En celular, una lista: "Barra de segur
 
 - **Colores de la página:** las 4 tarjetas de tema con una mini vista previa real (un trozo de portada con sus colores y el botón verde). Se elige uno y se toca **Usar estos colores** → "Listo. Su página ya usa el tema Calma."
 - **Fotos de la página:** 4 espacios con nombre, vista previa y descripción, igual que los de producto (§3): "Foto grande del inicio", "Foto del banner de Productos", "Foto del banner de Envíos" y "Foto del banner de Contacto".
+- *Implementación (03/12):* el tema se aplica en el contenedor de la parte pública (`data-tema`), así el panel conserva siempre sus colores de base y las vistas previas del panel muestran cada tema real. Cada espacio de foto dice si muestra "Su foto" o la "Foto provisoria"; "Volver a la provisoria" borra la foto subida. Las fotos de página se guardan en `fotos/paginas/<uuid>.webp`, redibujadas a WebP igual que las de producto.
 
 ## 3. Espacios de fotos (cómo se ven)
 

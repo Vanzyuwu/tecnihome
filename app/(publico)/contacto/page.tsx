@@ -7,8 +7,7 @@ import { BotonWhatsApp } from "@/components/BotonWhatsApp";
 import { TituloSeccion } from "@/components/TituloSeccion";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { FOTO_CONTACTO } from "@/lib/datos-ejemplo";
-import { obtenerHorario, obtenerTextos } from "@/lib/contenido";
+import { obtenerApariencia, obtenerHorario, obtenerTextos } from "@/lib/contenido";
 import { hora, textoHorario } from "@/lib/horario";
 import { LINK_LLAMAR, MENSAJE_GENERAL, WHATSAPP_VISIBLE } from "@/lib/whatsapp";
 
@@ -24,7 +23,7 @@ export const metadata: Metadata = {
 };
 
 export default async function PaginaContacto() {
-  const [textos, horario] = await Promise.all([obtenerTextos(), obtenerHorario()]);
+  const [textos, horario, { fotos }] = await Promise.all([obtenerTextos(), obtenerHorario(), obtenerApariencia()]);
   const horarioTexto = textoHorario(horario);
   const minuscula = horarioTexto.charAt(0).toLowerCase() + horarioTexto.slice(1);
 
@@ -33,7 +32,7 @@ export default async function PaginaContacto() {
       <BannerPagina
         titulo="Contacto"
         bajada={`${textos["contacto.bajada"]} Atendemos ${minuscula}.`}
-        foto={FOTO_CONTACTO}
+        foto={fotos.contacto}
         posicionFoto="center 30%"
       />
 

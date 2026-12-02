@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { BannerPagina } from "@/components/BannerPagina";
 import { BotonWhatsApp } from "@/components/BotonWhatsApp";
 import { Catalogo } from "@/components/Catalogo";
-import { FOTO_CATALOGO } from "@/lib/datos-ejemplo";
+import { obtenerApariencia } from "@/lib/contenido";
 import { obtenerProductos } from "@/lib/productos";
 import { MENSAJE_ASESORIA } from "@/lib/whatsapp";
 
@@ -19,14 +19,14 @@ export const metadata: Metadata = {
 };
 
 export default async function PaginaProductos() {
-  const productos = await obtenerProductos();
+  const [productos, { fotos }] = await Promise.all([obtenerProductos(), obtenerApariencia()]);
 
   return (
     <>
       <BannerPagina
         titulo="Productos y precios"
         bajada="Barras de seguridad y rebaje de tina, instalados en su casa en la Región Metropolitana o enviados a todo Chile. Todos los precios incluyen IVA."
-        foto={FOTO_CATALOGO}
+        foto={fotos.productos}
       >
         <BotonWhatsApp texto="No sé cuál elegir" mensaje={MENSAJE_ASESORIA} />
       </BannerPagina>
