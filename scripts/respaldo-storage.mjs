@@ -41,6 +41,8 @@ async function listar(bucket, prefijo = "") {
 
 let total = 0;
 for (const bucket of ["fotos", "manuales"]) {
+  // La carpeta existe aunque el bucket esté vacío: así el respaldo siempre tiene la misma forma.
+  await mkdir(join(destino, bucket), { recursive: true });
   const rutas = await listar(bucket);
   for (const ruta of rutas) {
     const r = await fetch(`${url}/storage/v1/object/${bucket}/${ruta.split("/").map(encodeURIComponent).join("/")}`, { headers: cabeceras });
