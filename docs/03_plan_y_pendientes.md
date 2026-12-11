@@ -184,7 +184,9 @@ De lunes a jueves se construye; el viernes queda de colchón por si algo se atra
 
 ## 6. Hoja de ruta por tareas (desde el 03/12)
 
-Acordada con Felipe después de revisar todo lo construido. Se trabaja **una tarea a la vez**, en este orden; cada tarea termina con su commit y push. **Quién:** 🧑 Felipe · 👴 el dueño · 🤖 Claude.
+Acordada con Felipe después de revisar todo lo construido. Se trabaja **una tarea a la vez**, en este orden; cada tarea termina con su commit y push.
+
+> **11/12:** la tarea 1.1 (hosting) queda **en pausa** hasta hablar el costo con el dueño (opciones revisadas: Vercel Pro ~20 USD/mes, VPS de ZGH ~$11.900/mes con IVA y mantención propia, Netlify gratis sin confirmar soporte de Next 16; el hosting compartido de ZGH no sirve porque solo corre PHP). Mientras, se avanza con las tareas que no dependen de publicar ni cuestan dinero: 2.1, 2.3, 2.4, 3.2, 4.1 a 4.5. **Quién:** 🧑 Felipe · 👴 el dueño · 🤖 Claude.
 
 ### Etapa 1 · Publicar
 - [ ] **1.1 Decidir el hosting.** Vercel Pro (uso comercial) u otro. 🧑 decide · 🤖 compara. *Listo cuando:* hay plan elegido.
