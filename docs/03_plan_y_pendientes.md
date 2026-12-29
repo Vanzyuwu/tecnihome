@@ -205,11 +205,17 @@ Acordada con Felipe después de revisar todo lo construido. Se trabaja **una tar
 
 ### Etapa 1 · Publicar
 - [ ] **1.1 Decidir el hosting.** *(29/12: se prueba Netlify gratis; se confirma si la prueba sale bien)* 🧑 decide · 🤖 compara. *Listo cuando:* hay plan elegido.
-- [ ] **1.2 Crear la cuenta** ✅ **y el proyecto en Netlify**, conectado al repo de GitHub, rama `produccion`. 🧑 · 🤖 guía. *Listo cuando:* hay una dirección `*.netlify.app` que carga.
-- [ ] **1.3 Cargar las 6 variables** en Netlify: las 5 de `.env.local` que usa la página (las 2 secretas sin `NEXT_PUBLIC_`) y `CABECERA_IP`. `RESPALDO_CLAVE` no va. 🧑 · 🤖 guía y revisa. *Listo cuando:* productos, panel y clics funcionan en esa dirección.
+- [x] *(29/12: https://tecnihome-prueba.netlify.app)* **1.2 Crear la cuenta y el proyecto en Netlify**, conectado al repo de GitHub, rama `produccion`. 🧑 · 🤖 guía. *Listo cuando:* hay una dirección `*.netlify.app` que carga.
+- [x] **1.3 Cargar las 6 variables** en Netlify: las 5 de `.env.local` que usa la página (las 2 secretas sin `NEXT_PUBLIC_`) y `CABECERA_IP`. `RESPALDO_CLAVE` no va. 🧑 · 🤖 guía y revisa. *Listo cuando:* productos, panel y clics funcionan en esa dirección.
 - [ ] **1.4 Comprar el dominio** (`.cl` en NIC Chile, a nombre del dueño) y conectarlo a Netlify. 👴🧑 · 🤖 guía. *Listo cuando:* el dominio abre la página con candado (https).
 - [ ] **1.5 Poner la dirección real** en `NEXT_PUBLIC_SITE_URL` y en Supabase (Site URL y Redirect URLs). 🧑 · 🤖 guía. *Listo cuando:* "Olvidé mi contraseña" funciona desde el dominio.
 - [ ] **1.6 Prueba completa en producción:** cotizar, panel, subir foto, ver clic en Cotizaciones. 🧑🤖. *Listo cuando:* todo pasa y se borraron los datos de prueba.
+
+> **29/12, resultado de la prueba en Netlify gratis:** compiló a la primera. Desde afuera: todas las páginas públicas responden, `/admin` manda al login sin sesión, llegan todas las cabeceras de seguridad y el `noindex`, la caché funciona y no hay bloqueos de la política de contenido. Felipe probó productos, cotizar, panel, guardar y cotizaciones. Vistas previas privadas.
+>
+> **Problema:** el plan gratis pone una insignia "Powered by Netlify" abajo a la derecha que en el celular **tapa el botón de cotizar** de la ficha. Solo los planes pagados permiten quitarla (Personal, 9 USD/mes). Hay que decidir antes de publicar de verdad: pagar, o dejarle espacio en el diseño.
+>
+> **Antes de publicar de verdad:** cambiar la clave secreta de Supabase (en Supabase, `.env.local`, Netlify y GitHub) y registrar la dirección en Supabase para "Olvidé mi contraseña" (1.5).
 
 ### Etapa 2 · Proteger
 - [ ] **2.1 Anti-pausa y respaldo semanal** (respaldo ✅; anti-pausa ⚠️ no garantizado, ver 29/12) con GitHub Actions (toque cada 3 días + `pg_dump` guardado). 🤖 · 🧑 carga los secretos. *Listo cuando:* la acción corrió verde y hay un respaldo descargable.
