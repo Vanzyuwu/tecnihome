@@ -30,11 +30,27 @@ test("editar un precio: avisa si es incoherente y guarda el correcto", async ({ 
   await expect(page.getByText("debe ser igual o mayor")).toBeVisible();
 
   await instalado.fill("80000");
+  // En un celular angosto, la barra de guardar cabe entera.
+  await page.setViewportSize({ width: 320, height: 700 });
+  const boton = await page.getByRole("button", { name: "Guardar cambios" }).boundingBox();
+  expect(boton!.x + boton!.width).toBeLessThanOrEqual(320);
   await page.getByRole("button", { name: "Guardar cambios" }).click();
   await expect(page.getByText("Producto guardado")).toBeVisible();
   const g = await ultimoGuardado(page);
   expect(g.p_id).toBe(1);
   expect(g.p_variantes[0]).toMatchObject({ id: 1, precio_solo: 35000, precio_instalado: 80000, precio_referencia: null });
+});
+
+test("en un celular angosto ninguna pantalla del panel se desborda", async ({ page }) => {
+  await page.goto("/admin");
+  await entrar(page);
+  await expect(page.getByRole("heading", { name: /bienvenido/ })).toBeVisible();
+  await page.setViewportSize({ width: 320, height: 700 });
+  for (const ruta of ["", "/productos", "/productos/1", "/productos/nuevo", "/textos", "/textos/horario", "/textos/preguntas", "/resenas", "/cotizaciones", "/apariencia", "/seguridad"]) {
+    await page.goto(`/admin${ruta}`);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), ruta).toBeLessThanOrEqual(320);
+  }
 });
 
 test("un producto a medida se guarda con su unidad y puede quedar «A cotizar»", async ({ page }) => {

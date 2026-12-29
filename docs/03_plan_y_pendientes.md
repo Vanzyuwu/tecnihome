@@ -204,10 +204,10 @@ Acordada con Felipe después de revisar todo lo construido. Se trabaja **una tar
 > **29/12, costos revisados (falta decidir y probar):** la propuesta es partir en **Netlify gratis** + Supabase gratis, pagando solo el dominio (~$9.990 al año). Netlify permite sitios comerciales y dice ser compatible con lo que usamos, pero **hay que comprobarlo** en una dirección provisoria. Da 300 créditos al mes y cada publicación gasta 15, así que se publica a mano, no con cada push; si se acaban, la página puede pausarse. Siguiente escalón: Netlify Personal, 9 USD/mes. Descartados: Vercel gratis (sus términos prohíben el uso comercial), hosting chileno con cPanel (Next.js "en modo limitado") y Neon (habría que rehacer login, dos pasos y fotos). Si se elige Netlify, las tareas 1.2 a 1.4 se hacen ahí. **Gasto por visitas (medido en local):** Netlify cobra 20 créditos por GB y 2 por cada 10.000 pedidos, más el cómputo del servidor. Una visita de 4 páginas en celular pesa ~0,8 MB y hace ~140 pedidos: ~0,045 créditos. Con 4 publicaciones al mes (60 créditos) alcanza para unas 5.000 visitas, sin contar cómputo ni bots. Las publicaciones de prueba (vista previa o rama) no gastan los 15, y Netlify avisa por correo al 50 %, 75 % y 100 %.
 
 ### Etapa 1 · Publicar
-- [ ] **1.1 Decidir el hosting.** Vercel Pro (uso comercial) u otro. 🧑 decide · 🤖 compara. *Listo cuando:* hay plan elegido.
-- [ ] **1.2 Crear la cuenta y el proyecto en Vercel** con el correo del negocio, conectado al repo de GitHub. 🧑 · 🤖 guía. *Listo cuando:* hay una dirección `*.vercel.app` que carga.
-- [ ] **1.3 Cargar las 5 variables** de `.env.local` en Vercel (las 2 secretas sin `NEXT_PUBLIC_`). 🧑 · 🤖 guía y revisa. *Listo cuando:* productos, panel y clics funcionan en esa dirección.
-- [ ] **1.4 Comprar el dominio** (`.cl` en NIC Chile, a nombre del dueño) y conectarlo a Vercel. 👴🧑 · 🤖 guía. *Listo cuando:* el dominio abre la página con candado (https).
+- [ ] **1.1 Decidir el hosting.** *(29/12: se prueba Netlify gratis; se confirma si la prueba sale bien)* 🧑 decide · 🤖 compara. *Listo cuando:* hay plan elegido.
+- [ ] **1.2 Crear la cuenta** ✅ **y el proyecto en Netlify**, conectado al repo de GitHub, rama `produccion`. 🧑 · 🤖 guía. *Listo cuando:* hay una dirección `*.netlify.app` que carga.
+- [ ] **1.3 Cargar las 6 variables** en Netlify: las 5 de `.env.local` que usa la página (las 2 secretas sin `NEXT_PUBLIC_`) y `CABECERA_IP`. `RESPALDO_CLAVE` no va. 🧑 · 🤖 guía y revisa. *Listo cuando:* productos, panel y clics funcionan en esa dirección.
+- [ ] **1.4 Comprar el dominio** (`.cl` en NIC Chile, a nombre del dueño) y conectarlo a Netlify. 👴🧑 · 🤖 guía. *Listo cuando:* el dominio abre la página con candado (https).
 - [ ] **1.5 Poner la dirección real** en `NEXT_PUBLIC_SITE_URL` y en Supabase (Site URL y Redirect URLs). 🧑 · 🤖 guía. *Listo cuando:* "Olvidé mi contraseña" funciona desde el dominio.
 - [ ] **1.6 Prueba completa en producción:** cotizar, panel, subir foto, ver clic en Cotizaciones. 🧑🤖. *Listo cuando:* todo pasa y se borraron los datos de prueba.
 
@@ -234,7 +234,7 @@ Acordada con Felipe después de revisar todo lo construido. Se trabaja **una tar
   - *Al publicar en Netlify:* desactivar las vistas previas de *pull requests* (el repo es público y ese código, si viene de un desconocido, no debe acercarse a las claves) y comprobar ahí mismo las cabeceras y la IP del límite de clics.
 
 ### Etapa 3 · Completar
-- [ ] **3.1 Datos del dueño:** fotos reales, logo, nombre (sin RUT), carga máxima, tipos de muro y frase de visita técnica. 👴 entrega · 🧑🤖 cargan (casi todo desde el panel). *Listo cuando:* no quedan `TODO(dueño)` ni fotos de Unsplash.
+- [ ] *(29/12: el dueño carga él mismo desde el panel sus fotos, precios, textos y reseñas, con la [guía de una página](guia/guia-panel.pdf). A Felipe solo le entrega logo, nombre, IVA de los productos a medida y condiciones de garantía y cambios)* **3.1 Datos del dueño:** fotos reales, logo, nombre (sin RUT), carga máxima, tipos de muro y frase de visita técnica. 👴 entrega · 🧑🤖 cargan (casi todo desde el panel). *Listo cuando:* no quedan `TODO(dueño)` ni fotos de Unsplash.
 - [ ] *(borrador en [06](06_borrador_terminos_y_privacidad.md), faltan respuestas del dueño)* **3.2 Términos y cambios** (incluye revisar el derecho a retracto en ventas a distancia) y **Privacidad**. 👴 confirma con asesoría · 🤖 redacta. *Listo cuando:* las dos páginas están enlazadas en el pie.
 - [ ] **3.3 Perfil de Empresa en Google** con el correo del negocio. 👴🧑 · 🤖 guía. *Listo cuando:* aparece en Google Maps.
 

@@ -37,11 +37,11 @@ export function BarraGuardar({
         </p>
         <div className="flex flex-1 justify-end gap-2 sm:flex-none">
           {alDescartar && (
-            <Button type="button" variant="fantasma" disabled={guardando} onClick={alDescartar}>
+            <Button type="button" variant="fantasma" className="px-2 sm:px-5" disabled={guardando} onClick={alDescartar}>
               Descartar
             </Button>
           )}
-          <Button type="submit" size="lg" disabled={guardando} className="flex-1 sm:flex-none">
+          <Button type="submit" size="lg" disabled={guardando} className="flex-1 px-2 sm:flex-none sm:px-6">
             {guardando ? "Guardando…" : textoBoton}
           </Button>
         </div>

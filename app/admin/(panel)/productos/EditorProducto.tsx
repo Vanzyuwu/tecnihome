@@ -498,11 +498,11 @@ export function EditorProducto(props: Props) {
             </p>
             <div className="flex flex-1 justify-end gap-2 sm:flex-none">
               {!esNuevo && (
-                <Button type="button" variant="fantasma" disabled={guardando} onClick={descartar}>
+                <Button type="button" variant="fantasma" className="px-2 sm:px-5" disabled={guardando} onClick={descartar}>
                   Descartar
                 </Button>
               )}
-              <Button type="submit" size="lg" disabled={guardando} className="flex-1 sm:flex-none">
+              <Button type="submit" size="lg" disabled={guardando} className="flex-1 px-2 sm:flex-none sm:px-6">
                 {guardando ? "Guardando…" : esNuevo ? "Crear producto" : "Guardar cambios"}
               </Button>
             </div>

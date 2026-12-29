@@ -302,9 +302,11 @@ Mismo patrón para `categorias`, `variantes`, `configuracion` y `resenas`. `clic
 
 **Publicación**
 
-- Vercel conectado al repositorio de GitHub; cada push a `main` publica; los pull requests generan vista previa
-- Variables de entorno en Vercel: las de la tabla de la sección 4 (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_SITE_URL`, `CLICS_SECRETO` y, solo si algún proceso de servidor la necesita, `SUPABASE_SECRET_KEY`, nunca con `NEXT_PUBLIC_`)
-- HTTPS automático de Vercel
+- **Desde el 29/12, prueba en Netlify gratis** (en vez de Vercel; motivos en docs/03 §6). Configuración en `netlify.toml`
+- Netlify publica solo la rama `produccion`: subir a `main` no publica ni gasta créditos. Para publicar: `git push origin main:produccion`
+- Vistas previas de pull requests **desactivadas** (repo público)
+- Variables de entorno en Netlify (las secretas, marcadas "Contains secret values"): las de la tabla de la sección 4 más `CABECERA_IP=x-nf-client-connection-ip` (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_SITE_URL`, `CLICS_SECRETO` y, solo si algún proceso de servidor la necesita, `SUPABASE_SECRET_KEY`, nunca con `NEXT_PUBLIC_`)
+- HTTPS automático de Netlify
 
 **Dominio**
 

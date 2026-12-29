@@ -41,7 +41,10 @@ async function PanelVerificado({ children }: { children: ReactNode }) {
         <div className="flex items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
             <MenuCelular />
-            <Logo />
+            {/* En celular no cabe junto a los botones: empujaba toda la pantalla. */}
+            <div className="hidden sm:block">
+              <Logo />
+            </div>
           </div>
           <div className="flex items-center gap-1 sm:gap-2">
             <Button asChild variant="fantasma" className="px-3">
