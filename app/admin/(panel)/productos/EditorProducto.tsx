@@ -491,7 +491,7 @@ export function EditorProducto(props: Props) {
 
       {/* Barra de guardar: fija abajo mientras haya algo por guardar. */}
       {verBarra && (
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 shadow-[0_-4px_16px_rgb(31_42_68/0.08)] backdrop-blur lg:left-72">
+        <div className="fixed inset-x-0 bottom-0 z-40 pb-(--insignia) border-t border-border bg-background/95 shadow-[0_-4px_16px_rgb(31_42_68/0.08)] backdrop-blur lg:left-72">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-8">
             <p className="font-bold" role="status">
               {progreso ?? (guardando ? "Guardando…" : esNuevo ? "Producto nuevo, sin guardar" : "Tiene cambios sin guardar")}

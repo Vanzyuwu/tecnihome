@@ -51,7 +51,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   // Tema base. El tema que elige el dueño se aplica en la parte pública
   // (app/(publico)/layout.tsx); el panel queda siempre con el de base.
   return (
-    <html lang="es-CL" data-tema={TEMA_POR_DEFECTO} className={`${atkinson.variable} ${figtree.variable} ${digitos.variable}`}>
+    <html
+      lang="es-CL"
+      data-tema={TEMA_POR_DEFECTO}
+      data-insignia={process.env.INSIGNIA_NETLIFY === "1" ? "" : undefined}
+      className={`${atkinson.variable} ${figtree.variable} ${digitos.variable}`}
+    >
       <body className="flex min-h-dvh flex-col antialiased">{children}</body>
     </html>
   );

@@ -35,6 +35,9 @@ const CABECERAS = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // El plan gratis de Netlify pone una insignia abajo a la derecha: con "1" las
+  // barras fijas le dejan espacio (netlify.toml). Queda fijo al compilar.
+  env: { INSIGNIA_NETLIFY: process.env.INSIGNIA_NETLIFY ?? "" },
   headers: async () => [{ source: "/:path*", headers: CABECERAS }],
   cacheComponents: true,
   images: {

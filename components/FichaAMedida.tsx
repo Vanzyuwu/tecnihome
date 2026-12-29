@@ -77,7 +77,7 @@ export function FichaAMedida({ producto }: { producto: Pick<Producto, "id" | "no
       </div>
 
       {/* Barra fija de la ficha (reemplaza a la barra general, RF-07) */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 shadow-[0_-6px_24px_-12px_rgb(31_42_68/0.35)] backdrop-blur xl:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 pb-(--insignia) border-t border-border bg-background/95 shadow-[0_-6px_24px_-12px_rgb(31_42_68/0.35)] backdrop-blur xl:hidden">
         <div className="contenedor py-3">{boton("w-full")}</div>
       </div>
     </div>

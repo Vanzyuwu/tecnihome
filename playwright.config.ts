@@ -32,6 +32,7 @@ export default defineConfig({
         NEXT_PUBLIC_SITE_URL: `http://localhost:${PUERTO}`,
         SUPABASE_SECRET_KEY: "",
         CLICS_SECRETO: "",
+        INSIGNIA_NETLIFY: "1",
       },
     },
   ],

@@ -6,3 +6,6 @@
 
 [build.environment]
   NODE_VERSION = "24"
+  # Deja espacio para la insignia "Powered by Netlify", que si no tapa el botón
+  # de cotizar en el celular. Con un plan pagado (sin insignia), borrar esta línea.
+  INSIGNIA_NETLIFY = "1"

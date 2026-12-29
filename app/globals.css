@@ -267,3 +267,11 @@
     }
   }
 }
+
+/* Alto que ocupa la insignia del plan gratis de Netlify (64 px), solo si está activada. */
+html {
+  --insignia: 0px;
+}
+html[data-insignia] {
+  --insignia: 4rem;
+}

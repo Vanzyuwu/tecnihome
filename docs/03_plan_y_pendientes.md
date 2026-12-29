@@ -213,7 +213,7 @@ Acordada con Felipe después de revisar todo lo construido. Se trabaja **una tar
 
 > **29/12, resultado de la prueba en Netlify gratis:** compiló a la primera. Desde afuera: todas las páginas públicas responden, `/admin` manda al login sin sesión, llegan todas las cabeceras de seguridad y el `noindex`, la caché funciona y no hay bloqueos de la política de contenido. Felipe probó productos, cotizar, panel, guardar y cotizaciones. Vistas previas privadas.
 >
-> **Problema:** el plan gratis pone una insignia "Powered by Netlify" abajo a la derecha que en el celular **tapa el botón de cotizar** de la ficha. Solo los planes pagados permiten quitarla (Personal, 9 USD/mes). Hay que decidir antes de publicar de verdad: pagar, o dejarle espacio en el diseño.
+> **Problema:** el plan gratis pone una insignia "Powered by Netlify" abajo a la derecha que en el celular **tapa el botón de cotizar** de la ficha. Solo los planes pagados permiten quitarla (Personal, 9 USD/mes). **Decisión de Felipe (29/12):** dejarle espacio en el diseño. Las barras fijas (cotizar, contacto y guardar del panel) suben 64 px con `INSIGNIA_NETLIFY = "1"` en `netlify.toml`; si algún día se paga el plan, se borra esa línea.
 >
 > **Antes de publicar de verdad:** cambiar la clave secreta de Supabase (en Supabase, `.env.local`, Netlify y GitHub) y registrar la dirección en Supabase para "Olvidé mi contraseña" (1.5).
 

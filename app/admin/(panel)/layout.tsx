@@ -23,7 +23,7 @@ export const instant = false;
 
 export default function LayoutPanel({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-dvh flex-col bg-panel">
+    <div className="flex min-h-dvh flex-col bg-panel pb-(--insignia)">
       <Suspense fallback={<p className="px-4 py-10 text-xl sm:px-8">Cargando el panel…</p>}>
         <PanelVerificado>{children}</PanelVerificado>
       </Suspense>

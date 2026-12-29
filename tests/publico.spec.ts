@@ -83,6 +83,21 @@ test("ninguna página se desborda ni usa letra de menos de 18 px", async ({ page
   }
 });
 
+test("en un celular muy angosto todo cabe, y la insignia de Netlify no tapa las barras", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  for (const ruta of PAGINAS) {
+    await page.goto(ruta);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), ruta).toBe(320);
+    // La insignia ocupa los 64 px de más abajo: ningún botón fijo llega ahí ni se sale.
+    const malos = await page.evaluate(() =>
+      [...document.querySelectorAll(".fixed:not([inert]) :is(a, button)")]
+        .map((e) => e.getBoundingClientRect())
+        .filter((r) => r.width > 0 && (r.bottom > innerHeight - 64 || r.right > 320)).length,
+    );
+    expect(malos, ruta).toBe(0);
+  }
+});
+
 test("sitemap con los productos visibles y robots sin el panel", async ({ request }) => {
   const mapa = await (await request.get("/sitemap.xml")).text();
   expect(mapa).toContain("/productos/pasamanos-de-madera");

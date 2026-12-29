@@ -34,6 +34,7 @@ test("editar un precio: avisa si es incoherente y guarda el correcto", async ({ 
   await page.setViewportSize({ width: 320, height: 700 });
   const boton = await page.getByRole("button", { name: "Guardar cambios" }).boundingBox();
   expect(boton!.x + boton!.width).toBeLessThanOrEqual(320);
+  expect(boton!.y + boton!.height).toBeLessThanOrEqual(700 - 64); // sobre la insignia de Netlify
   await page.getByRole("button", { name: "Guardar cambios" }).click();
   await expect(page.getByText("Producto guardado")).toBeVisible();
   const g = await ultimoGuardado(page);
