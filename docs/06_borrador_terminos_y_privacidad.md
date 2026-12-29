@@ -42,7 +42,7 @@ Lo escribió Claude a partir de lo que la página realmente hace y de los datos 
 
 **Cuando toca un botón de WhatsApp**, se abre WhatsApp con un mensaje escrito. Nosotros recibimos solo lo que usted decida enviar, y lo usamos para responderle, cotizar y, si compra, instalar o enviar su producto. WhatsApp tiene sus propias reglas de privacidad.
 
-**Contamos los toques en los botones de WhatsApp**, para saber qué productos interesan más. Guardamos el producto, la opción y la hora, sin su nombre ni su número. Para que nadie infle el conteo usamos un código calculado con su dirección de internet y su navegador: cambia cada día, no guardamos su dirección de internet y se borra después de 24 horas.
+**Contamos los toques en los botones de WhatsApp**, para saber qué productos interesan más. Guardamos el producto, la opción y la hora, sin su nombre ni su número. Para que nadie infle el conteo usamos un código calculado con su dirección de internet y su navegador: cambia cada día, no guardamos su dirección de internet y se borra en alrededor de un día.
 
 **Reseñas.** Solo publicamos las que el cliente autorizó, con su nombre o sus iniciales y su comuna. Si quiere que saquemos la suya, escríbanos.
 
@@ -55,5 +55,5 @@ Lo escribió Claude a partir de lo que la página realmente hace y de los datos 
 ## Notas técnicas (para que lo escrito siga siendo cierto)
 
 - La cookie de sesión existe solo en el panel del dueño (`/admin`), no para los visitantes.
-- El código de los clics se borra en el siguiente clic que se registre después de 24 horas (`registrar_clic`). Si pasan días sin clics, un código puede quedar guardado más tiempo: hay que agregar una limpieza diaria antes de publicar este texto.
+- Los códigos de los clics con más de 24 horas se borran cada hora (`20261229020000_limpieza_clics.sql`): ninguno dura más de 25 horas. Publicar este texto solo con esa migración aplicada.
 - Si se agregan estadísticas de visitas, un formulario o pagos en línea, este texto cambia.

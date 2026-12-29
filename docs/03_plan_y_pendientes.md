@@ -220,6 +220,9 @@ Acordada con Felipe después de revisar todo lo construido. Se trabaja **una tar
   - *11/12:* el proyecto se encontró **pausado** (8 días sin actividad). Se reactiva desde el panel de Supabase ("Restore project"); el plan gratis permite reactivarlo dentro de 90 días.
 - [ ] **2.2 Correo propio (SMTP)** para los avisos de Supabase, con Resend y el dominio. 🧑 · 🤖 guía. *Listo cuando:* el correo de restablecer llega desde el dominio y no a spam.
 - [ ] **2.3 Verificación en dos pasos (MFA)** en el panel: activar y pedir el código al entrar. 🤖 · 👴 la activa en su celular. *Listo cuando:* entrar al panel pide el código.
+  - *Implementación (29/12):* panel → **Seguridad**. Se registra el celular con un QR (Google Authenticator o similar) y desde ahí se pide el código al entrar y al cambiar la contraseña. Hasta 3 celulares: **conviene registrar dos** (el del dueño y el de Felipe). Mientras no haya ninguno, todo funciona como antes. La base también lo exige (`es_admin()`, migración `20261229010000_segundo_paso.sql`).
+  - *Si se pierden todos los celulares:* en Supabase → SQL Editor, correr `delete from auth.mfa_factors where user_id = (select id from auth.users where email = 'CORREO_DEL_PANEL');`. Se vuelve a entrar solo con la contraseña y se registra el celular nuevo. Por eso la cuenta de Supabase tiene que tener su propia verificación en dos pasos.
+  - *Falta:* registrar los celulares reales.
 - [x] **2.4 Guardados "todo o nada"**: tamaños, orden de fotos y foto principal en funciones de Postgres con transacción. 🤖. *Listo cuando:* las pruebas de cortar a la mitad no dejan datos a medias.
 
 ### Etapa 3 · Completar

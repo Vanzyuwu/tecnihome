@@ -21,7 +21,7 @@ export function FormularioCorreo() {
 }
 
 /** Paso 2: escribir la contraseña nueva. */
-export function FormularioNueva() {
+export function FormularioNueva({ pideCodigo }: { pideCodigo: boolean }) {
   const [estado, accion, enviando] = useActionState<EstadoFormulario, FormData>(guardarContrasenaNueva, {});
   return (
     <form action={accion} className="flex flex-col gap-5" noValidate>
@@ -37,6 +37,19 @@ export function FormularioNueva() {
         error={estado.errores?.contrasena}
       />
       <Campo id="repetir" name="repetir" type="password" etiqueta="Repita la contraseña" autoComplete="new-password" required error={estado.errores?.repetir} />
+      {pideCodigo && (
+        <Campo
+          id="codigo"
+          name="codigo"
+          etiqueta="Código de su celular"
+          ayuda="Los 6 números que muestra la app donde registró el panel."
+          inputMode="numeric"
+          autoComplete="one-time-code"
+          maxLength={7}
+          required
+          error={estado.errores?.codigo}
+        />
+      )}
       <Button type="submit" size="lg" disabled={enviando}>
         {enviando ? "Guardando…" : "Guardar contraseña"}
       </Button>

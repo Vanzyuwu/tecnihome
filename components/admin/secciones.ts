@@ -1,4 +1,4 @@
-import { BarChart3Icon, HouseIcon, PackageIcon, PaletteIcon, StarIcon, TypeIcon } from "lucide-react";
+import { BarChart3Icon, HouseIcon, PackageIcon, PaletteIcon, ShieldCheckIcon, StarIcon, TypeIcon } from "lucide-react";
 
 /**
  * Secciones del panel (docs/05 §1). Íconos siempre con texto.
@@ -12,6 +12,7 @@ export const SECCIONES_PANEL = [
   { href: "/admin/resenas", texto: "Reseñas", detalle: "Opiniones de sus clientes", Icono: StarIcon },
   { href: "/admin/cotizaciones", texto: "Cotizaciones", detalle: "Cuántas consultas por WhatsApp", Icono: BarChart3Icon },
   { href: "/admin/apariencia", texto: "Apariencia", detalle: "Colores y fotos de la página", Icono: PaletteIcon },
+  { href: "/admin/seguridad", texto: "Seguridad", detalle: "Código del celular para entrar", Icono: ShieldCheckIcon },
 ];
 
 export const INICIO_PANEL = { href: "/admin", texto: "Inicio del panel", Icono: HouseIcon };

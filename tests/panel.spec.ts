@@ -3,8 +3,8 @@ import { expect, test, type Page } from "@playwright/test";
 // La misma cuenta inventada de tests/supabase-simulado.mjs: no existe en la base real.
 const DUENO = { correo: "dueno@prueba.test", contrasena: "clave-de-prueba-123" };
 
-async function entrar(page: Page, contrasena = DUENO.contrasena) {
-  await page.getByLabel("Correo").fill(DUENO.correo);
+async function entrar(page: Page, contrasena = DUENO.contrasena, correo = DUENO.correo) {
+  await page.getByLabel("Correo").fill(correo);
   await page.getByLabel("Contraseña", { exact: true }).fill(contrasena);
   await page.getByRole("button", { name: "Entrar" }).click();
 }
@@ -48,4 +48,46 @@ test("un producto a medida se guarda con su unidad y puede quedar «A cotizar»"
   const g = await ultimoGuardado(page);
   expect(g.p_datos).toMatchObject({ a_medida: true, unidad_precio: "metro lineal" });
   expect(g.p_variantes[0]).toMatchObject({ precio_solo: null, precio_instalado: null, precio_referencia: null });
+});
+
+test("verificación en dos pasos: activar, entrar con código y quitar el celular", async ({ page }) => {
+  const conDosPasos = () => entrar(page, DUENO.contrasena, "dospasos@prueba.test");
+  await page.goto("/admin/seguridad");
+  await conDosPasos();
+  await expect(page.getByText("está apagada")).toBeVisible();
+
+  // Registrar el celular: un código malo no lo activa.
+  await page.getByRole("button", { name: "Registrar mi celular" }).click();
+  await page.getByLabel("Nombre del celular").fill("Celular de prueba");
+  await page.getByRole("button", { name: "Continuar" }).click();
+  await expect(page.getByAltText("Código QR")).toBeVisible();
+  const codigo = page.getByLabel("Escriba los 6 números");
+  await codigo.fill("000000");
+  await page.getByRole("button", { name: "Activar" }).click();
+  await expect(page.getByText("no es correcto o ya cambió")).toBeVisible();
+  await codigo.fill("123 456");
+  await page.getByRole("button", { name: "Activar" }).click();
+  await expect(page.getByText("está activada")).toBeVisible();
+
+  // Volver a entrar: la contraseña sola ya no abre ninguna página del panel.
+  await page.getByRole("button", { name: "Cerrar sesión" }).click();
+  await conDosPasos();
+  await expect(page).toHaveURL(/\/admin\/verificar/);
+  await page.goto("/admin/productos");
+  await expect(page).toHaveURL(/\/admin\/verificar/);
+  await page.getByLabel("Código de 6 números").fill("999999");
+  await page.getByRole("button", { name: "Entrar", exact: true }).click();
+  await expect(page.getByText("no es correcto o ya cambió")).toBeVisible();
+  await page.getByLabel("Código de 6 números").fill("123456");
+  await page.getByRole("button", { name: "Entrar", exact: true }).click();
+  await expect(page.getByRole("heading", { name: /bienvenido/ })).toBeVisible();
+
+  // Cambiar la contraseña también pide el código.
+  await page.goto("/admin/restablecer-contrasena?paso=nueva");
+  await expect(page.getByLabel("Código de su celular")).toBeVisible();
+
+  await page.goto("/admin/seguridad");
+  await page.getByRole("button", { name: /^Quitar/ }).click();
+  await page.getByRole("button", { name: "Sí, quitar" }).click();
+  await expect(page.getByText("está apagada")).toBeVisible();
 });

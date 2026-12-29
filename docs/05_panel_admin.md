@@ -14,6 +14,7 @@ Este documento muestra cómo se ve y cómo se usa el panel del dueño, pantalla 
 - **Una tarea por pantalla.** Nada de tablas anchas: en celular todo se ve como lista.
 - **Menú con 5 secciones:** Productos · Textos · Reseñas · Cotizaciones · Apariencia (más "Inicio del panel"). En computador va fijo a la izquierda (la sección actual en azul con texto blanco); en celular, un botón **"Menú"** en la barra superior que abre el menú como cajón lateral. (Se descartó una barra abajo: 5 secciones con texto de 18 px no caben en 360 px.)
 - **Estilo (02/12, pedido de Felipe: "se ve antiguo"):** componentes de shadcn/ui adaptados (18 px, 48 px): paneles blancos sobre fondo neutro frío, interruptores, casillas tipo ficha, menú "⋮ Opciones", diálogos de confirmación y avisos flotantes (sonner). Nada de links subrayados como menú.
+- **Seguridad (29/12):** sexta sección del menú, para registrar los celulares de la verificación en dos pasos.
 - **"Cerrar sesión" siempre visible** arriba a la derecha.
 - **Después de cada acción, un aviso en palabras** que se queda unos segundos y se anuncia a lectores de pantalla: "Producto guardado. Ya se ve en la página."
 - **Errores sin códigos técnicos:** "No pudimos guardar. Revise su conexión e intente de nuevo." Cada campo con error dice qué corregir ("Escriba un precio mayor a 0").

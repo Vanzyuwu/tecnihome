@@ -237,7 +237,7 @@ La página no maneja pagos ni datos de clientes; lo crítico es la cuenta del du
 - Registro público desactivado en Supabase Auth; la única cuenta se crea a mano
 - Ser admin se verifica contra la tabla `admins`, no solo "tener sesión"
 - En el servidor se usa `supabase.auth.getUser()` (valida el token), no `getSession()`
-- 2FA (TOTP) disponible para el dueño; obligatorio en las cuentas del desarrollador
+- 2FA (TOTP) disponible para el dueño en panel → Seguridad (29/12). Si hay un celular registrado, `requireAdmin()`, las server actions **y la base** (`es_admin()`) exigen la sesión con código (`aal2`): la contraseña sola no permite cambiar nada; obligatorio en las cuentas del desarrollador
 
 **Autorización (RLS)**
 

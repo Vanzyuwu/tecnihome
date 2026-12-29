@@ -2,6 +2,8 @@
 
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { celularesRegistrados, comprobarCodigo } from "@/lib/auth";
+import { esquemaCodigo } from "@/lib/esquemas/codigo";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
 import { SITE_URL } from "@/lib/whatsapp";
 
@@ -50,6 +52,23 @@ export async function iniciarSesion(_previo: EstadoFormulario, datos: FormData):
     return { error: "Esta cuenta no tiene acceso al panel." };
   }
 
+  const destino = destinoSeguro(datos.get("volver"));
+  if (celularesRegistrados(data.user).length > 0) redirect(`/admin/verificar?volver=${encodeURIComponent(destino)}`);
+  redirect(destino);
+}
+
+const CODIGO_MALO = "Ese código no es correcto o ya cambió. Escriba el que se ve ahora en la app.";
+
+/** Segundo paso para entrar (tarea 2.3). */
+export async function verificarCodigo(_previo: EstadoFormulario, datos: FormData): Promise<EstadoFormulario> {
+  const leido = esquemaCodigo.safeParse(datos.get("codigo") ?? "");
+  if (!leido.success) return { errores: { codigo: leido.error.issues[0].message } };
+  const supabase = await crearClienteServidor();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { error: "Su sesión terminó. Vuelva a escribir su correo y contraseña." };
+  if (!(await comprobarCodigo(supabase, user, leido.data))) return { errores: { codigo: CODIGO_MALO } };
   redirect(destinoSeguro(datos.get("volver")));
 }
 
@@ -94,6 +113,14 @@ export async function guardarContrasenaNueva(_previo: EstadoFormulario, datos: F
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) return { error: "El link expiró o ya se usó. Pida uno nuevo." };
+
+  // Con celular registrado, Supabase exige el código también para cambiar la
+  // contraseña: quien entre al correo del dueño no puede tomarse el panel.
+  if (celularesRegistrados(user).length > 0) {
+    const codigo = esquemaCodigo.safeParse(datos.get("codigo") ?? "");
+    if (!codigo.success) return { errores: { codigo: codigo.error.issues[0].message } };
+    if (!(await comprobarCodigo(supabase, user, codigo.data))) return { errores: { codigo: CODIGO_MALO } };
+  }
 
   const { error } = await supabase.auth.updateUser({ password: leido.data.contrasena });
   if (error) return { error: "No pudimos guardar la contraseña. Pruebe con otra distinta e intente de nuevo." };
