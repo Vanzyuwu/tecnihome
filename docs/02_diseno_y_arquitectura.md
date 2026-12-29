@@ -206,7 +206,7 @@ Todas las tablas se crean el martes, en migraciones SQL dentro de `supabase/migr
 
 **Textos editables (RF-32):** las claves posibles, su ubicación, su límite y su texto por defecto viven en `lib/textos.ts` (una sola fuente). La página lee de la tabla `textos` y, si una clave no existe o la base no responde, usa el texto por defecto. Lista completa en [Panel del dueño](05_panel_admin.md) §4.
 
-**Límite de clics (RNF-15, RNF-26):** el route handler calcula `sha256(IP + user agent + sal del día)`, donde la sal del día se deriva de `CLICS_SECRETO` y la fecha. Ese hash va solo a `limite_clics` (nunca a `clics`), sirve para cortar a los visitantes que superan el tope y las filas se borran a las 24 horas. Tope: **30 clics por visitante cada 24 horas**. Implementación (03/12): `components/RegistroClics.tsx` escucha los clics en cualquier link `wa.me` de la parte pública y llama a `/api/clics` con `sendBeacon` (los links de cotización llevan `data-clic-*` con producto, tamaño y opción). El route handler descarta bots y pedidos de otros sitios, calcula el hash y llama a `registrar_clic` con la **secret key** (solo servidor, `lib/supabase/servicio.ts`); esa función solo la puede ejecutar `service_role`, así nadie puede inflar los números llamándola directo con la publishable key. Siempre responde 204.
+**Límite de clics (RNF-15, RNF-26):** el route handler calcula `sha256(IP + user agent + sal del día)`, donde la sal del día se deriva de `CLICS_SECRETO` y la fecha. Ese hash va solo a `limite_clics` (nunca a `clics`), sirve para cortar a los visitantes que superan el tope y las filas se borran a las 24 horas. Tope: **30 clics por visitante cada 24 horas**. Implementación (03/12): `components/RegistroClics.tsx` escucha los clics en cualquier link `wa.me` de la parte pública y llama a `/api/clics` con `sendBeacon` (los links de cotización llevan `data-clic-*` con producto, tamaño y opción). El route handler descarta bots y pedidos de otros sitios, calcula el hash y llama a `registrar_clic` con la **secret key** (solo servidor, `lib/supabase/servicio.ts`); esa función solo la puede ejecutar `service_role`, así nadie puede inflar los números llamándola directo con la publishable key. Siempre responde 204. La IP sale de la cabecera indicada en `CABECERA_IP` (Netlify: `x-nf-client-connection-ip`) o, si está vacía, del último valor de `x-forwarded-for`, que el visitante no puede inventar.
 
 **Storage:** bucket `fotos` (solo `image/jpeg`, `image/png`, `image/webp`, hasta 5 MB) y bucket `manuales` (solo `application/pdf`, hasta 10 MB). Ambos con lectura pública y escritura solo admin.
 
@@ -274,7 +274,7 @@ Mismo patrón para `categorias`, `variantes`, `configuracion` y `resenas`. `clic
 | Cabecera | Valor |
 | --- | --- |
 | `Strict-Transport-Security` | `max-age=63072000; includeSubDomains; preload` |
-| `Content-Security-Policy` | Estática, sin *nonce* (para mantener ISR): `default-src 'self'`; `script-src 'self' 'unsafe-inline'`; `style-src 'self' 'unsafe-inline'`; imágenes y conexiones solo del propio dominio y de Supabase; `frame-ancestors 'none'` |
+| `Content-Security-Policy` | Estática, sin *nonce* (para mantener ISR): `default-src 'self'`; `script-src 'self' 'unsafe-inline'`; `style-src 'self' 'unsafe-inline'`; imágenes y conexiones solo del propio dominio y de Supabase; `object-src`, `base-uri` y `form-action` cerrados; `frame-ancestors 'none'`. Implementada el 29/12; las pruebas fallan si bloquea algo |
 | `X-Frame-Options` | `DENY` |
 | `X-Content-Type-Options` | `nosniff` |
 | `Referrer-Policy` | `strict-origin-when-cross-origin` |
@@ -286,7 +286,7 @@ Mismo patrón para `categorias`, `variantes`, `configuracion` y `resenas`. `clic
 
 - `pg_dump` semanal (o GitHub Action programada), porque el plan gratuito de Supabase podría no incluir respaldos descargables; verificar condiciones vigentes
 - Copia de las fotos originales fuera de Supabase
-- ISR para que el sitio siga funcionando si el proyecto gratuito de Supabase se pausa por inactividad
+- Si la base se cae o se pausa, la página sigue mostrando la **última copia buena** (productos, precios, textos, horario). Para eso, quien lee la base **lanza el error** en vez de devolver un valor de reemplazo, y la copia vence recién al año (`lib/cache.ts`, 29/12). Ensayado con la base apagada, incluso reiniciando el servidor. No cubre: el panel, el registro de clics, las fotos guardadas en Supabase (salvo las que ya estén en caché) ni publicar una versión nueva mientras dure la pausa
 
 **Dependencias y monitoreo:** Dependabot activo, `npm audit` antes de publicar, revisión periódica de los logs de autenticación.
 

@@ -21,6 +21,18 @@ const esquema = z.object({
 const BOTS = /bot|crawl|spider|slurp|headless|preview|facebookexternalhit|whatsapp|python|curl|wget|httpclient/i;
 const nada = () => new Response(null, { status: 204 });
 
+/**
+ * IP para el límite de clics. Cualquiera puede inventar el comienzo de
+ * x-forwarded-for; el último valor lo agrega el servidor. Si el hosting
+ * entrega la IP en una cabecera propia, su nombre va en CABECERA_IP
+ * (Netlify: x-nf-client-connection-ip).
+ */
+function ipVisitante(cabeceras: Headers) {
+  const propia = process.env.CABECERA_IP;
+  const valor = propia ? cabeceras.get(propia) : cabeceras.get("x-forwarded-for")?.split(",").at(-1);
+  return valor?.trim() || "sin-ip";
+}
+
 export async function POST(pedido: Request) {
   const navegador = pedido.headers.get("user-agent") ?? "";
   if (!navegador || BOTS.test(navegador)) return nada();
@@ -28,7 +40,7 @@ export async function POST(pedido: Request) {
   // Solo clics que vienen de esta misma página.
   const origen = pedido.headers.get("origin");
   const host = pedido.headers.get("host");
-  if (!origen || !host || new URL(origen).host !== host) return nada();
+  if (!origen || !host || !URL.canParse(origen) || new URL(origen).host !== host) return nada();
 
   const cuerpo = await pedido.text();
   if (cuerpo.length > 500) return nada();
@@ -48,7 +60,7 @@ export async function POST(pedido: Request) {
   // Sal del día (hora de Chile): cambia cada día y no permite volver a la IP.
   const dia = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Santiago" }).format(new Date());
   const sal = createHmac("sha256", secreto).update(dia).digest("hex");
-  const ip = (pedido.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || pedido.headers.get("x-real-ip") || "sin-ip";
+  const ip = ipVisitante(pedido.headers);
   const hash = createHash("sha256").update(`${ip}|${navegador}|${sal}`).digest("hex");
 
   await supabase.rpc("registrar_clic", {

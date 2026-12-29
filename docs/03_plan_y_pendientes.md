@@ -32,7 +32,7 @@ Sin los productos y las fotos no se puede armar el catálogo; es lo más urgente
 **Preguntas de la presentación "Pasamanos para apoyo de movilidad reducida" (29/12).** Los 6 productos nuevos quedan cargados pero **ocultos** hasta tener estas respuestas y fotos propias:
 
 - [ ] ❓ **Rebaje de tina:** la lámina dice $245.000; la página, $180.000 solo y $320.000 instalado. ¿Cuál vale?
-- [ ] ❓ **¿Los precios de las láminas incluyen IVA e instalación?** (la página promete que todos incluyen IVA)
+- [ ] ❓ **¿Los precios de las láminas incluyen IVA e instalación?** (el inicio, el catálogo y el pie prometen que todos incluyen IVA: resolver **antes** de mostrar los productos a medida; su ficha ya no lo dice, 29/12)
 - [ ] ❓ **Visita a terreno:** ¿se cobra?, ¿se descuenta si compran?, ¿solo en la Región Metropolitana?
 - [ ] ❓ **Lámina 3** dice "Rampa… barandas" $90.000 y $220.000, pero las fotos son barras para WC con apoyo al piso (una y dos). ¿Es eso?
 - [ ] ❓ **Barandas de acero para rampa** (lámina 2): ¿se cobran por metro?, ¿hay valor referencial?
@@ -201,6 +201,8 @@ Acordada con Felipe después de revisar todo lo construido. Se trabaja **una tar
 
 > **11/12:** la tarea 1.1 (hosting) queda **en pausa** hasta hablar el costo con el dueño (opciones revisadas: Vercel Pro ~20 USD/mes, VPS de ZGH ~$11.900/mes con IVA y mantención propia, Netlify gratis sin confirmar soporte de Next 16; el hosting compartido de ZGH no sirve porque solo corre PHP). Mientras, se avanza con las tareas que no dependen de publicar ni cuestan dinero: 2.1, 2.3, 2.4, 3.2, 4.1 a 4.5. **Quién:** 🧑 Felipe · 👴 el dueño · 🤖 Claude.
 
+> **29/12, costos revisados (falta decidir y probar):** la propuesta es partir en **Netlify gratis** + Supabase gratis, pagando solo el dominio (~$9.990 al año). Netlify permite sitios comerciales y dice ser compatible con lo que usamos, pero **hay que comprobarlo** en una dirección provisoria. Da 300 créditos al mes y cada publicación gasta 15, así que se publica a mano, no con cada push; si se acaban, la página puede pausarse. Siguiente escalón: Netlify Personal, 9 USD/mes. Descartados: Vercel gratis (sus términos prohíben el uso comercial), hosting chileno con cPanel (Next.js "en modo limitado") y Neon (habría que rehacer login, dos pasos y fotos). Si se elige Netlify, las tareas 1.2 a 1.4 se hacen ahí.
+
 ### Etapa 1 · Publicar
 - [ ] **1.1 Decidir el hosting.** Vercel Pro (uso comercial) u otro. 🧑 decide · 🤖 compara. *Listo cuando:* hay plan elegido.
 - [ ] **1.2 Crear la cuenta y el proyecto en Vercel** con el correo del negocio, conectado al repo de GitHub. 🧑 · 🤖 guía. *Listo cuando:* hay una dirección `*.vercel.app` que carga.
@@ -215,14 +217,14 @@ Acordada con Felipe después de revisar todo lo construido. Se trabaja **una tar
   - *Secretos en GitHub* (Settings → Secrets and variables → Actions): `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `SUPABASE_DB_URL` (Supabase → Connect → **Session pooler**, con la contraseña de la base; los servidores de GitHub no tienen IPv6 para la conexión directa) y `RESPALDO_CLAVE` (clave larga guardada en el gestor de contraseñas: **sin ella los respaldos no se pueden abrir**).
   - *Restaurar:* 1) descargar el artefacto de la acción; 2) `gpg -d respaldo-AAAA-MM-DD.tar.gz.gpg > respaldo.tar.gz` (pide `RESPALDO_CLAVE`) y `tar -xzf respaldo.tar.gz`; 3) en un proyecto de Supabase vacío, correr `base/public.sql` en el SQL Editor (o con `psql`), crear de nuevo el usuario del dueño y su fila en `admins` (o cargar `base/auth.sql` con `psql` si se quiere el mismo id); 4) subir el contenido de `storage/fotos` y `storage/manuales` a los buckets del mismo nombre, con las mismas rutas.
   - *11/12:* primera corrida en verde (respaldo de 7 KB cifrado, descargado y descifrado con éxito: 11 tablas de `public` y la cuenta del dueño). `SUPABASE_DB_URL` se carga con `scripts/cargar-secreto-db.ps1` (pide la contraseña sin mostrarla).
-  - *29/12:* Supabase **se volvió a pausar** entre el 19 y el 21/12, aunque la consulta cada 3 días respondía bien (16 y 19/12). Los respaldos del 21 y 28/12 fallaron por eso; el último bueno es del 15/12. Ahora la consulta es diaria, lee todas las tablas públicas y, si está pausado, el error lo dice y GitHub manda un correo. Supabase no publica cuánta actividad exige: **solo el plan Pro garantiza que no se pause**. Con la página publicada, una pausa la deja sin productos.
+  - *29/12:* Supabase **se volvió a pausar** entre el 19 y el 21/12, aunque la consulta cada 3 días respondía bien (16 y 19/12). Los respaldos del 21 y 28/12 fallaron por eso; el último bueno es del 15/12. Ahora la consulta es diaria, lee todas las tablas públicas y, si está pausado, el error lo dice y GitHub manda un correo. Supabase no publica cuánta actividad exige: **solo el plan Pro garantiza que no se pause**. Su documentación dice que normalmente bastan unas pocas consultas diarias (hoy son 7). Desde el 29/12 una pausa ya no deja la página sin productos: sigue mostrando la última copia buena (docs/02 §7).
   - *Ojo:* en repos públicos, GitHub apaga las tareas programadas tras 60 días sin commits (avisa por correo y se reactivan con un botón).
   - *11/12:* el proyecto se encontró **pausado** (8 días sin actividad). Se reactiva desde el panel de Supabase ("Restore project"); el plan gratis permite reactivarlo dentro de 90 días.
 - [ ] **2.2 Correo propio (SMTP)** para los avisos de Supabase, con Resend y el dominio. 🧑 · 🤖 guía. *Listo cuando:* el correo de restablecer llega desde el dominio y no a spam.
-- [ ] **2.3 Verificación en dos pasos (MFA)** en el panel: activar y pedir el código al entrar. 🤖 · 👴 la activa en su celular. *Listo cuando:* entrar al panel pide el código.
+- [x] **2.3 Verificación en dos pasos (MFA)** en el panel: activar y pedir el código al entrar. 🤖 · 👴 la activa en su celular. *Listo cuando:* entrar al panel pide el código.
   - *Implementación (29/12):* panel → **Seguridad**. Se registra el celular con un QR (Google Authenticator o similar) y desde ahí se pide el código al entrar y al cambiar la contraseña. Hasta 3 celulares: **conviene registrar dos** (el del dueño y el de Felipe). Mientras no haya ninguno, todo funciona como antes. La base también lo exige (`es_admin()`, migración `20261229010000_segundo_paso.sql`).
   - *Si se pierden todos los celulares:* en Supabase → SQL Editor, correr `delete from auth.mfa_factors where user_id = (select id from auth.users where email = 'CORREO_DEL_PANEL');`. Se vuelve a entrar solo con la contraseña y se registra el celular nuevo. Por eso la cuenta de Supabase tiene que tener su propia verificación en dos pasos.
-  - *Falta:* registrar los celulares reales.
+  - *29/12:* Felipe la activó y la probó en la base real. *Falta:* registrar un segundo celular (el del dueño).
 - [x] **2.4 Guardados "todo o nada"**: tamaños, orden de fotos y foto principal en funciones de Postgres con transacción. 🤖. *Listo cuando:* las pruebas de cortar a la mitad no dejan datos a medias.
 
 ### Etapa 3 · Completar

@@ -180,8 +180,12 @@ export async function reemplazarFoto(entrada: z.input<typeof esquemaReemplazo>):
     .from("fotos_producto")
     .update({ ruta: leido.data.ruta, descripcion: leido.data.descripcion })
     .eq("id", foto.id);
-  if (error) return { ok: false, error: ERROR_GUARDAR };
-  await supabase.storage.from("fotos").remove([foto.ruta]);
+  if (error) {
+    // No se guardó: se borra la foto recién subida para no dejarla suelta.
+    if (leido.data.ruta !== foto.ruta) await supabase.storage.from("fotos").remove([leido.data.ruta]);
+    return { ok: false, error: ERROR_GUARDAR };
+  }
+  if (leido.data.ruta !== foto.ruta) await supabase.storage.from("fotos").remove([foto.ruta]);
   renovarPagina();
   return { ok: true, mensaje: "Foto reemplazada. Ya se ve en la página." };
 }
@@ -296,13 +300,17 @@ export async function guardarManual(entrada: z.input<typeof esquemaManual>): Pro
   if (ruta !== null && !rutaValida(productoId, ruta, "pdf")) return { ok: false, error: ERROR_GUARDAR };
   const { supabase } = admin;
 
-  const { data: p } = await supabase.from("productos").select("manual_pdf").eq("id", productoId).single();
+  const { data: p, error: errorLectura } = await supabase.from("productos").select("manual_pdf").eq("id", productoId).single();
+  if (errorLectura) return { ok: false, error: ERROR_GUARDAR };
   const { error } = await supabase
     .from("productos")
     .update({ manual_pdf: ruta, actualizado_en: new Date().toISOString() })
     .eq("id", productoId);
-  if (error) return { ok: false, error: ERROR_GUARDAR };
-  if (p?.manual_pdf && p.manual_pdf !== ruta) await supabase.storage.from("manuales").remove([p.manual_pdf]);
+  if (error) {
+    if (ruta && ruta !== p.manual_pdf) await supabase.storage.from("manuales").remove([ruta]);
+    return { ok: false, error: ERROR_GUARDAR };
+  }
+  if (p.manual_pdf && p.manual_pdf !== ruta) await supabase.storage.from("manuales").remove([p.manual_pdf]);
   renovarPagina();
   return { ok: true, mensaje: ruta ? "Manual guardado. Ya se puede ver en la ficha." : "Manual quitado." };
 }

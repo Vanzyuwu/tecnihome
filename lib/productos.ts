@@ -1,6 +1,7 @@
 import "server-only";
 import { createClient } from "@supabase/supabase-js";
-import { cacheLife, cacheTag } from "next/cache";
+import { cacheTag } from "next/cache";
+import { duracionBase } from "./cache";
 import type { Ilustracion, Producto, Variante, Zona } from "./productos-tipos";
 import { urlPublica } from "./storage";
 import { supabaseEnv } from "./supabase/env";
@@ -40,7 +41,7 @@ type Fila = {
 export async function obtenerProductos(): Promise<Producto[]> {
   "use cache";
   cacheTag(TAG_PRODUCTOS);
-  cacheLife("days");
+  duracionBase();
 
   const { url, publishableKey } = supabaseEnv();
   const supabase = createClient(url, publishableKey, {
@@ -53,6 +54,7 @@ export async function obtenerProductos(): Promise<Producto[]> {
     .order("creado_en", { ascending: true })
     .returns<Fila[]>();
 
+  // A propósito: Next conserva la última copia buena (ver lib/cache.ts).
   if (error) throw new Error(`No se pudieron leer los productos: ${error.message}`);
 
   return (

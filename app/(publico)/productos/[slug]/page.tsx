@@ -146,7 +146,7 @@ export default async function FichaProducto({ params }: PageProps<"/productos/[s
             <li className="flex items-start gap-3">
               <CreditCardIcon aria-hidden="true" className="mt-0.5 size-6 shrink-0 text-primary" />
               <span>
-                <span className="font-bold">Precios con IVA.</span> Transferencia, efectivo o tarjeta con link de pago.
+                <span className="font-bold">{producto.aMedida ? "Formas de pago." : "Precios con IVA."}</span> Transferencia, efectivo o tarjeta con link de pago.
               </span>
             </li>
           </ul>

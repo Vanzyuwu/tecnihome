@@ -51,6 +51,11 @@ test("un producto a medida se guarda con su unidad y puede quedar «A cotizar»"
 });
 
 test("verificación en dos pasos: activar, entrar con código y quitar el celular", async ({ page }) => {
+  // También vigila que la política de contenido no bloquee el código QR.
+  const bloqueos: string[] = [];
+  page.on("console", (m) => {
+    if (/Content Security Policy/i.test(m.text())) bloqueos.push(m.text());
+  });
   const conDosPasos = () => entrar(page, DUENO.contrasena, "dospasos@prueba.test");
   await page.goto("/admin/seguridad");
   await conDosPasos();
@@ -90,4 +95,5 @@ test("verificación en dos pasos: activar, entrar con código y quitar el celula
   await page.getByRole("button", { name: /^Quitar/ }).click();
   await page.getByRole("button", { name: "Sí, quitar" }).click();
   await expect(page.getByText("está apagada")).toBeVisible();
+  expect(bloqueos).toEqual([]);
 });

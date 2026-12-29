@@ -1,4 +1,13 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+/** La política de contenido (next.config.ts) no debe bloquear nada que la página use. */
+function vigilarBloqueos(page: Page) {
+  const bloqueos: string[] = [];
+  page.on("console", (m) => {
+    if (/Content Security Policy/i.test(m.text())) bloqueos.push(m.text());
+  });
+  return bloqueos;
+}
 
 const PAGINAS = ["/", "/productos", "/productos/barra-de-bano", "/productos/pasamanos-de-madera", "/productos/rampa-de-acceso", "/despacho-e-instalacion", "/contacto"];
 const mensaje = (href: string | null) => new URL(href!).searchParams.get("text")!;
@@ -79,4 +88,23 @@ test("sitemap con los productos visibles y robots sin el panel", async ({ reques
   expect(mapa).toContain("/productos/pasamanos-de-madera");
   expect(mapa).not.toContain("producto-oculto");
   expect(await (await request.get("/robots.txt")).text()).toContain("Disallow: /admin");
+});
+
+test("cabeceras de seguridad, y el registro de clics nunca responde con error", async ({ request }) => {
+  const r = await request.get("/");
+  expect(r.headers()["x-frame-options"]).toBe("DENY");
+  expect(r.headers()["content-security-policy"]).toContain("frame-ancestors 'none'");
+  expect(r.headers()["x-powered-by"]).toBeUndefined();
+  for (const origin of ["null", "basura", "https://otro.cl"]) {
+    const clic = await request.post("/api/clics", { headers: { origin }, data: '{"tipo":"general"}' });
+    expect(clic.status()).toBe(204);
+  }
+});
+
+test("la política de contenido no bloquea nada en las páginas públicas", async ({ page }) => {
+  const bloqueos = vigilarBloqueos(page);
+  for (const ruta of ["/", "/productos", "/productos/barra-de-bano", "/despacho-e-instalacion", "/contacto"]) {
+    await page.goto(ruta, { waitUntil: "networkidle" });
+  }
+  expect(bloqueos).toEqual([]);
 });

@@ -2,7 +2,35 @@ import type { NextConfig } from "next";
 
 const supabaseHost = process.env.NEXT_PUBLIC_SUPABASE_URL ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).hostname : null;
 
+// Cabeceras de seguridad (docs/02 §7, RNF-25). La política de contenido es
+// fija, sin código único por visita: exigirlo obligaría a armar cada página
+// en cada visita y se perdería la caché. Todo sale del propio dominio y de
+// Supabase; nada más puede cargarse.
+const supabaseOrigen = process.env.NEXT_PUBLIC_SUPABASE_URL ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).origin : "";
+const enDesarrollo = process.env.NODE_ENV === "development"; // la recarga en vivo usa eval y ws:
+const POLITICA = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${enDesarrollo ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  `img-src 'self' data: blob: ${supabaseOrigen}`, // data: = código QR; blob: = vista previa al subir
+  `connect-src 'self' ${supabaseOrigen}${enDesarrollo ? " ws:" : ""}`,
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+].join("; ");
+const CABECERAS = [
+  { key: "Content-Security-Policy", value: POLITICA },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" }, // solo tiene efecto con https
+];
+
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  headers: async () => [{ source: "/:path*", headers: CABECERAS }],
   cacheComponents: true,
   images: {
     remotePatterns: [
