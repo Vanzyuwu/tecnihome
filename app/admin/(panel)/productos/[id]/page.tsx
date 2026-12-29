@@ -103,7 +103,7 @@ export default async function EditarProducto({ params, searchParams }: PageProps
       {aviso === "creado" && <AvisoAlCargar texto="Producto creado." />}
 
       <EditorProducto
-        key={`${p.id}-${fotos.length}`}
+        key={p.id}
         modo="guardado"
         productoId={p.id}
         iniciales={iniciales}

@@ -36,6 +36,14 @@ export function ListaProductos({ filas: iniciales }: { filas: FilaLista[] }) {
   const [busqueda, setBusqueda] = useState("");
   const [pendiente, iniciar] = useTransition();
 
+  // Next guarda esta pantalla al navegar: cuando el servidor manda datos
+  // nuevos (otra foto, otro precio), se usan esos y no los de la primera visita.
+  const [base, setBase] = useState(iniciales);
+  if (base !== iniciales) {
+    setBase(iniciales);
+    setFilas(iniciales);
+  }
+
   const visibles = filas.filter((f) => normalizar(f.nombre).includes(normalizar(busqueda.trim())));
 
   function cambiar(id: number, campo: CampoInterruptor, valor: boolean) {

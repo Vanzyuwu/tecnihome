@@ -97,3 +97,48 @@ test("verificación en dos pasos: activar, entrar con código y quitar el celula
   await expect(page.getByText("está apagada")).toBeVisible();
   expect(bloqueos).toEqual([]);
 });
+
+test("al volver a una pantalla del panel se ven los datos nuevos, no los de la primera visita", async ({ page }) => {
+  await page.request.post("http://localhost:54399/_oculto");
+  await page.goto("/admin/productos");
+  await entrar(page);
+  const fila = page.getByRole("listitem").filter({ hasText: "Producto oculto" });
+  const irALista = () => page.getByRole("link", { name: "Productos", exact: true }).filter({ visible: true }).first().click();
+  await expect(fila.getByText("Sin foto")).toBeVisible();
+
+  // Lista: la foto agregada desde la edición aparece al volver.
+  await fila.getByRole("link").click();
+  await expect(page.getByLabel("Nombre del producto")).toHaveValue("Producto oculto");
+  const agotado = page.getByRole("switch", { name: "Agotado" }).filter({ visible: true });
+  await expect(agotado).not.toBeChecked();
+  await page.request.post("http://localhost:54399/_oculto?foto");
+  await irALista();
+  await expect(fila).toBeVisible();
+  await expect(fila.getByText("Sin foto")).toHaveCount(0);
+
+  // Edición: lo cambiado en la lista también aparece al volver.
+  await fila.getByRole("switch", { name: "Agotado" }).click();
+  await expect(page.getByText("Producto oculto: guardado.")).toBeVisible();
+  await fila.getByRole("link").click();
+  await expect(page.getByLabel("Nombre del producto").filter({ visible: true })).toHaveValue("Producto oculto");
+  await expect(agotado).toBeChecked();
+});
+
+test("después de crear un producto, «Agregar producto» parte en blanco", async ({ page }) => {
+  await page.goto("/admin/productos");
+  await entrar(page);
+  const agregar = page.getByRole("link", { name: "Agregar producto" }).filter({ visible: true });
+  const campo = (nombre: string | RegExp) => page.getByLabel(nombre).filter({ visible: true });
+  await agregar.click();
+  await campo("Nombre del producto").fill("Asiento de ducha");
+  await campo("Descripción").fill("Para sentarse en la ducha.");
+  await page.getByRole("checkbox", { name: "Ducha" }).check();
+  await campo(/Precio solo/).fill("20000");
+  await campo("Precio instalado").fill("40000");
+  await page.getByRole("button", { name: "Crear producto" }).click();
+  await expect(page).toHaveURL(/\/admin\/productos\/5/);
+  await page.getByRole("link", { name: "Productos", exact: true }).filter({ visible: true }).first().click();
+  await agregar.click();
+  await expect(page).toHaveURL(/\/nuevo/);
+  await expect(campo("Nombre del producto")).toHaveValue("");
+});

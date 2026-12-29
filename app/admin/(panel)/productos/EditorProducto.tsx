@@ -96,6 +96,15 @@ export function EditorProducto(props: Props) {
   const [manualNuevo, setManualNuevo] = useState<File | null>(null);
   const esNuevo = props.modo === "nuevo";
 
+  // Next guarda esta pantalla al navegar: si el producto cambió en otra parte
+  // (por ejemplo en la lista), se usan los datos nuevos para no guardar encima
+  // los viejos. Lo que esté escrito y sin guardar no se toca.
+  const [base, setBase] = useState(props.iniciales);
+  if (!cambios && base !== props.iniciales) {
+    setBase(props.iniciales);
+    setDatos(props.iniciales);
+  }
+
   useEffect(() => {
     if (!cambios && !(esNuevo && fotosNuevas.length > 0)) return;
     const avisar = (e: BeforeUnloadEvent) => e.preventDefault();
@@ -200,6 +209,10 @@ export function EditorProducto(props: Props) {
       }
       setProgreso(null);
       fotosNuevas.forEach((f) => URL.revokeObjectURL(f.url));
+      // Deja el formulario en blanco para el próximo producto.
+      descartar();
+      setFotosNuevas([]);
+      setManualNuevo(null);
       if (fallas > 0) toast.error(`Producto creado, pero ${fallas === 1 ? "un archivo no se subió" : `${fallas} archivos no se subieron`}. Intente agregarlos de nuevo.`);
       router.push(`/admin/productos/${id}?aviso=creado`);
     });
@@ -420,7 +433,7 @@ export function EditorProducto(props: Props) {
 
           <Panel id="fotos" titulo="Fotos" descripcion="Use fotos más anchas que altas (4:3).">
             {props.modo === "guardado" ? (
-              <FotosProducto modo="guardado" productoId={props.productoId} fotos={fotosVista} />
+              <FotosProducto key={fotosVista.length} modo="guardado" productoId={props.productoId} fotos={fotosVista} />
             ) : (
               <FotosProducto
                 modo="nuevo"

@@ -33,6 +33,7 @@ const tablas = {
   textos: [], resenas: [], clics: [], fotos_producto: [],
   admins: usuarios.map((u) => ({ user_id: u.id })),
 };
+const OCULTO = tablas.productos.at(-1); // no sale en la página: cambiarlo no afecta a las otras pruebas
 const pedidos = [];
 
 const b64 = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
@@ -65,6 +66,13 @@ createServer(async (req, res) => {
   };
 
   if (url.pathname === "/_pedidos") return responder(200, pedidos);
+  // Solo para las pruebas: pone una foto en el producto oculto, o lo deja como al principio.
+  if (url.pathname === "/_oculto") {
+    const conFoto = url.searchParams.has("foto");
+    OCULTO.agotado = false;
+    OCULTO.fotos_producto = !conFoto ? [] : [{ id: 1, producto_id: OCULTO.id, ruta: "productos/5/prueba.webp", descripcion: "Foto de prueba", es_principal: true, orden: 1 }];
+    return responder(200, {});
+  }
   if (url.pathname === "/auth/v1/token") {
     const { email, password } = JSON.parse(cuerpo);
     const u = usuarios.find((x) => x.email === email);
@@ -97,12 +105,17 @@ createServer(async (req, res) => {
   if (rpc) {
     const datos = JSON.parse(cuerpo || "{}");
     pedidos.push({ rpc, datos });
-    return responder(200, rpc === "guardar_producto" ? (datos.p_id ?? 99) : null);
+    return responder(200, rpc === "guardar_producto" ? (datos.p_id ?? OCULTO.id) : null);
   }
   const tabla = url.pathname.match(/^\/rest\/v1\/(\w+)$/)?.[1];
   if (!tabla || !(tabla in tablas)) return responder(404, { message: "no existe" });
   if (!["GET", "HEAD"].includes(req.method)) {
     pedidos.push({ tabla, metodo: req.method, datos: cuerpo ? JSON.parse(cuerpo) : null });
+    if (tabla === "productos" && req.method === "PATCH") {
+      // Solo "agotado": si el oculto pasara a visible, fallarían las pruebas de la página.
+      const { agotado } = JSON.parse(cuerpo);
+      if (agotado !== undefined) for (const f of filtrar(tablas.productos, url.searchParams)) f.agotado = agotado;
+    }
     return responder(204);
   }
   const filas = filtrar(tablas[tabla], url.searchParams);
