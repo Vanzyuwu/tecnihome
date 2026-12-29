@@ -32,7 +32,7 @@ export async function crearClienteServidor() {
           );
         } catch {
           // Los Server Components no pueden escribir cookies. No es un
-          // problema: proxy.ts (se crea el miércoles) renueva la sesión.
+          // problema: proxy.ts renueva la sesión.
         }
       },
     },

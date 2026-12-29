@@ -19,7 +19,12 @@ const POLITICA = [
   "form-action 'self'",
   "frame-ancestors 'none'",
 ].join("; ");
+// Mientras no haya dominio propio con https (en local o en la dirección
+// provisoria de Netlify), se pide a los buscadores que no muestren la página.
+const sitio = process.env.NEXT_PUBLIC_SITE_URL ?? "";
+const esProvisoria = !sitio.startsWith("https://") || new URL(sitio).hostname.endsWith(".netlify.app");
 const CABECERAS = [
+  ...(esProvisoria ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] : []),
   { key: "Content-Security-Policy", value: POLITICA },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "X-Content-Type-Options", value: "nosniff" },

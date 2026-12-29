@@ -95,6 +95,8 @@ test("cabeceras de seguridad, y el registro de clics nunca responde con error", 
   expect(r.headers()["x-frame-options"]).toBe("DENY");
   expect(r.headers()["content-security-policy"]).toContain("frame-ancestors 'none'");
   expect(r.headers()["x-powered-by"]).toBeUndefined();
+  // Sin dominio propio con https, los buscadores no deben mostrar la página.
+  expect(r.headers()["x-robots-tag"]).toContain("noindex");
   for (const origin of ["null", "basura", "https://otro.cl"]) {
     const clic = await request.post("/api/clics", { headers: { origin }, data: '{"tipo":"general"}' });
     expect(clic.status()).toBe(204);

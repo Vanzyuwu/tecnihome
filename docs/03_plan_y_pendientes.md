@@ -227,6 +227,12 @@ Acordada con Felipe después de revisar todo lo construido. Se trabaja **una tar
   - *29/12:* Felipe la activó y la probó en la base real. *Falta:* registrar un segundo celular (el del dueño).
 - [x] **2.4 Guardados "todo o nada"**: tamaños, orden de fotos y foto principal en funciones de Postgres con transacción. 🤖. *Listo cuando:* las pruebas de cortar a la mitad no dejan datos a medias.
 
+- [ ] **2.5 Revisión de seguridad antes de publicar.** 🤖 código y base · 🧑 cuentas. *Listo cuando:* Felipe marcó lo de las cuentas.
+  - *29/12, revisado en la base real como visitante sin sesión:* registro y sesiones anónimas desactivados; no se puede crear, cambiar ni borrar nada en las tablas, ni subir archivos, ni leer productos ocultos, `clics`, `limite_clics` o `admins`, ni usar las funciones del panel.
+  - *En el código:* todas las páginas y acciones del panel verifican al admin; ninguna clave de `.env.local` está en el historial de git, y las secretas no están en lo que recibe el navegador; `npm audit` en 0. Se agregó `noindex` automático mientras `NEXT_PUBLIC_SITE_URL` no sea un dominio propio con https (`next.config.ts`).
+  - *Falta (🧑):* verificación en dos pasos en las cuentas de GitHub, Supabase, Netlify y el correo del panel; segundo celular en el panel; confirmar que `RESPALDO_CLAVE` está en un gestor de contraseñas.
+  - *Al publicar en Netlify:* desactivar las vistas previas de *pull requests* (el repo es público y ese código, si viene de un desconocido, no debe acercarse a las claves) y comprobar ahí mismo las cabeceras y la IP del límite de clics.
+
 ### Etapa 3 · Completar
 - [ ] **3.1 Datos del dueño:** fotos reales, logo, nombre (sin RUT), carga máxima, tipos de muro y frase de visita técnica. 👴 entrega · 🧑🤖 cargan (casi todo desde el panel). *Listo cuando:* no quedan `TODO(dueño)` ni fotos de Unsplash.
 - [ ] *(borrador en [06](06_borrador_terminos_y_privacidad.md), faltan respuestas del dueño)* **3.2 Términos y cambios** (incluye revisar el derecho a retracto en ventas a distancia) y **Privacidad**. 👴 confirma con asesoría · 🤖 redacta. *Listo cuando:* las dos páginas están enlazadas en el pie.
