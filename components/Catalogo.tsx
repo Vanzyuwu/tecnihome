@@ -3,6 +3,7 @@
 import { SearchIcon, SlidersHorizontalIcon, XIcon } from "lucide-react";
 import { useId, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { resumenPrecio } from "@/lib/precios";
 import { ZONAS, type Producto, type Zona } from "@/lib/productos-tipos";
 import { linkConMensaje, MENSAJE_ASESORIA } from "@/lib/whatsapp";
 import { IconoWhatsApp } from "./BotonWhatsApp";
@@ -16,7 +17,12 @@ import { TarjetaProducto } from "./TarjetaProducto";
 
 type Orden = "menor" | "mayor" | "nombre";
 
-const desde = (p: Producto, campo: "precio_solo" | "precio_instalado") => Math.min(...p.variantes.map((v) => v[campo]));
+/** Compara por precio. Los "A cotizar" (sin valor) van siempre al final. */
+function compararPrecio(a: Producto, b: Producto, sentido: 1 | -1) {
+  const [x, y] = [resumenPrecio(a).valor, resumenPrecio(b).valor];
+  if (x === null || y === null) return Number(x === null) - Number(y === null);
+  return (x - y) * sentido;
+}
 
 /** Quita tildes y mayúsculas para que "baño" y "bano" encuentren lo mismo. */
 const normalizar = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
@@ -46,8 +52,8 @@ export function Catalogo({ productos }: { productos: Producto[] }) {
       orden === "nombre"
         ? a.nombre.localeCompare(b.nombre, "es")
         : orden === "menor"
-          ? desde(a, "precio_instalado") - desde(b, "precio_instalado")
-          : desde(b, "precio_instalado") - desde(a, "precio_instalado"),
+          ? compararPrecio(a, b, 1)
+          : compararPrecio(a, b, -1),
     );
   }, [productos, busqueda, zonas, soloDisponibles, orden]);
 

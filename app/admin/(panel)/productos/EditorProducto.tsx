@@ -32,6 +32,7 @@ export type VarianteFormulario = {
   nombre: string;
   precio_solo: string;
   precio_instalado: string;
+  precio_referencia: string;
   carga_maxima_kg: string;
 };
 
@@ -48,6 +49,8 @@ export type DatosFormulario = {
   agotado: boolean;
   destacado: boolean;
   activo: boolean;
+  a_medida: boolean;
+  unidad_precio: string;
   variantes: VarianteFormulario[];
 };
 
@@ -69,6 +72,7 @@ const nuevaVariante = (): VarianteFormulario => ({
   nombre: "",
   precio_solo: "",
   precio_instalado: "",
+  precio_referencia: "",
   carga_maxima_kg: "",
 });
 
@@ -132,11 +136,15 @@ export function EditorProducto(props: Props) {
       destacado: datos.destacado,
       // Al crear nace oculto; si pidió mostrarlo, se enciende después de subir las fotos.
       activo: esNuevo ? false : datos.activo,
+      a_medida: datos.a_medida,
+      unidad_precio: datos.a_medida ? datos.unidad_precio : null,
       variantes: datos.variantes.map((v) => ({
         id: v.id,
         nombre: v.nombre,
-        precio_solo: leerPrecio(v.precio_solo),
-        precio_instalado: leerPrecio(v.precio_instalado),
+        // A medida: solo el valor referencial, y puede ir vacío ("A cotizar").
+        precio_solo: datos.a_medida ? null : leerPrecio(v.precio_solo),
+        precio_instalado: datos.a_medida ? null : leerPrecio(v.precio_instalado),
+        precio_referencia: !datos.a_medida || v.precio_referencia.trim() === "" ? null : leerPrecio(v.precio_referencia),
         carga_maxima_kg: v.carga_maxima_kg.trim() === "" ? null : leerPrecio(v.carga_maxima_kg),
       })),
     };
@@ -277,6 +285,26 @@ export function EditorProducto(props: Props) {
             descripcion="Precios con IVA incluido. Si el producto tiene un solo tamaño, deje una sola fila."
           >
             {error("variantes") && <p className="mb-4 font-bold text-destructive">{error("variantes")}</p>}
+            <div className="mb-5 flex flex-col gap-4">
+              <FilaInterruptor
+                texto="Se hace a medida, con visita"
+                ayuda="Para pasamanos, rampas y similares. Muestra un valor referencial o «A cotizar»."
+                activo={datos.a_medida}
+                alCambiar={(v) => poner("a_medida", v)}
+              />
+              {datos.a_medida && (
+                <CampoTexto
+                  id="unidad-precio"
+                  etiqueta="El valor es por…"
+                  opcional
+                  ayuda="Ejemplo: metro lineal. Si es por el producto completo, déjelo vacío."
+                  value={datos.unidad_precio}
+                  maxLength={30}
+                  alCambiar={(v) => poner("unidad_precio", v)}
+                  error={error("unidad_precio")}
+                />
+              )}
+            </div>
             <ol className="flex flex-col gap-4">
               {datos.variantes.map((v, i) => {
                 const base = `variantes.${i}`;
@@ -321,26 +349,43 @@ export function EditorProducto(props: Props) {
                         alCambiar={(t) => ponerVariante(v.clave, "carga_maxima_kg", t)}
                         error={error(`${base}.carga_maxima_kg`)}
                       />
-                      <CampoTexto
-                        id={`v${v.clave}-solo`}
-                        etiqueta="Precio solo el producto"
-                        inputMode="numeric"
-                        prefijo="$"
-                        value={v.precio_solo}
-                        alCambiar={(t) => ponerVariante(v.clave, "precio_solo", t)}
-                        alSalir={(t) => ponerVariante(v.clave, "precio_solo", formatoMiles(t))}
-                        error={error(`${base}.precio_solo`)}
-                      />
-                      <CampoTexto
-                        id={`v${v.clave}-instalado`}
-                        etiqueta="Precio instalado"
-                        inputMode="numeric"
-                        prefijo="$"
-                        value={v.precio_instalado}
-                        alCambiar={(t) => ponerVariante(v.clave, "precio_instalado", t)}
-                        alSalir={(t) => ponerVariante(v.clave, "precio_instalado", formatoMiles(t))}
-                        error={error(`${base}.precio_instalado`)}
-                      />
+                      {datos.a_medida ? (
+                        <CampoTexto
+                          id={`v${v.clave}-referencia`}
+                          etiqueta="Valor referencial"
+                          opcional
+                          ayuda="Vacío = «A cotizar»."
+                          inputMode="numeric"
+                          prefijo="$"
+                          value={v.precio_referencia}
+                          alCambiar={(t) => ponerVariante(v.clave, "precio_referencia", t)}
+                          alSalir={(t) => ponerVariante(v.clave, "precio_referencia", formatoMiles(t))}
+                          error={error(`${base}.precio_referencia`)}
+                        />
+                      ) : (
+                        <>
+                          <CampoTexto
+                            id={`v${v.clave}-solo`}
+                            etiqueta="Precio solo el producto"
+                            inputMode="numeric"
+                            prefijo="$"
+                            value={v.precio_solo}
+                            alCambiar={(t) => ponerVariante(v.clave, "precio_solo", t)}
+                            alSalir={(t) => ponerVariante(v.clave, "precio_solo", formatoMiles(t))}
+                            error={error(`${base}.precio_solo`)}
+                          />
+                          <CampoTexto
+                            id={`v${v.clave}-instalado`}
+                            etiqueta="Precio instalado"
+                            inputMode="numeric"
+                            prefijo="$"
+                            value={v.precio_instalado}
+                            alCambiar={(t) => ponerVariante(v.clave, "precio_instalado", t)}
+                            alSalir={(t) => ponerVariante(v.clave, "precio_instalado", formatoMiles(t))}
+                            error={error(`${base}.precio_instalado`)}
+                          />
+                        </>
+                      )}
                     </div>
                   </li>
                 );

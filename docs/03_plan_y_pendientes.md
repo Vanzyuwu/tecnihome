@@ -29,6 +29,19 @@ Sin los productos y las fotos no se puede armar el catálogo; es lo más urgente
 
 **Formulario con todas las preguntas para el tío:** ya enviado; sus links se guardan fuera del repositorio.
 
+**Preguntas de la presentación "Pasamanos para apoyo de movilidad reducida" (29/12).** Los 6 productos nuevos quedan cargados pero **ocultos** hasta tener estas respuestas y fotos propias:
+
+- [ ] ❓ **Rebaje de tina:** la lámina dice $245.000; la página, $180.000 solo y $320.000 instalado. ¿Cuál vale?
+- [ ] ❓ **¿Los precios de las láminas incluyen IVA e instalación?** (la página promete que todos incluyen IVA)
+- [ ] ❓ **Visita a terreno:** ¿se cobra?, ¿se descuenta si compran?, ¿solo en la Región Metropolitana?
+- [ ] ❓ **Lámina 3** dice "Rampa… barandas" $90.000 y $220.000, pero las fotos son barras para WC con apoyo al piso (una y dos). ¿Es eso?
+- [ ] ❓ **Barandas de acero para rampa** (lámina 2): ¿se cobran por metro?, ¿hay valor referencial?
+- [ ] ❓ **Rampas:** ¿qué norma cumplen exactamente? No se publica "según normativa" sin confirmarlo
+- [ ] ❓ **Barra "flexible" para WC:** ¿es la abatible, que se levanta? ¿De qué material es?
+- [ ] ❓ **Fotos:** varias láminas usan imágenes que parecen de catálogos o de otras tiendas (cotas dibujadas, flechas de un carrusel). No se publican. ¿Las de la escalera y el pasillo son trabajos propios?
+
+**Pendientes anteriores:**
+
 - [ ] ❓ **Dominio:** revisar en nic.cl si `tecnihome.cl` está disponible (alternativas: `tecnihomechile.cl`, `ayudandoconsentido.cl`) y comprarlo a nombre del dueño
 - [ ] ❓ **Fotos reales** de los productos para reemplazar las de muestra
 - [ ] ❓ **Variantes reales** de cada producto con sus precios (por ahora se usan variantes de muestra sacadas de internet)
@@ -197,27 +210,29 @@ Acordada con Felipe después de revisar todo lo construido. Se trabaja **una tar
 - [ ] **1.6 Prueba completa en producción:** cotizar, panel, subir foto, ver clic en Cotizaciones. 🧑🤖. *Listo cuando:* todo pasa y se borraron los datos de prueba.
 
 ### Etapa 2 · Proteger
-- [x] **2.1 Anti-pausa y respaldo semanal** con GitHub Actions (toque cada 3 días + `pg_dump` guardado). 🤖 · 🧑 carga los secretos. *Listo cuando:* la acción corrió verde y hay un respaldo descargable.
+- [ ] **2.1 Anti-pausa y respaldo semanal** (respaldo ✅; anti-pausa ⚠️ no garantizado, ver 29/12) con GitHub Actions (toque cada 3 días + `pg_dump` guardado). 🤖 · 🧑 carga los secretos. *Listo cuando:* la acción corrió verde y hay un respaldo descargable.
   - *Implementación:* `.github/workflows/mantencion-supabase.yml` (anti-pausa cada 3 días; respaldo cada lunes y a mano desde Actions → "Mantención de Supabase" → Run workflow) y `scripts/respaldo-storage.mjs` (fotos y manuales). El respaldo trae `public.sql` (tablas de la página, estructura y datos), `auth.sql` (cuenta del dueño, solo datos) y la carpeta `storage/`. Va **cifrado con AES-256** porque el repo es público; se guarda 90 días como artefacto de la acción.
   - *Secretos en GitHub* (Settings → Secrets and variables → Actions): `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `SUPABASE_DB_URL` (Supabase → Connect → **Session pooler**, con la contraseña de la base; los servidores de GitHub no tienen IPv6 para la conexión directa) y `RESPALDO_CLAVE` (clave larga guardada en el gestor de contraseñas: **sin ella los respaldos no se pueden abrir**).
   - *Restaurar:* 1) descargar el artefacto de la acción; 2) `gpg -d respaldo-AAAA-MM-DD.tar.gz.gpg > respaldo.tar.gz` (pide `RESPALDO_CLAVE`) y `tar -xzf respaldo.tar.gz`; 3) en un proyecto de Supabase vacío, correr `base/public.sql` en el SQL Editor (o con `psql`), crear de nuevo el usuario del dueño y su fila en `admins` (o cargar `base/auth.sql` con `psql` si se quiere el mismo id); 4) subir el contenido de `storage/fotos` y `storage/manuales` a los buckets del mismo nombre, con las mismas rutas.
   - *11/12:* primera corrida en verde (respaldo de 7 KB cifrado, descargado y descifrado con éxito: 11 tablas de `public` y la cuenta del dueño). `SUPABASE_DB_URL` se carga con `scripts/cargar-secreto-db.ps1` (pide la contraseña sin mostrarla).
+  - *29/12:* Supabase **se volvió a pausar** entre el 19 y el 21/12, aunque la consulta cada 3 días respondía bien (16 y 19/12). Los respaldos del 21 y 28/12 fallaron por eso; el último bueno es del 15/12. Ahora la consulta es diaria, lee todas las tablas públicas y, si está pausado, el error lo dice y GitHub manda un correo. Supabase no publica cuánta actividad exige: **solo el plan Pro garantiza que no se pause**. Con la página publicada, una pausa la deja sin productos.
+  - *Ojo:* en repos públicos, GitHub apaga las tareas programadas tras 60 días sin commits (avisa por correo y se reactivan con un botón).
   - *11/12:* el proyecto se encontró **pausado** (8 días sin actividad). Se reactiva desde el panel de Supabase ("Restore project"); el plan gratis permite reactivarlo dentro de 90 días.
 - [ ] **2.2 Correo propio (SMTP)** para los avisos de Supabase, con Resend y el dominio. 🧑 · 🤖 guía. *Listo cuando:* el correo de restablecer llega desde el dominio y no a spam.
 - [ ] **2.3 Verificación en dos pasos (MFA)** en el panel: activar y pedir el código al entrar. 🤖 · 👴 la activa en su celular. *Listo cuando:* entrar al panel pide el código.
-- [ ] **2.4 Guardados "todo o nada"**: tamaños, orden de fotos y foto principal en funciones de Postgres con transacción. 🤖. *Listo cuando:* las pruebas de cortar a la mitad no dejan datos a medias.
+- [x] **2.4 Guardados "todo o nada"**: tamaños, orden de fotos y foto principal en funciones de Postgres con transacción. 🤖. *Listo cuando:* las pruebas de cortar a la mitad no dejan datos a medias.
 
 ### Etapa 3 · Completar
 - [ ] **3.1 Datos del dueño:** fotos reales, logo, nombre (sin RUT), carga máxima, tipos de muro y frase de visita técnica. 👴 entrega · 🧑🤖 cargan (casi todo desde el panel). *Listo cuando:* no quedan `TODO(dueño)` ni fotos de Unsplash.
-- [ ] **3.2 Términos y cambios** (incluye revisar el derecho a retracto en ventas a distancia) y **Privacidad**. 👴 confirma con asesoría · 🤖 redacta. *Listo cuando:* las dos páginas están enlazadas en el pie.
+- [ ] *(borrador en [06](06_borrador_terminos_y_privacidad.md), faltan respuestas del dueño)* **3.2 Términos y cambios** (incluye revisar el derecho a retracto en ventas a distancia) y **Privacidad**. 👴 confirma con asesoría · 🤖 redacta. *Listo cuando:* las dos páginas están enlazadas en el pie.
 - [ ] **3.3 Perfil de Empresa en Google** con el correo del negocio. 👴🧑 · 🤖 guía. *Listo cuando:* aparece en Google Maps.
 
 ### Etapa 4 · Asegurar la calidad
-- [ ] **4.1 CI en GitHub:** lint, TypeScript y build en cada push. 🤖. *Listo cuando:* el check sale verde en GitHub.
-- [ ] **4.2 Pruebas automáticas (Playwright)** de cotizar, entrar al panel y editar un precio. 🤖. *Listo cuando:* corren en el CI.
-- [ ] **4.3 Migraciones con Supabase CLI** (`supabase db push`) en vez de copiar y pegar. 🤖 · 🧑 conecta la CLI. *Listo cuando:* la próxima migración se aplica sola.
-- [ ] **4.4 Lighthouse** de las 5 páginas (meta: 90+ en todo) y **pasada completa con teclado**. 🤖. *Listo cuando:* hay informe y lo encontrado está arreglado.
-- [ ] **4.5 SEO básico:** `sitemap.xml`, `robots.txt` y datos estructurados (negocio local, productos y preguntas; requiere aprobar la excepción a `dangerouslySetInnerHTML` con JSON escapado). 🤖 · 🧑 aprueba. *Listo cuando:* la herramienta de Google no marca errores.
+- [x] **4.1 CI en GitHub** (`.github/workflows/ci.yml`)**:** lint, TypeScript y build en cada push. 🤖. *Listo cuando:* el check sale verde en GitHub.
+- [x] **4.2 Pruebas automáticas (Playwright)** (`npm test`, contra un Supabase simulado: no tocan datos reales) de cotizar, entrar al panel y editar un precio. 🤖. *Listo cuando:* corren en el CI.
+- [ ] *(flujo listo en Actions → "Migraciones"; falta usarlo por primera vez)* **4.3 Migraciones con Supabase CLI** (`supabase db push`) en vez de copiar y pegar. 🤖 · 🧑 conecta la CLI. *Listo cuando:* la próxima migración se aplica sola.
+- [x] *(29/12, en celular simulado y con datos de prueba: velocidad 92 a 94; accesibilidad, buenas prácticas y SEO 100 en las 5 páginas. Cotizar solo con teclado quedó como prueba automática. Repetir con las fotos reales)* **4.4 Lighthouse** de las 5 páginas (meta: 90+ en todo) y **pasada completa con teclado**. 🤖. *Listo cuando:* hay informe y lo encontrado está arreglado.
+- [ ] *(sitemap y robots ✅; faltan los datos estructurados, que esperan la aprobación de la excepción)* **4.5 SEO básico:** `sitemap.xml`, `robots.txt` y datos estructurados (negocio local, productos y preguntas; requiere aprobar la excepción a `dangerouslySetInnerHTML` con JSON escapado). 🤖 · 🧑 aprueba. *Listo cuando:* la herramienta de Google no marca errores.
 - [ ] **4.6 Prueba con personas:** el dueño y 1 o 2 personas mayores usan la página y el panel; se anota dónde dudan. 🧑👴. *Listo cuando:* hay lista de ajustes y se aplicaron.
 
 ### Etapa 5 · Cuando el negocio lo pida

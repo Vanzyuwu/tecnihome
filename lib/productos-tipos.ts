@@ -12,11 +12,17 @@ export type Ilustracion = "barra" | "plegable" | "rebaje";
 export type Variante = {
   id: number;
   nombre: string;
-  precio_solo: number;
-  precio_instalado: number;
+  /** Null en los productos a medida (se cotizan con visita). */
+  precio_solo: number | null;
+  precio_instalado: number | null;
+  /** Solo en productos a medida: valor referencial. Null = "A cotizar". */
+  precio_referencia: number | null;
   /** Dato del fabricante. Si no existe, la ficha no lo muestra. */
   carga_maxima_kg: number | null;
 };
+
+/** Variante de un producto normal: siempre tiene los dos precios. */
+export type VarianteConPrecio = Variante & { precio_solo: number; precio_instalado: number };
 
 export type Foto = {
   id: number;
@@ -42,6 +48,10 @@ export type Producto = {
   ilustracion: Ilustracion | null;
   agotado: boolean;
   destacado: boolean;
+  /** Se cotiza con visita a terreno: no tiene "solo" ni "instalado". */
+  aMedida: boolean;
+  /** Unidad del valor referencial, ej. "metro lineal". */
+  unidadPrecio: string | null;
   variantes: Variante[];
   /** La principal va primero. */
   fotos: Foto[];

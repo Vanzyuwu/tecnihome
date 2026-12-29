@@ -32,7 +32,9 @@ export default async function NuevoProducto() {
           agotado: false,
           destacado: false,
           activo: true,
-          variantes: [{ clave: "nueva-1", nombre: "Estándar", precio_solo: "", precio_instalado: "", carga_maxima_kg: "" }],
+          a_medida: false,
+          unidad_precio: "",
+          variantes: [{ clave: "nueva-1", nombre: "Estándar", precio_solo: "", precio_instalado: "", precio_referencia: "", carga_maxima_kg: "" }],
         }}
       />
     </>

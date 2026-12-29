@@ -1,0 +1,64 @@
+# Tarea 4.3 (docs/03 §6): aplica las migraciones de supabase/migrations con la
+# Supabase CLI, sin copiar y pegar en el SQL Editor. Solo corre a mano:
+# Actions → "Migraciones" → Run workflow.
+#   revisar: muestra qué se aplicaría. No cambia nada.
+#   aplicar: aplica las que falten, en orden, y deja registro de cada una.
+
+name: Migraciones
+
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "¿Qué hacer?"
+        type: choice
+        options: [revisar, aplicar]
+        default: revisar
+
+permissions:
+  contents: read
+
+concurrency:
+  group: migraciones
+  cancel-in-progress: false
+
+jobs:
+  migrar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      # Las que ya se corrieron a mano en el SQL Editor antes de tener este
+      # flujo: la primera vez se anotan como aplicadas, no se repiten.
+      YA_APLICADAS: "20261201000000 20261202000000 20261202010000 20261203000000 20261203010000"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: supabase/setup-cli@v3
+        with:
+          version: latest
+
+      - name: Revisar el historial
+        run: |
+          if ! tiene=$(psql "$DB_URL" -tAc "select to_regclass('supabase_migrations.schema_migrations') is not null"); then
+            echo "::error title=No se pudo conectar::Revise en supabase.com que el proyecto no esté pausado."
+            exit 1
+          fi
+          echo "HISTORIAL=$tiene" >> "$GITHUB_ENV"
+
+      - name: Anotar las que ya estaban aplicadas (solo la primera vez)
+        if: env.HISTORIAL == 'f' && inputs.modo == 'aplicar'
+        run: supabase migration repair --status applied $YA_APLICADAS --db-url "$DB_URL" --yes
+
+      - name: Mostrar lo pendiente
+        run: |
+          if [ "$HISTORIAL" = "f" ] && [ "${{ inputs.modo }}" = "revisar" ]; then
+            echo "Primera vez: al aplicar, estas se anotan como ya hechas: $YA_APLICADAS"
+            echo "y se aplican las demás de supabase/migrations:"
+            ls supabase/migrations/*.sql
+          else
+            supabase db push --db-url "$DB_URL" --dry-run
+          fi
+
+      - name: Aplicar
+        if: inputs.modo == 'aplicar'
+        run: supabase db push --db-url "$DB_URL" --yes

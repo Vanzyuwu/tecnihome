@@ -5,7 +5,7 @@ import { AnimatePresence, m } from "motion/react";
 import { useId, useRef, useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import type { Variante } from "@/lib/productos-tipos";
+import type { VarianteConPrecio } from "@/lib/productos-tipos";
 import { estaFueraDeHorario, hora, type Horario } from "@/lib/horario";
 import { formatearPrecio } from "@/lib/precios";
 import { linkCotizacion, type Opcion } from "@/lib/whatsapp";
@@ -13,7 +13,7 @@ import { IconoWhatsApp } from "./BotonWhatsApp";
 
 type Props = {
   producto: { id: number; nombre: string; slug: string };
-  variantes: Variante[];
+  variantes: VarianteConPrecio[];
   horario: Horario;
 };
 

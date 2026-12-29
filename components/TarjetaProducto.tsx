@@ -1,7 +1,7 @@
 import { ArrowRightIcon } from "lucide-react";
 import Link from "next/link";
 import type { Producto } from "@/lib/productos-tipos";
-import { formatearPrecio } from "@/lib/precios";
+import { formatearPrecio, resumenPrecio } from "@/lib/precios";
 import { ImagenProducto } from "./ImagenProducto";
 
 /**
@@ -10,8 +10,7 @@ import { ImagenProducto } from "./ImagenProducto";
  * instalado grande. Toda la tarjeta lleva a la ficha. Agotado, en palabras.
  */
 export function TarjetaProducto({ producto }: { producto: Producto }) {
-  const desde = (campo: "precio_solo" | "precio_instalado") => Math.min(...producto.variantes.map((v) => v[campo]));
-  const varios = producto.variantes.length > 1;
+  const precio = resumenPrecio(producto);
 
   return (
     <Link
@@ -32,10 +31,18 @@ export function TarjetaProducto({ producto }: { producto: Producto }) {
 
       <div className="mt-auto flex items-end justify-between gap-3 border-t border-border px-5 py-4">
         <p className="flex flex-col leading-tight">
-          <span className="text-muted-foreground">{varios ? "Instalado desde" : "Instalado"}</span>
-          <span className="precio text-[1.75rem] leading-none text-primary">{formatearPrecio(desde("precio_instalado"))}</span>
+          <span className="text-muted-foreground">{precio.etiqueta}</span>
+          <span className="precio text-[1.75rem] leading-none text-primary">{precio.valor === null ? "A cotizar" : formatearPrecio(precio.valor)}</span>
           <span className="mt-1">
-            Solo el producto <span className="precio">{formatearPrecio(desde("precio_solo"))}</span>
+            {precio.solo !== null ? (
+              <>
+                Solo el producto <span className="precio">{formatearPrecio(precio.solo)}</span>
+              </>
+            ) : precio.unidad ? (
+              `por ${precio.unidad}`
+            ) : (
+              "Se cotiza con visita"
+            )}
           </span>
         </p>
         <span aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center rounded-full border-2 border-border text-primary transition-colors duration-150 group-hover:border-primary group-hover:bg-primary group-hover:text-white">

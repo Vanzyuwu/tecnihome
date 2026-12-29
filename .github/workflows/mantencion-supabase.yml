@@ -1,6 +1,8 @@
 # Tarea 2.1 (docs/03 §6): mantención de Supabase con GitHub Actions, gratis.
-#  1) Anti-pausa: cada 3 días hace una consulta pública, para que el plan
-#     gratis de Supabase no se pause por inactividad (7 días).
+#  1) Actividad y vigilancia: cada día consulta la base y avisa si está
+#     pausada. NO garantiza que no se pause: en diciembre de 2026 una
+#     consulta cada 3 días no bastó. Supabase no publica cuánta actividad
+#     exige; solo el plan Pro lo garantiza.
 #  2) Respaldo semanal (lunes): base de datos + fotos y manuales, CIFRADO
 #     con una clave propia (el repo es público y cualquiera con cuenta de
 #     GitHub podría descargar un archivo sin cifrar). Se guarda 90 días.
@@ -10,7 +12,7 @@ name: Mantención de Supabase
 
 on:
   schedule:
-    - cron: "17 12 */3 * *" # anti-pausa, cada 3 días (hora UTC)
+    - cron: "17 12 * * *" # actividad, cada día (hora UTC)
     - cron: "41 6 * * 1" # respaldo, cada lunes (hora UTC)
   workflow_dispatch:
     inputs:
@@ -28,19 +30,26 @@ concurrency:
 
 jobs:
   anti-pausa:
+    name: Actividad y vigilancia
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Consulta pública a Supabase
+      - name: Leer lo mismo que lee la página
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
         run: |
-          codigo=$(curl -s -o /dev/null -w "%{http_code}" \
-            -H "apikey: $SUPABASE_PUBLISHABLE_KEY" \
-            "$SUPABASE_URL/rest/v1/configuracion?select=id&limit=1")
-          echo "Respuesta de Supabase: $codigo"
-          test "$codigo" = "200"
+          for tabla in configuracion productos variantes fotos_producto textos preguntas_frecuentes resenas; do
+            codigo=$(curl -s -o /dev/null -w "%{http_code}" --retry 2 --max-time 20 \
+              -H "apikey: $SUPABASE_PUBLISHABLE_KEY" \
+              "$SUPABASE_URL/rest/v1/$tabla?select=*") || true
+            echo "$tabla: $codigo"
+            if [ "$codigo" = "000" ]; then
+              echo "::error title=Supabase está pausado::Entre a supabase.com, proyecto tecnihome, botón Resume project."
+              exit 1
+            fi
+            test "$codigo" = "200"
+          done
 
   respaldo:
     if: github.event.schedule == '41 6 * * 1' || (github.event_name == 'workflow_dispatch' && inputs.respaldo)

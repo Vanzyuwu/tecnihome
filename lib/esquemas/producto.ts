@@ -32,18 +32,16 @@ export const esquemaVariante = z
       .trim()
       .min(1, { error: "Escriba el nombre del tamaño, por ejemplo «60 cm» o «Estándar»." })
       .max(40, { error: "Use 40 letras o menos." }),
-    precio_solo: precio("precio solo el producto"),
-    precio_instalado: precio("precio instalado"),
+    // Cuáles son obligatorios depende de si el producto es a medida (abajo).
+    precio_solo: precio("precio solo el producto").nullable(),
+    precio_instalado: precio("precio instalado").nullable(),
+    precio_referencia: precio("valor referencial").nullable(),
     carga_maxima_kg: z
       .number({ error: "Escriba la carga solo con números, por ejemplo 120. Si no la sabe, déjela vacía." })
       .int({ error: "Escriba los kilos sin decimales." })
       .positive({ error: "Escriba un número mayor a 0, o deje vacío." })
       .max(1000, { error: "Revise la carga máxima." })
       .nullable(),
-  })
-  .refine((v) => v.precio_instalado >= v.precio_solo, {
-    error: "El precio instalado debe ser igual o mayor al precio solo el producto.",
-    path: ["precio_instalado"],
   });
 
 export const ZONAS_VALIDAS = ["WC", "Ducha", "Tina"] as const;
@@ -73,10 +71,29 @@ export const esquemaProducto = z.object({
   agotado: z.boolean(),
   destacado: z.boolean(),
   activo: z.boolean(),
+  a_medida: z.boolean(),
+  unidad_precio: z
+    .string()
+    .trim()
+    .max(30, { error: "Escriba la unidad en 30 letras o menos." })
+    .transform((t) => (t === "" ? null : t))
+    .nullable()
+    .refine((t) => t === null || t.length >= 2, { error: "Escriba la unidad, por ejemplo «metro lineal»." }),
   variantes: z
     .array(esquemaVariante)
     .min(1, { error: "Agregue al menos un tamaño con su precio." })
     .max(12, { error: "Puede tener hasta 12 tamaños." }),
+}).superRefine((p, ctx) => {
+  if (p.a_medida) return;
+  p.variantes.forEach((v, i) => {
+    const falta = (campo: "precio_solo" | "precio_instalado", message: string) =>
+      ctx.addIssue({ code: "custom", message, path: ["variantes", i, campo] });
+    if (v.precio_solo === null) falta("precio_solo", "Escriba el precio solo el producto.");
+    if (v.precio_instalado === null) falta("precio_instalado", "Escriba el precio instalado.");
+    if (v.precio_solo !== null && v.precio_instalado !== null && v.precio_instalado < v.precio_solo) {
+      falta("precio_instalado", "El precio instalado debe ser igual o mayor al precio solo el producto.");
+    }
+  });
 });
 
 export type DatosProducto = z.input<typeof esquemaProducto>;
@@ -106,5 +123,5 @@ export const esquemaDescripcionFoto = z
 
 /** Nombre de archivo en Storage: productos/<id>/<uuid>.<ext> (lo arma el panel, nunca el usuario). */
 export function rutaValida(productoId: number, ruta: string, extension: "webp" | "pdf") {
-  return new RegExp(`^productos/${productoId}/[0-9a-f-]{36}\.${extension}$`).test(ruta);
+  return new RegExp(`^productos/${productoId}/[0-9a-f-]{36}\\.${extension}$`).test(ruta);
 }

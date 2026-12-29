@@ -29,6 +29,20 @@ export function linkConMensaje(mensaje: string) {
   return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
 }
 
+/**
+ * Link para cotizar un producto a medida (con visita). No lleva precio: el
+ * valor es referencial y lo confirma el técnico.
+ */
+export function linkCotizacionAMedida(producto: { nombre: string; slug: string }, variante: { nombre: string } | null) {
+  return linkConMensaje(
+    `Hola, quiero cotizar este producto:\n` +
+      `*${producto.nombre}*${variante ? ` – ${variante.nombre}` : ""}\n` +
+      `Es a medida. ¿Cuándo pueden visitarme?\n` +
+      `Mi comuna es: \n` +
+      `Lo vi aquí: ${SITE_URL}/productos/${producto.slug}`,
+  );
+}
+
 /** Link para cotizar un producto, con su variante, opción y precio (RF-05, RF-26). */
 export function linkCotizacion(
   producto: { nombre: string; slug: string },

@@ -4,6 +4,8 @@ import { Mensaje } from "@/components/admin/Campo";
 import { EncabezadoPagina } from "@/components/admin/Estructura";
 import { Button } from "@/components/ui/button";
 import { requireAdmin } from "@/lib/auth";
+import { formatearPrecio, resumenPrecio } from "@/lib/precios";
+import type { Variante } from "@/lib/productos-tipos";
 import { urlPublica } from "@/lib/storage";
 import { AvisoAlCargar } from "./AvisoAlCargar";
 import { ListaProductos, type FilaLista } from "./ListaProductos";
@@ -18,7 +20,9 @@ type FilaBase = {
   activo: boolean;
   destacado: boolean;
   agotado: boolean;
-  variantes: { precio_instalado: number }[] | null;
+  a_medida?: boolean;
+  unidad_precio?: string | null;
+  variantes: Variante[] | null;
   fotos_producto: { ruta: string; descripcion: string; es_principal: boolean }[] | null;
 };
 
@@ -29,13 +33,15 @@ export default async function ProductosPanel({ searchParams }: PageProps<"/admin
   // Con sesión de admin, RLS entrega también los ocultos y sus tamaños.
   const { data, error } = await supabase
     .from("productos")
-    .select("id, slug, nombre, activo, destacado, agotado, variantes (precio_instalado), fotos_producto (ruta, descripcion, es_principal)")
+    .select("*, variantes (*), fotos_producto (ruta, descripcion, es_principal)")
     .order("creado_en", { ascending: true })
     .returns<FilaBase[]>();
 
   const filas: FilaLista[] = (data ?? []).map((p) => {
     const principal = (p.fotos_producto ?? []).find((f) => f.es_principal);
-    const precios = (p.variantes ?? []).map((v) => v.precio_instalado);
+    // `?? null`: la columna puede faltar si su migración aún no corre.
+    const variantes = (p.variantes ?? []).map((v) => ({ ...v, precio_referencia: v.precio_referencia ?? null }));
+    const precio = resumenPrecio({ aMedida: p.a_medida ?? false, unidadPrecio: p.unidad_precio ?? null, variantes });
     return {
       id: p.id,
       slug: p.slug,
@@ -43,7 +49,10 @@ export default async function ProductosPanel({ searchParams }: PageProps<"/admin
       activo: p.activo,
       destacado: p.destacado,
       agotado: p.agotado,
-      desde: precios.length > 0 ? Math.min(...precios) : null,
+      precio:
+        precio.valor === null
+          ? "A cotizar"
+          : `${precio.etiqueta} ${formatearPrecio(precio.valor)}${precio.unidad ? ` por ${precio.unidad}` : ""}`,
       foto: principal ? urlPublica("fotos", principal.ruta) : null,
     };
   });

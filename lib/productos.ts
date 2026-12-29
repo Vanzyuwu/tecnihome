@@ -1,19 +1,36 @@
 import "server-only";
 import { createClient } from "@supabase/supabase-js";
 import { cacheLife, cacheTag } from "next/cache";
-import type { Ilustracion, Producto, Zona } from "./productos-tipos";
+import type { Ilustracion, Producto, Variante, Zona } from "./productos-tipos";
 import { urlPublica } from "./storage";
 import { supabaseEnv } from "./supabase/env";
 
 /** Etiqueta de caché: el panel la invalida con updateTag() al guardar (RNF-32). */
 export const TAG_PRODUCTOS = "productos";
 
-const COLUMNAS = `
-  id, slug, nombre, descripcion, material, medidas, zonas, ideal_para, ilustracion, zona_otra,
-  agotado, destacado, manual_pdf, creado_en,
-  variantes (id, nombre, precio_solo, precio_instalado, carga_maxima_kg, orden),
-  fotos_producto (id, ruta, descripcion, es_principal, orden)
-`;
+// Con "*": así una columna nueva no bota la página si su migración aún no corre.
+const COLUMNAS = "*, variantes (*), fotos_producto (id, ruta, descripcion, es_principal, orden)";
+
+/** Fila tal como llega de Supabase. Las columnas de productos a medida pueden faltar. */
+type Fila = {
+  id: number;
+  slug: string;
+  nombre: string;
+  descripcion: string;
+  material: string | null;
+  medidas: string | null;
+  zonas: Zona[] | null;
+  zona_otra: string | null;
+  ideal_para: string[] | null;
+  ilustracion: Ilustracion | null;
+  agotado: boolean;
+  destacado: boolean;
+  a_medida?: boolean;
+  unidad_precio?: string | null;
+  manual_pdf: string | null;
+  variantes: (Omit<Variante, "precio_referencia"> & { precio_referencia?: number | null; orden: number })[] | null;
+  fotos_producto: { id: number; ruta: string; descripcion: string; es_principal: boolean; orden: number }[] | null;
+};
 
 /**
  * Productos visibles en la página, leídos como un visitante cualquiera
@@ -33,7 +50,8 @@ export async function obtenerProductos(): Promise<Producto[]> {
     .from("productos")
     .select(COLUMNAS)
     .eq("activo", true)
-    .order("creado_en", { ascending: true });
+    .order("creado_en", { ascending: true })
+    .returns<Fila[]>();
 
   if (error) throw new Error(`No se pudieron leer los productos: ${error.message}`);
 
@@ -45,20 +63,23 @@ export async function obtenerProductos(): Promise<Producto[]> {
         nombre: p.nombre,
         descripcion: p.descripcion,
         idealPara: p.ideal_para ?? [],
-        zonas: (p.zonas ?? []) as Zona[],
+        zonas: p.zonas ?? [],
         zonaOtra: p.zona_otra,
         material: p.material,
         medidas: p.medidas,
-        ilustracion: p.ilustracion as Ilustracion | null,
+        ilustracion: p.ilustracion,
         agotado: p.agotado,
         destacado: p.destacado,
+        aMedida: p.a_medida ?? false,
+        unidadPrecio: p.unidad_precio ?? null,
         variantes: [...(p.variantes ?? [])]
           .sort((a, b) => a.orden - b.orden || a.id - b.id)
-          .map(({ id, nombre, precio_solo, precio_instalado, carga_maxima_kg }) => ({
+          .map(({ id, nombre, precio_solo, precio_instalado, precio_referencia, carga_maxima_kg }) => ({
             id,
             nombre,
             precio_solo,
             precio_instalado,
+            precio_referencia: precio_referencia ?? null,
             carga_maxima_kg,
           })),
         fotos: [...(p.fotos_producto ?? [])]

@@ -26,8 +26,10 @@ type ProductoBase = {
   agotado: boolean;
   destacado: boolean;
   activo: boolean;
+  a_medida?: boolean;
+  unidad_precio?: string | null;
   manual_pdf: string | null;
-  variantes: { id: number; nombre: string; precio_solo: number; precio_instalado: number; carga_maxima_kg: number | null; orden: number }[];
+  variantes: { id: number; nombre: string; precio_solo: number | null; precio_instalado: number | null; precio_referencia?: number | null; carga_maxima_kg: number | null; orden: number }[];
   fotos_producto: { id: number; ruta: string; descripcion: string; es_principal: boolean; orden: number }[];
 };
 
@@ -38,9 +40,7 @@ export default async function EditarProducto({ params, searchParams }: PageProps
 
   const { data: p } = await supabase
     .from("productos")
-    .select(
-      "id, slug, nombre, descripcion, material, medidas, zonas, zona_otra, ideal_para, ilustracion, agotado, destacado, activo, manual_pdf, variantes (id, nombre, precio_solo, precio_instalado, carga_maxima_kg, orden), fotos_producto (id, ruta, descripcion, es_principal, orden)",
-    )
+    .select("*, variantes (*), fotos_producto (*)")
     .eq("id", Number(id))
     .returns<ProductoBase[]>()
     .maybeSingle();
@@ -59,14 +59,17 @@ export default async function EditarProducto({ params, searchParams }: PageProps
     agotado: p.agotado,
     destacado: p.destacado,
     activo: p.activo,
+    a_medida: p.a_medida ?? false,
+    unidad_precio: p.unidad_precio ?? "",
     variantes: [...p.variantes]
       .sort((a, b) => a.orden - b.orden || a.id - b.id)
       .map((v) => ({
         clave: String(v.id),
         id: v.id,
         nombre: v.nombre,
-        precio_solo: v.precio_solo.toLocaleString("es-CL"),
-        precio_instalado: v.precio_instalado.toLocaleString("es-CL"),
+        precio_solo: v.precio_solo?.toLocaleString("es-CL") ?? "",
+        precio_instalado: v.precio_instalado?.toLocaleString("es-CL") ?? "",
+        precio_referencia: v.precio_referencia?.toLocaleString("es-CL") ?? "",
         carga_maxima_kg: v.carga_maxima_kg ? String(v.carga_maxima_kg) : "",
       })),
   };

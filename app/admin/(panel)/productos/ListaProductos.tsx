@@ -8,7 +8,6 @@ import { toast } from "sonner";
 import { FilaInterruptor } from "@/components/admin/FilaInterruptor";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
-import { formatearPrecio } from "@/lib/precios";
 import { cambiarInterruptor } from "./acciones";
 
 export type FilaLista = {
@@ -18,7 +17,8 @@ export type FilaLista = {
   activo: boolean;
   destacado: boolean;
   agotado: boolean;
-  desde: number | null;
+  /** Ya en palabras: "Instalado $75.000", "A cotizar"… */
+  precio: string;
   foto: string | null;
 };
 
@@ -108,7 +108,7 @@ export function ListaProductos({ filas: iniciales }: { filas: FilaLista[] }) {
                   <span className="text-xl font-bold group-hover:text-primary group-hover:underline group-hover:underline-offset-4">
                     {f.nombre}
                   </span>
-                  <span>{f.desde !== null ? `Instalado desde ${formatearPrecio(f.desde)}` : "Sin precios todavía"}</span>
+                  <span>{f.precio}</span>
                   <span className="flex flex-wrap gap-2">
                     <Badge variant={f.activo ? "default" : "outline"} className="h-auto rounded-full px-3 py-0.5 text-base">
                       {f.activo ? "Visible" : "Oculto"}

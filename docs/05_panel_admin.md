@@ -146,6 +146,8 @@ Editor en dos columnas, como los editores de tiendas en línea. **Principal:** I
 
 Validación: precios enteros mayores a 0 y precio instalado mayor o igual al precio solo.
 
+**"Se hace a medida, con visita" (29/12):** interruptor sobre los tamaños. Encendido, cada tamaño pide solo un **Valor referencial** (vacío = "A cotizar") y aparece "El valor es por…" (ej. metro lineal).
+
 **Bloque 4, Manual de instalación:** "Manual actual: manual-barra.pdf (1,2 MB)" con **Ver** · **Reemplazar** · **Quitar**. Solo PDF de hasta 10 MB.
 
 **Bloque 5, Zona de peligro** (separado y al final): **Borrar producto** → "¿Borrar 'Barra de seguridad para baño'? Se borran también sus 4 fotos y su manual. Esto no se puede deshacer. Si solo quiere sacarlo de la página, use 'Visible en la página'." → botones **No borrar** (principal) y **Sí, borrar**.

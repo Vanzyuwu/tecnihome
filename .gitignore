@@ -48,3 +48,5 @@ next-env.d.ts
 
 # capturas y registros de Playwright (pruebas locales)
 .playwright-mcp/
+/test-results/
+/playwright-report/

@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRef, useState, type ReactNode, type RefObject } from "react";
 import { Button } from "@/components/ui/button";
 import type { Producto } from "@/lib/productos-tipos";
-import { formatearPrecio } from "@/lib/precios";
+import { conPrecio, formatearPrecio } from "@/lib/precios";
 import { linkConMensaje, linkCotizacion, MENSAJE_ASESORIA } from "@/lib/whatsapp";
 import { IconoWhatsApp } from "./BotonWhatsApp";
 import { ImagenProducto } from "./ImagenProducto";
@@ -131,8 +131,7 @@ function Resultado({
   tituloRef: RefObject<HTMLHeadingElement | null>;
   alReiniciar: () => void;
 }) {
-  const varias = producto.variantes.length > 1;
-  const v = producto.variantes[0];
+  const v = conPrecio(producto.variantes)[0];
 
   return (
     <div className="grid gap-6 md:grid-cols-[2fr_3fr] md:items-center">
@@ -148,10 +147,10 @@ function Resultado({
           <p>{producto.descripcion}</p>
         </div>
 
-        {varias ? (
-          // Con varios tamaños, primero se elige el tamaño en la ficha.
+        {producto.variantes.length > 1 || !v ? (
+          // Con varios tamaños, o si es a medida, se elige y cotiza en la ficha.
           <Button asChild variant="whatsapp" size="lg" className="w-full sm:w-auto">
-            <Link href={`/productos/${producto.slug}`}>Ver tamaños y cotizar</Link>
+            <Link href={`/productos/${producto.slug}`}>{v ? "Ver tamaños y cotizar" : "Ver y cotizar"}</Link>
           </Button>
         ) : (
           <div className="flex flex-col gap-3">

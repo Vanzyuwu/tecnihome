@@ -67,45 +67,28 @@ export async function guardarProducto(productoId: number | null, entrada: unknow
     return { ok: false, errores: { activo: AVISO_SIN_FOTO }, error: "Revise los campos marcados." };
   }
 
-  let idFinal = productoId;
-  if (idFinal === null) {
-    // Nombre de la dirección (/productos/<slug>): se fija al crear y no cambia.
+  // Nombre de la dirección (/productos/<slug>): se fija al crear y no cambia.
+  let slug: string | null = null;
+  if (productoId === null) {
     const base = crearSlug(datos.nombre);
     const { data: usados } = await supabase.from("productos").select("slug").like("slug", `${base}%`);
     const ocupados = new Set((usados ?? []).map((u) => u.slug));
-    let slug = base;
+    slug = base;
     for (let n = 2; ocupados.has(slug); n++) slug = `${base}-${n}`;
-
-    const { data: nuevo, error } = await supabase.from("productos").insert({ ...datos, slug }).select("id").single();
-    if (error || !nuevo) return { ok: false, error: ERROR_GUARDAR };
-    idFinal = nuevo.id;
-  } else {
-    const { error } = await supabase
-      .from("productos")
-      .update({ ...datos, actualizado_en: new Date().toISOString() })
-      .eq("id", idFinal);
-    if (error) return { ok: false, error: ERROR_GUARDAR };
   }
 
-  // Tamaños: se borran los que se quitaron, se actualizan los que siguen y se agregan los nuevos.
-  const { data: actuales } = await supabase.from("variantes").select("id").eq("producto_id", idFinal);
-  const quedan = new Set(variantes.filter((v) => v.id).map((v) => v.id));
-  const quitar = (actuales ?? []).map((v) => v.id).filter((v) => !quedan.has(v));
-  if (quitar.length > 0) {
-    const { error } = await supabase.from("variantes").delete().eq("producto_id", idFinal).in("id", quitar);
-    if (error) return { ok: false, error: ERROR_GUARDAR };
-  }
-  for (const [orden, { id: idVariante, ...v }] of variantes.entries()) {
-    const fila = { ...v, orden, producto_id: idFinal };
-    const { error } = idVariante
-      ? await supabase.from("variantes").update(fila).eq("id", idVariante).eq("producto_id", idFinal)
-      : await supabase.from("variantes").insert(fila);
-    if (error) return { ok: false, error: ERROR_GUARDAR };
-  }
+  // Producto y tamaños en una sola transacción: se guarda todo o nada.
+  const { data: idFinal, error } = await supabase.rpc("guardar_producto", {
+    p_id: productoId,
+    p_slug: slug,
+    p_datos: datos,
+    p_variantes: variantes,
+  });
+  if (error) return { ok: false, error: ERROR_GUARDAR };
 
   renovarPagina();
   // Al crear, el navegador sube después las fotos elegidas y lleva a la edición.
-  if (productoId === null) return { ok: true, mensaje: "Producto creado.", id: idFinal ?? undefined };
+  if (productoId === null) return { ok: true, mensaje: "Producto creado.", id: Number(idFinal) };
   return { ok: true, mensaje: datos.activo ? "Producto guardado. Ya se ve en la página." : "Producto guardado." };
 }
 
@@ -264,16 +247,8 @@ export async function usarComoPrincipal(fotoId: number): Promise<Resultado> {
   if (!foto) return { ok: false, error: ERROR_GUARDAR };
   if (foto.es_principal) return { ok: true, mensaje: "Ya es la foto principal." };
 
-  const { data: fotos } = await supabase.from("fotos_producto").select("orden").eq("producto_id", foto.producto_id);
-  const primera = Math.min(...(fotos ?? []).map((f) => f.orden)) - 1;
-  // Primero se quita la marca a la actual: solo puede haber una principal.
-  const quitar = await supabase
-    .from("fotos_producto")
-    .update({ es_principal: false, orden: primera })
-    .eq("producto_id", foto.producto_id)
-    .eq("es_principal", true);
-  const poner = await supabase.from("fotos_producto").update({ es_principal: true }).eq("id", foto.id);
-  if (quitar.error || poner.error) return { ok: false, error: ERROR_GUARDAR };
+  const { error } = await supabase.rpc("usar_foto_principal", { p_foto_id: foto.id });
+  if (error) return { ok: false, error: ERROR_GUARDAR };
   renovarPagina();
   return { ok: true, mensaje: "Foto principal cambiada. Ya se ve en la página." };
 }
@@ -301,10 +276,8 @@ export async function moverFoto(fotoId: number, direccion: "subir" | "bajar"): P
 
   // Se renumera toda la lista para que no queden órdenes repetidos.
   [lista[i], lista[j]] = [lista[j], lista[i]];
-  for (const [orden, f] of lista.entries()) {
-    const { error } = await supabase.from("fotos_producto").update({ orden: orden + 1 }).eq("id", f.id);
-    if (error) return { ok: false, error: ERROR_GUARDAR };
-  }
+  const { error } = await supabase.rpc("ordenar_fotos", { p_producto_id: foto.producto_id, p_ids: lista.map((f) => f.id) });
+  if (error) return { ok: false, error: ERROR_GUARDAR };
   renovarPagina();
   return { ok: true, mensaje: direccion === "subir" ? "Foto movida hacia arriba." : "Foto movida hacia abajo." };
 }
