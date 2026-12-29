@@ -6,6 +6,8 @@
 #  2) Respaldo semanal (lunes): base de datos + fotos y manuales, CIFRADO
 #     con una clave propia (el repo es público y cualquiera con cuenta de
 #     GitHub podría descargar un archivo sin cifrar). Se guarda 90 días.
+#  3) Ensayo: después de cada respaldo lo restaura en un Supabase de prueba
+#     que se crea y se borra dentro de GitHub, y compara. Nunca toca la base real.
 # Cómo restaurar: docs/03 §6, tarea 2.1.
 
 name: Mantención de Supabase
@@ -82,6 +84,9 @@ jobs:
           mkdir -p respaldo/base
           # Tablas de la página: estructura y datos.
           pg_dump "$SUPABASE_DB_URL" --schema=public --no-owner --no-privileges -f respaldo/base/public.sql
+          # Solo los datos: es lo que usa scripts/restaurar.sh (la estructura y los
+          # permisos los ponen las migraciones, y public.sql no trae permisos).
+          pg_dump "$SUPABASE_DB_URL" --schema=public --data-only --no-owner --no-privileges -f respaldo/base/datos.sql
           # Cuenta del dueño (solo datos): para recrearla si hiciera falta.
           pg_dump "$SUPABASE_DB_URL" --data-only --table=auth.users --table=auth.identities -f respaldo/base/auth.sql
           ls -la respaldo/base
@@ -113,3 +118,42 @@ jobs:
           path: respaldo-*.tar.gz.gpg
           retention-days: 90
           if-no-files-found: error
+
+  ensayo:
+    name: Ensayo de restauración
+    needs: respaldo
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: supabase/setup-cli@v3
+        with:
+          version: latest
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: respaldo-*
+          merge-multiple: true
+
+      - name: Descifrar
+        env:
+          RESPALDO_CLAVE: ${{ secrets.RESPALDO_CLAVE }}
+        run: |
+          gpg --batch --quiet --pinentry-mode loopback --passphrase "$RESPALDO_CLAVE" -d respaldo-*.tar.gz.gpg | tar -xz
+          find respaldo -type f | wc -l
+
+      - name: Levantar un Supabase vacío con las migraciones
+        run: |
+          supabase init --yes > /dev/null
+          supabase start -x studio,imgproxy,realtime,edge-runtime,logflare,vector,mailpit,postgres-meta,supavisor > inicio.log 2>&1 || { tail -40 inicio.log; exit 1; }
+          supabase status -o env > local.env 2> /dev/null
+          cut -d= -f1 local.env
+
+      - name: Restaurar y comparar
+        run: |
+          set -a; . ./local.env; set +a
+          export SUPABASE_URL="$API_URL" SUPABASE_SECRET_KEY="$SERVICE_ROLE_KEY" CLAVE_PUBLICA="${PUBLISHABLE_KEY:-$ANON_KEY}"
+          bash scripts/restaurar.sh respaldo
+          bash scripts/comprobar-restauracion.sh respaldo

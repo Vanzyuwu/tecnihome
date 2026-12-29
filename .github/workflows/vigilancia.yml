@@ -1,0 +1,41 @@
+# Aviso de caídas (docs/03 §6, tarea 2.6): cada hora visita la página como un
+# cliente. Si algo falla tres veces seguidas, la tarea queda en rojo y GitHub
+# le manda un correo a Felipe. Repetirá el aviso cada hora hasta que se arregle.
+name: Vigilancia de la página
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  visitar:
+    name: Visitar la página
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SITIO: https://tecnihome-prueba.netlify.app # cambiar al tener el dominio
+    steps:
+      - name: Páginas, precios, WhatsApp y panel
+        run: |
+          revisar() { # ruta, código esperado, texto que debe estar, qué significa si falla
+            for intento in 1 2 3; do
+              codigo=$(curl -s -o cuerpo.html -w "%{http_code}" --max-time 20 "$SITIO$1" || true)
+              if [ "$codigo" = "$2" ] && { [ -z "$3" ] || grep -qF "$3" cuerpo.html; }; then
+                echo "bien: $1 ($codigo)"; return 0
+              fi
+              echo "intento $intento: $1 respondió $codigo"; sleep 15
+            done
+            echo "::error title=La página tiene un problema::$4 ($SITIO$1 respondió $codigo). Revise app.netlify.com: si dice que se acabaron los créditos, la página está pausada."
+            return 1
+          }
+          mal=0
+          revisar "/" 200 "wa.me/56973812422" "El inicio no carga o perdió el botón de WhatsApp" || mal=1
+          revisar "/productos" 200 "/productos/barra-de-bano" "El catálogo no muestra los productos" || mal=1
+          revisar "/contacto" 200 "tel:+56973812422" "Contacto no carga" || mal=1
+          revisar "/admin/login" 200 "Contraseña" "No se puede entrar al panel" || mal=1
+          revisar "/admin/productos" 307 "" "El panel no está pidiendo iniciar sesión" || mal=1
+          exit $mal
