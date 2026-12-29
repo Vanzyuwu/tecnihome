@@ -3,6 +3,10 @@
 # migraciones de supabase/migrations: ellas crean las tablas, los permisos, las
 # reglas y los buckets; el respaldo pone los datos, la cuenta del dueño y las fotos.
 #
+# El proyecto de destino se crea con "Grant API access to new tables
+# automatically" DESACTIVADO (docs/02 §6); si no, los visitantes quedan con
+# permisos de más. scripts/comprobar-restauracion.sh lo detecta.
+#
 # OJO: BORRA los datos que haya en el destino y deja los del respaldo.
 #
 # Uso: DB_URL=... SUPABASE_URL=... SUPABASE_SECRET_KEY=... \

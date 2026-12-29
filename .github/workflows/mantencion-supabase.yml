@@ -147,6 +147,12 @@ jobs:
       - name: Levantar un Supabase vacío con las migraciones
         run: |
           supabase init --yes > /dev/null
+          # Igual que el proyecto real (docs/02 §6): las tablas nuevas nacen sin
+          # permisos y cada migración da solo los necesarios. Corre antes que ellas.
+          cat > supabase/roles.sql <<'SQL'
+          alter default privileges for role postgres in schema public revoke all on tables from anon, authenticated;
+          alter default privileges for role postgres in schema public revoke all on sequences from anon, authenticated;
+          SQL
           supabase start -x studio,imgproxy,realtime,edge-runtime,logflare,vector,mailpit,postgres-meta,supavisor > inicio.log 2>&1 || { tail -40 inicio.log; exit 1; }
           supabase status -o env > local.env 2> /dev/null
           cut -d= -f1 local.env
