@@ -224,13 +224,13 @@ Acordada con Felipe después de revisar todo lo construido. Se trabaja **una tar
 - [x] **2.3 Verificación en dos pasos (MFA)** en el panel: activar y pedir el código al entrar. 🤖 · 👴 la activa en su celular. *Listo cuando:* entrar al panel pide el código.
   - *Implementación (29/12):* panel → **Seguridad**. Se registra el celular con un QR (Google Authenticator o similar) y desde ahí se pide el código al entrar y al cambiar la contraseña. Hasta 3 celulares: **conviene registrar dos** (el del dueño y el de Felipe). Mientras no haya ninguno, todo funciona como antes. La base también lo exige (`es_admin()`, migración `20261229010000_segundo_paso.sql`).
   - *Si se pierden todos los celulares:* en Supabase → SQL Editor, correr `delete from auth.mfa_factors where user_id = (select id from auth.users where email = 'CORREO_DEL_PANEL');`. Se vuelve a entrar solo con la contraseña y se registra el celular nuevo. Por eso la cuenta de Supabase tiene que tener su propia verificación en dos pasos.
-  - *29/12:* Felipe la activó y la probó en la base real. *Falta:* registrar un segundo celular (el del dueño).
+  - *29/12:* Felipe la activó, la probó en la base real y después **la quitó**: la activará el dueño con su celular. *Falta (👴):* activarla antes de entregarle el panel. Mientras tanto, el panel se protege solo con la contraseña.
 - [x] **2.4 Guardados "todo o nada"**: tamaños, orden de fotos y foto principal en funciones de Postgres con transacción. 🤖. *Listo cuando:* las pruebas de cortar a la mitad no dejan datos a medias.
 
 - [ ] **2.5 Revisión de seguridad antes de publicar.** 🤖 código y base · 🧑 cuentas. *Listo cuando:* Felipe marcó lo de las cuentas.
   - *29/12, revisado en la base real como visitante sin sesión:* registro y sesiones anónimas desactivados; no se puede crear, cambiar ni borrar nada en las tablas, ni subir archivos, ni leer productos ocultos, `clics`, `limite_clics` o `admins`, ni usar las funciones del panel.
   - *En el código:* todas las páginas y acciones del panel verifican al admin; ninguna clave de `.env.local` está en el historial de git, y las secretas no están en lo que recibe el navegador; `npm audit` en 0. Se agregó `noindex` automático mientras `NEXT_PUBLIC_SITE_URL` no sea un dominio propio con https (`next.config.ts`).
-  - *Falta (🧑):* verificación en dos pasos en las cuentas de GitHub, Supabase, Netlify y el correo del panel; segundo celular en el panel; confirmar que `RESPALDO_CLAVE` está en un gestor de contraseñas.
+  - *Falta (🧑):* verificación en dos pasos en las cuentas de GitHub, Supabase, Netlify y el correo del panel; confirmar que `RESPALDO_CLAVE` está en un gestor de contraseñas.
   - *Al publicar en Netlify:* desactivar las vistas previas de *pull requests* (el repo es público y ese código, si viene de un desconocido, no debe acercarse a las claves) y comprobar ahí mismo las cabeceras y la IP del límite de clics.
 
 ### Etapa 3 · Completar
