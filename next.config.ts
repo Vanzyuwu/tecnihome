@@ -19,10 +19,11 @@ const POLITICA = [
   "form-action 'self'",
   "frame-ancestors 'none'",
 ].join("; ");
-// Mientras no haya dominio propio con https (en local o en la dirección
-// provisoria de Netlify), se pide a los buscadores que no muestren la página.
+// Se pide a los buscadores que no muestren la página hasta poner
+// MOSTRAR_EN_GOOGLE = "1" (netlify.toml), cuando el dueño haya revisado precios
+// y fotos. En local o en la dirección de Netlify no se muestra nunca.
 const sitio = process.env.NEXT_PUBLIC_SITE_URL ?? "";
-const esProvisoria = !sitio.startsWith("https://") || new URL(sitio).hostname.endsWith(".netlify.app");
+const esProvisoria = process.env.MOSTRAR_EN_GOOGLE !== "1" || !sitio.startsWith("https://") || new URL(sitio).hostname.endsWith(".netlify.app");
 const CABECERAS = [
   ...(esProvisoria ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] : []),
   { key: "Content-Security-Policy", value: POLITICA },
