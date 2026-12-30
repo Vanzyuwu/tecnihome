@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      SITIO: https://tecnihome-prueba.netlify.app # cambiar al tener el dominio
+      SITIO: https://tecnihome.cl
     steps:
       - name: Páginas, precios, WhatsApp y panel
         run: |

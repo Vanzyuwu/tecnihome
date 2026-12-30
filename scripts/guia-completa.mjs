@@ -9,7 +9,7 @@ import sharp from "sharp";
 
 const [fotoOrigen, salida = "docs/guia/guia-completa.pdf"] = process.argv.slice(2);
 const APP = "http://localhost:3200";
-const LINK = "https://tecnihome-prueba.netlify.app/admin"; // cambiar al tener el dominio
+const LINK = "https://tecnihome.cl/admin";
 
 const acostada = await sharp(fotoOrigen).resize(1200, 900, { fit: "cover" }).jpeg({ quality: 82 }).toBuffer();
 const parada = await sharp(fotoOrigen).resize(900, 1200, { fit: "cover" }).jpeg({ quality: 82 }).toBuffer();
