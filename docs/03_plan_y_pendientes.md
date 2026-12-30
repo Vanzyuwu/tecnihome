@@ -42,7 +42,7 @@ Sin los productos y las fotos no se puede armar el catálogo; es lo más urgente
 
 **Pendientes anteriores:**
 
-- [ ] ❓ **Dominio:** revisar en nic.cl si `tecnihome.cl` está disponible (alternativas: `tecnihomechile.cl`, `ayudandoconsentido.cl`) y comprarlo a nombre del dueño
+- [x] *(30/12: `tecnihome.cl` comprado en NIC Chile por 1 año, $9.990)* **Dominio:** revisar en nic.cl si `tecnihome.cl` está disponible (alternativas: `tecnihomechile.cl`, `ayudandoconsentido.cl`) y comprarlo a nombre del dueño
 - [ ] ❓ **Fotos reales** de los productos para reemplazar las de muestra
 - [ ] ❓ **Variantes reales** de cada producto con sus precios (por ahora se usan variantes de muestra sacadas de internet)
 - [ ] ❓ **Textos de las reseñas**, con permiso de cada cliente (la sección se construye vacía)
@@ -127,7 +127,7 @@ De lunes a jueves se construye; el viernes queda de colchón por si algo se atra
 - [ ] Crear el repo en GitHub y el proyecto Next.js + TypeScript + Tailwind
 - [ ] Crear el proyecto en Supabase y guardar las claves en `.env.local`
 - [ ] Publicar una versión de prueba en Vercel (aunque sea una página en blanco)
-- [ ] Comprar el dominio en nic.cl (RUT ya recibido) apenas el dueño confirme el nombre de la marca
+- [x] Comprar el dominio en nic.cl (RUT ya recibido) apenas el dueño confirme el nombre de la marca
 - [ ] 🔒 2FA en GitHub, Vercel y Supabase
 - [ ] 🔒 `.env.local` en `.gitignore`; activar Secret scanning y Push protection en GitHub
 - [ ] 🔒 Desactivar el registro público en Supabase Auth y crear a mano la cuenta del dueño
@@ -207,7 +207,7 @@ Acordada con Felipe después de revisar todo lo construido. Se trabaja **una tar
 - [ ] **1.1 Decidir el hosting.** *(29/12: se prueba Netlify gratis; se confirma si la prueba sale bien)* 🧑 decide · 🤖 compara. *Listo cuando:* hay plan elegido.
 - [x] *(29/12: https://tecnihome-prueba.netlify.app)* **1.2 Crear la cuenta y el proyecto en Netlify**, conectado al repo de GitHub, rama `produccion`. 🧑 · 🤖 guía. *Listo cuando:* hay una dirección `*.netlify.app` que carga.
 - [x] **1.3 Cargar las 6 variables** en Netlify: las 5 de `.env.local` que usa la página (las 2 secretas sin `NEXT_PUBLIC_`) y `CABECERA_IP`. `RESPALDO_CLAVE` no va. 🧑 · 🤖 guía y revisa. *Listo cuando:* productos, panel y clics funcionan en esa dirección.
-- [ ] **1.4 Comprar el dominio** (`.cl` en NIC Chile, a nombre del dueño) y conectarlo a Netlify. 👴🧑 · 🤖 guía. *Listo cuando:* el dominio abre la página con candado (https).
+- [ ] *(30/12: `tecnihome.cl` comprado; falta conectarlo con Netlify DNS)* **1.4 Comprar el dominio** (`.cl` en NIC Chile, a nombre del dueño) y conectarlo a Netlify. 👴🧑 · 🤖 guía. *Listo cuando:* el dominio abre la página con candado (https).
 - [ ] **1.5 Poner la dirección real** en `NEXT_PUBLIC_SITE_URL` y en Supabase (Site URL y Redirect URLs). 🧑 · 🤖 guía. *Listo cuando:* "Olvidé mi contraseña" funciona desde el dominio.
 - [ ] **1.6 Prueba completa en producción:** cotizar, panel, subir foto, ver clic en Cotizaciones. 🧑🤖. *Listo cuando:* todo pasa y se borraron los datos de prueba.
 
