@@ -215,7 +215,7 @@ Acordada con Felipe después de revisar todo lo construido. Se trabaja **una tar
 >
 > **Problema:** el plan gratis pone una insignia "Powered by Netlify" abajo a la derecha que en el celular **tapa el botón de cotizar** de la ficha. Solo los planes pagados permiten quitarla (Personal, 9 USD/mes). **Decisión de Felipe (29/12):** dejarle espacio en el diseño. Las barras fijas (cotizar, contacto y guardar del panel) suben 64 px con `INSIGNIA_NETLIFY = "1"` en `netlify.toml`; si algún día se paga el plan, se borra esa línea.
 >
-> **Antes de publicar de verdad:** cambiar la clave secreta de Supabase (en Supabase, `.env.local`, Netlify y GitHub) y registrar la dirección en Supabase para "Olvidé mi contraseña" (1.5).
+> **Clave secreta de Supabase cambiada (30/12)** en Supabase (`tecnihome_2027`), `.env.local`, Netlify y GitHub; Felipe borró la antigua. Comprobado después: los clics se guardan desde tecnihome.cl, y el respaldo con su ensayo de restauración salieron bien con la nueva. En Netlify va solo en "Live app". **Falta** probar "Olvidé mi contraseña" de punta a punta (1.5).
 
 ### Etapa 2 · Proteger
 - [ ] **2.1 Anti-pausa y respaldo semanal** (respaldo ✅; anti-pausa ⚠️ no garantizado, ver 29/12) con GitHub Actions (toque cada 3 días + `pg_dump` guardado). 🤖 · 🧑 carga los secretos. *Listo cuando:* la acción corrió verde y hay un respaldo descargable.
